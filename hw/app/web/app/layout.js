@@ -1,8 +1,8 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "SiteGate · ศูนย์ควบคุมจราจร",
-  description: "ข้อ 1 SiteGate — นับรถจากภาพถนน (Teaching CWN)",
+  title: "SiteGate · Teaching CWN",
+  description: "ส่งชุดภาพกล้องหน้าประตูไซต์ (SiteGate)",
 };
 
 export default function RootLayout({ children }) {

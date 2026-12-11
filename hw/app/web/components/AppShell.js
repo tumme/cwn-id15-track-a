@@ -41,7 +41,7 @@ export default function AppShell({ children, requiredRoles }) {
     <>
       <nav className="nav">
         <div className="nav-links">
-          <strong>🚦 SiteGate</strong>
+          <strong>🦺 SiteGate</strong>
           {user?.role === "staff" && (
             <>
               <Link href="/submit">ส่งชุดภาพ</Link>
