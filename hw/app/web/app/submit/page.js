@@ -46,7 +46,7 @@ export default function SubmitPage() {
   return (
     <AppShell requiredRoles={["staff"]}>
       <div className="card" style={{ maxWidth: 640 }}>
-        <h2 style={{ marginTop: 0 }}>ส่งชุดภาพกล้องจราจร (BloodCount)</h2>
+        <h2 style={{ marginTop: 0 }}>ส่งชุดภาพสเมียร์เลือด (BloodCount)</h2>
         <p style={{ color: "var(--muted)", fontSize: 13 }}>
           ส่งได้ชุดละ 1–30 ภาพ (JPG/PNG ไม่เกิน 5 MB ต่อไฟล์) · งานด่วน (อุบัติเหตุ) ไม่เกิน 5 ภาพต่อชุด
         </p>
@@ -66,7 +66,7 @@ export default function SubmitPage() {
               checked={urgent}
               onChange={(e) => setUrgent(e.target.checked)}
             />
-            <span>งานด่วน (ภาพจากแยกที่มีอุบัติเหตุ · ไม่เกิน 5 รายการ)</span>
+            <span>งานด่วน (ผู้ป่วยฉุกเฉิน ER · ไม่เกิน 5 รายการ)</span>
           </label>
           <button data-testid="submit-send" type="submit" className="btn" disabled={sending}>
             {sending ? "กำลังส่ง..." : "ส่งชุดภาพ"}

@@ -1,8 +1,8 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "BloodCount · ศูนย์ควบคุมจราจร",
-  description: "ข้อ 1 BloodCount — นับรถจากภาพถนน (Teaching CWN)",
+  title: "BloodCount · Teaching CWN",
+  description: "ส่งชุดภาพสเมียร์เลือด (BloodCount)",
 };
 
 export default function RootLayout({ children }) {
