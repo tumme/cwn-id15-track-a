@@ -32,7 +32,7 @@ export default function LoginPage() {
   return (
     <AppShell>
       <div className="card" style={{ maxWidth: 420, margin: "40px auto" }}>
-        <h2 style={{ marginTop: 0 }}>เข้าสู่ระบบ RoadCount</h2>
+        <h2 style={{ marginTop: 0 }}>เข้าสู่ระบบ BloodCount</h2>
         <form onSubmit={onSubmit} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <label>
             ชื่อผู้ใช้

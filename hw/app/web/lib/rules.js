@@ -49,37 +49,25 @@ export function validateBatchMeta(count, urgent, bugMode = isBugMode()) {
   return null;
 }
 
-export function evaluateRoadCount(answer, shortSide, bugMode = isBugMode()) {
-  // R4: shortSide < 320 -> INVALID (highest precedence per G7)
-  if (shortSide < 320) {
-    return "INVALID";
-  }
-  const car = Number(answer?.car || 0);
-  const bus = Number(answer?.bus || 0);
-  const truck = Number(answer?.truck || 0);
-  const T = car + bus + truck;
-  const H = bus + truck;
+export function evaluateRoadCount(answer, _shortSide, bugMode = isBugMode()) {
+  const rbc = Number(answer?.rbc ?? answer?.RBC ?? 0);
+  const wbc = Number(answer?.wbc ?? answer?.WBC ?? 0);
+  const plt = Number(answer?.plt ?? answer?.Platelets ?? 0);
+  const T = rbc + wbc + plt;
 
-  // Priority rank: OK=0, WARN=1, ALERT=2
-  let rank = 0;
+  // R4: T == 0 || T > 40 -> INVALID (BUG-02: T > 39)
+  const tMax = bugMode ? 39 : 40;
+  if (T === 0 || T > tMax) return "INVALID";
 
-  // R1: T <= 15 OK, 16..30 WARN, >= 31 ALERT (BUG-01: >= 32 ALERT)
-  const alertThreshold = bugMode ? 32 : 31;
-  if (T >= alertThreshold) {
-    rank = Math.max(rank, 2);
-  } else if (T >= 16) {
-    rank = Math.max(rank, 1);
-  }
-
-  // R2: T >= 1 && H * 100 > 40 * T -> at least WARN (BUG-02: >= 40 * T)
-  if (T >= 1 && (bugMode ? H * 100 >= 40 * T : H * 100 > 40 * T)) {
-    rank = Math.max(rank, 1);
-  }
-
-  // R3: truck >= 8 -> ALERT
-  if (truck >= 8) {
-    rank = Math.max(rank, 2);
-  }
+  let rank = 0; // OK=0, WARN=1, ALERT=2
+  // R1: wbc == 2 -> WARN, wbc >= 3 -> ALERT (BUG-01: wbc >= 4)
+  if (wbc >= (bugMode ? 4 : 3)) rank = Math.max(rank, 2);
+  else if (wbc === 2) rank = Math.max(rank, 1);
+  // R2: plt >= 4 -> at least WARN
+  if (plt >= 4) rank = Math.max(rank, 1);
+  // R3: 5 <= rbc <= 7 -> WARN, rbc < 5 -> ALERT
+  if (rbc < 5) rank = Math.max(rank, 2);
+  else if (rbc <= 7) rank = Math.max(rank, 1);
 
   return ["OK", "WARN", "ALERT"][rank];
 }
