@@ -27,3 +27,6 @@ __pycache__/
 *.pyc
 .venv/
 .DS_Store
+
+# Runtime NGINX mock logs
+hw/app/logs/*.log
