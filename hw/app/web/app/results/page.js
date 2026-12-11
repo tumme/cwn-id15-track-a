@@ -6,6 +6,9 @@ const CLS_COLORS = {
   car: "#22c55e",
   bus: "#eab308",
   truck: "#ef4444",
+  RBC: "#f43f5e",
+  WBC: "#38bdf8",
+  Platelets: "#facc15",
 };
 
 function AnnotatedImage({ item, maxWidth = 110, showLabels = false }) {
