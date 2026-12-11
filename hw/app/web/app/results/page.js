@@ -146,6 +146,29 @@ export default function ResultsPage() {
 
   return (
     <AppShell requiredRoles={["staff", "reviewer"]}>
+      <div className="kpi-grid">
+        <div className="kpi-card">
+          <div className="kpi-label">รายการทั้งหมด</div>
+          <div className="kpi-val">{items.length}</div>
+        </div>
+        <div className="kpi-card">
+          <div className="kpi-label">OK (ปกติ)</div>
+          <div className="kpi-val" style={{ color: "#4ade80" }}>{items.filter((x) => x.status === "OK").length}</div>
+        </div>
+        <div className="kpi-card">
+          <div className="kpi-label">WARN (ต้องดู)</div>
+          <div className="kpi-val" style={{ color: "#fbbf24" }}>{items.filter((x) => x.status === "WARN").length}</div>
+        </div>
+        <div className="kpi-card">
+          <div className="kpi-label">ALERT (จัดการทันที)</div>
+          <div className="kpi-val" style={{ color: "#f87171" }}>{items.filter((x) => x.status === "ALERT").length}</div>
+        </div>
+        <div className="kpi-card">
+          <div className="kpi-label">INVALID / ERROR</div>
+          <div className="kpi-val" style={{ color: "#cbd5e1" }}>{items.filter((x) => ["INVALID", "ERROR"].includes(x.status)).length}</div>
+        </div>
+      </div>
+
       <div className="card">
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
           <div>

@@ -46,14 +46,12 @@ export default function AppShell({ children, requiredRoles }) {
             <>
               <Link href="/submit">ส่งชุดภาพ</Link>
               <Link href="/results">ผลการตรวจ</Link>
-              <Link href="/video">🎬 วิดีโอ (แถม)</Link>
             </>
           )}
           {user?.role === "reviewer" && (
             <>
               <Link href="/results">ผลการตรวจทั้งหมด</Link>
               <Link href="/report">รายงานรายวัน</Link>
-              <Link href="/video">🎬 วิดีโอ (แถม)</Link>
             </>
           )}
           {user?.role === "admin" && <Link href="/telemetry">สถานะระบบ</Link>}
