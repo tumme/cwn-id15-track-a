@@ -1,7 +1,7 @@
 export const MAX_FILE_BYTES = 5 * 1024 * 1024;
 export const MAX_BATCH_SIZE = 30;
 export const MAX_NORMAL_PENDING = 200;
-export const OK_RATE_RED_THRESHOLD = 70.0; // G10 for RoadCount (< 70.0 -> red)
+export const OK_RATE_RED_THRESHOLD = 60.0; // G10 for RoadCount (< 70.0 -> red)
 
 export function isBugMode() {
   return process.env.BUG_MODE === "1";
@@ -49,37 +49,25 @@ export function validateBatchMeta(count, urgent, bugMode = isBugMode()) {
   return null;
 }
 
-export function evaluateRoadCount(answer, shortSide, bugMode = isBugMode()) {
-  // R4: shortSide < 320 -> INVALID (highest precedence per G7)
-  if (shortSide < 320) {
-    return "INVALID";
-  }
-  const car = Number(answer?.car || 0);
-  const bus = Number(answer?.bus || 0);
-  const truck = Number(answer?.truck || 0);
-  const T = car + bus + truck;
-  const H = bus + truck;
+export function evaluateRoadCount(answer, _shortSide, bugMode = isBugMode()) {
+  const cola = Number(answer?.cola ?? 0);
+  const fanta = Number(answer?.fanta ?? 0);
+  const sprite = Number(answer?.sprite ?? 0);
+  const T = cola + fanta + sprite;
+  const N = Math.min(cola, fanta, sprite);
 
-  // Priority rank: OK=0, WARN=1, ALERT=2
-  let rank = 0;
+  // R4: T == 0 || T > 45 -> INVALID (BUG-02: T > 44)
+  const tMax = bugMode ? 44 : 45;
+  if (T === 0 || T > tMax) return "INVALID";
 
-  // R1: T <= 15 OK, 16..30 WARN, >= 31 ALERT (BUG-01: >= 32 ALERT)
-  const alertThreshold = bugMode ? 32 : 31;
-  if (T >= alertThreshold) {
-    rank = Math.max(rank, 2);
-  } else if (T >= 16) {
-    rank = Math.max(rank, 1);
-  }
-
-  // R2: T >= 1 && H * 100 > 40 * T -> at least WARN (BUG-02: >= 40 * T)
-  if (T >= 1 && (bugMode ? H * 100 >= 40 * T : H * 100 > 40 * T)) {
-    rank = Math.max(rank, 1);
-  }
-
-  // R3: truck >= 8 -> ALERT
-  if (truck >= 8) {
-    rank = Math.max(rank, 2);
-  }
+  let rank = 0; // OK=0, WARN=1, ALERT=2
+  // R1: T >= 20 -> OK (BUG-01: T >= 21), 10..19 -> WARN, < 10 -> ALERT
+  if (T < 10) rank = Math.max(rank, 2);
+  else if (T < (bugMode ? 21 : 20)) rank = Math.max(rank, 1);
+  // R2: N == 0 -> ALERT
+  if (N === 0) rank = Math.max(rank, 2);
+  // R3: N == 1 || N == 2 -> at least WARN
+  else if (N <= 2) rank = Math.max(rank, 1);
 
   return ["OK", "WARN", "ALERT"][rank];
 }

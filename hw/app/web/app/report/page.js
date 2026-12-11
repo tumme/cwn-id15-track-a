@@ -30,7 +30,7 @@ export default function ReportPage() {
     <AppShell requiredRoles={["reviewer"]}>
       <div className="card">
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-          <h2 style={{ margin: 0 }}>รายงานรายวัน (เกณฑ์สีแดง &lt; 70.0%)</h2>
+          <h2 style={{ margin: 0 }}>รายงานรายวัน (เกณฑ์สีแดง &lt; 60.0%)</h2>
           <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
             <input
               data-testid="report-date"

@@ -41,7 +41,7 @@ export default function AppShell({ children, requiredRoles }) {
     <>
       <nav className="nav">
         <div className="nav-links">
-          <strong>🚦 RoadCount</strong>
+          <strong>🚦 CoolerCheck</strong>
           {user?.role === "staff" && (
             <>
               <Link href="/submit">ส่งชุดภาพ</Link>
@@ -79,7 +79,7 @@ export default function AppShell({ children, requiredRoles }) {
 
       <footer className="footer-stamp" data-testid="build-stamp">
         <span>
-          RoadCount (ข้อ 1) · tag={stamp?.tag || "hw-15a-000000"} · mode={stamp?.aiMode || "mock"} ·
+          CoolerCheck (ข้อ 10) · tag={stamp?.tag || "hw-15a-000000"} · mode={stamp?.aiMode || "mock"} ·
           commit={stamp?.commit || "dev"}
           {stamp?.instanceId ? ` · instance=${stamp.instanceId}` : ""}
         </span>
