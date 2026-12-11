@@ -149,11 +149,9 @@ export default function ResultsPage() {
       <div className="card">
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
           <div>
-            <h2 style={{ margin: 0 }}>ผลการตรวจจราจร ({items.length} รายการ)</h2>
+            <h2 style={{ margin: 0 }}>ผลการนับขวดในตู้แช่ ({items.length} รายการ)</h2>
             <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 4 }}>
-              สีกรอบ: <span style={{ color: CLS_COLORS.car }}>■ car</span> ·{" "}
-              <span style={{ color: CLS_COLORS.bus }}>■ bus</span> ·{" "}
-              <span style={{ color: CLS_COLORS.truck }}>■ truck</span> (คลิกที่ภาพเพื่อขยายดูกรอบ)
+              คลาส/ฟิลด์: cola / fanta / sprite
             </div>
           </div>
           <button className="btn-secondary" onClick={load}>
@@ -166,11 +164,11 @@ export default function ResultsPage() {
             <thead>
               <tr>
                 <th>ลำดับ</th>
-                <th>ภาพ + กรอบรถ</th>
+                <th>ภาพตัวอย่าง</th>
                 <th>ไฟล์</th>
                 <th>เขต</th>
                 <th>ด่วน</th>
-                <th>ผลนับ (car/bus/truck)</th>
+                <th>ผลนับ (Cola / Fanta / Sprite)</th>
                 <th>สถานะ</th>
                 <th>ลอง</th>
                 <th>Upstream</th>
@@ -182,7 +180,7 @@ export default function ResultsPage() {
                 const ans = it.answer_json || {};
                 const counts =
                   it.answer_json != null
-                    ? `${ans.car ?? 0} / ${ans.bus ?? 0} / ${ans.truck ?? 0}`
+                    ? `Cola:${ans.cola ?? 0} · Fanta:${ans.fanta ?? 0} · Sprite:${ans.sprite ?? 0}`
                     : it.error_text || "—";
                 return (
                   <tr
@@ -260,8 +258,7 @@ export default function ResultsPage() {
                   {previewItem.status}
                 </span>
                 <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 4 }}>
-                  ขนาด {previewItem.width}×{previewItem.height}px · car={previewItem.answer_json?.car ?? 0} ·{" "}
-                  bus={previewItem.answer_json?.bus ?? 0} · truck={previewItem.answer_json?.truck ?? 0} ·
+                  ขนาด {previewItem.width}×{previewItem.height}px · ผลลัพธ์: {JSON.stringify(previewItem.answer_json || {})} ·
                   กรอบที่แสดง {(previewItem.raw_json?.boxes || []).length} กรอบ
                 </div>
               </div>
