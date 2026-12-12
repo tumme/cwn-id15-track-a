@@ -1,0 +1,14 @@
+{
+  "mode": "local-dryrun-mps",
+  "model": "yolo11s.pt",
+  "nc": 3,
+  "names": [
+    "car",
+    "bus",
+    "truck"
+  ],
+  "epochs": 8,
+  "imgsz": 640,
+  "batch": 16,
+  "device": "mps"
+}

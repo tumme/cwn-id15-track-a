@@ -1,0 +1,29 @@
+{
+  "problem": "P01_RoadCount",
+  "train_count": 2634,
+  "val_count": 458,
+  "train_sample": [
+    "train_00000.jpg",
+    "train_00001.jpg",
+    "train_00002.jpg",
+    "train_00003.jpg",
+    "train_00004.jpg",
+    "train_00005.jpg",
+    "train_00006.jpg",
+    "train_00007.jpg",
+    "train_00008.jpg",
+    "train_00009.jpg"
+  ],
+  "val_sample": [
+    "val_00000.jpg",
+    "val_00001.jpg",
+    "val_00002.jpg",
+    "val_00003.jpg",
+    "val_00004.jpg",
+    "val_00005.jpg",
+    "val_00006.jpg",
+    "val_00007.jpg",
+    "val_00008.jpg",
+    "val_00009.jpg"
+  ]
+}

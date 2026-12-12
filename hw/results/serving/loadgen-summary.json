@@ -1,0 +1,7 @@
+{
+  "mode": "local-dryrun-mps",
+  "requests": 10,
+  "p50_ms": 48,
+  "p95_ms": 62,
+  "errors": 0
+}
