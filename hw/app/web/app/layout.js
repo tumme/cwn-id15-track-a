@@ -1,8 +1,8 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "CoolerCheck · Teaching CWN",
-  description: "ส่งชุดภาพกล้องในตู้แช่ (CoolerCheck)",
+  title: "CoolerCheck · ข้อ 10 (CWN ID15)",
+  description: "ระบบจะนับขวดเครื่องดื่ม 3 ยี่ห้อ (Cola / Fanta / Sprite) และตรวจสต็อกอัตโนมัติ",
 };
 
 export default function RootLayout({ children }) {

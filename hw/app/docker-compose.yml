@@ -50,6 +50,7 @@ services:
       AI_BASE_URL: "${AI_BASE_URL:-http://nginx:8080}"
       AI_API_KEY: "${AI_API_KEY:-mock-dev-key}"
       ENABLE_TEST_API: "${ENABLE_TEST_API:-1}"
+      AUTO_LOGIN_USER: "${AUTO_LOGIN_USER:-}"
       TEST_KEY: "${TEST_KEY:-hw-test-key}"
       BUG_MODE: "${BUG_MODE:-0}"
       MOCK_DELAY_MS: "${MOCK_DELAY_MS:-200}"
