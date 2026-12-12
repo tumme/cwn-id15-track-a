@@ -721,14 +721,11 @@ export default function ResultsPage() {
                         <div className={`rc-media ${PORTRAIT_PIDS.has(PID) ? "portrait" : "wide"}`} onClick={() => setDetailItem(it.id)} title="คลิกเพื่อขยายดูรายละเอียด">
                           <AnnotatedImage item={it} maxWidth="100%" showLabels={false} />
                           {isProc && (
-                          <>
-                            <div className="rc-scan-grid" />
-                            <div className="rc-scan-beam" />
-                            <i className="rc-corner c1" />
-                            <i className="rc-corner c2" />
-                            <i className="rc-corner c3" />
-                            <i className="rc-corner c4" />
-                          </>
+                          <div className="rc-mark-layer">
+                            <div className="rc-mbox m1" data-lbl="MARK 01 · DETECT" />
+                            <div className="rc-mbox m2" data-lbl="MARK 02 · ANALYZE" />
+                            <div className="rc-mbox m3" data-lbl="MARK 03 · VERIFY" />
+                          </div>
                         )}
                         <span className="rc-seq">#{it.seq != null ? String(it.seq).padStart(2, "0") : "—"}</span>
                           <span className="rc-st">
