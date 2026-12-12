@@ -191,7 +191,6 @@ main.container.narrow { max-width: 1080px; }
   border-radius: 4px;
   padding: 22px 24px 20px;
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03);
-  animation: rise 0.45s ease both;
 }
 .tile { display: flex; flex-direction: column; min-height: 270px; }
 .t-head { display: flex; align-items: center; gap: 10px; }
@@ -249,7 +248,6 @@ main.container.narrow { max-width: 1080px; }
   aspect-ratio: 3 / 4;
   background: #fff;
   border: 1px solid var(--line);
-  animation: pop 0.28s ease both;
   overflow: hidden;
 }
 .th img { width: 100%; height: 100%; object-fit: cover; }
@@ -401,7 +399,6 @@ main.container.narrow { max-width: 1080px; }
   background: #fff;
   border: 1px solid var(--line);
   overflow: hidden;
-  animation: pop 0.35s ease both;
 }
 .pt img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(0.85) brightness(1.1); opacity: 0.55; transition: 0.5s; }
 .pt.scan img { opacity: 0.85; filter: grayscale(0.35); }
@@ -479,7 +476,7 @@ main.container.narrow { max-width: 1080px; }
 .srow.active .n::after { content: '●'; font-size: 8px; color: var(--red); vertical-align: super; margin-left: 4px; }
 
 /* ---- Table Panel ---- */
-.panel { background: var(--card); border-radius: 4px; animation: rise 0.45s ease both; }
+.panel { background: var(--card); border-radius: 4px; }
 .toolbar {
   display: flex;
   align-items: center;
