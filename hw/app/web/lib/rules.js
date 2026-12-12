@@ -99,3 +99,17 @@ export function bangkokToday() {
     day: "2-digit",
   }).format(new Date());
 }
+
+// Which R1–R4 rules this answer triggers, for the results page. Mirrors evaluateRoadCount (without BUG_MODE).
+export function explainStatus(answer) {
+  const c = { cola: Number(answer?.cola ?? 0), fanta: Number(answer?.fanta ?? 0), sprite: Number(answer?.sprite ?? 0) };
+  const T = c.cola + c.fanta + c.sprite;
+  const [lowName, N] = Object.entries(c).sort((x, y) => x[1] - y[1])[0];
+  if (T === 0 || T > 45) return [{ rule: "R4", level: "INVALID", text: T === 0 ? "ไม่พบขวด (T = 0)" : `ขวด ${T} > 45` }];
+  const out = [];
+  if (T < 10) out.push({ rule: "R1", level: "ALERT", text: `ขวดรวม ${T} < 10` });
+  else if (T < 20) out.push({ rule: "R1", level: "WARN", text: `ขวดรวม ${T} อยู่ช่วง 10–19` });
+  if (N === 0) out.push({ rule: "R2", level: "ALERT", text: `${lowName} หมด` });
+  else if (N <= 2) out.push({ rule: "R3", level: "WARN", text: `${lowName} เหลือ ${N}` });
+  return out;
+}
