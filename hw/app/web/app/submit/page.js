@@ -299,8 +299,18 @@ export default function SubmitPage() {
               </div>
             </div>
 
-            <label style={{ position: "absolute", opacity: 0, width: 1, height: 1, overflow: "hidden", pointerEvents: "none" }} aria-hidden="true">
-              <input data-testid="submit-urgent" type="checkbox" checked={urgent} onChange={(e) => setUrgent(e.target.checked)} />
+            <label className={`urgent ${urgent ? "on" : ""}`}>
+              <input
+                data-testid="submit-urgent"
+                type="checkbox"
+                checked={urgent}
+                onChange={(e) => setUrgent(e.target.checked)}
+                style={{ width: 18, height: 18, accentColor: "var(--red)", cursor: "pointer", flex: "none" }}
+              />
+              <div>
+                <strong>งานด่วน (G3 · ลัดคิว 4:1)</strong>
+                <small>สาขาขายดีเร่งเติมของ · ไม่เกิน 5 รูป</small>
+              </div>
             </label>
 
             <div className="err" data-testid="submit-error">

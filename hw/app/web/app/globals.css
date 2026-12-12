@@ -895,3 +895,44 @@ footer.footer-stamp {
   animation: sh 1.2s linear infinite;
 }
 @keyframes sh { to { background-position: -200% 0; } }
+
+
+/* ---- Live Bounding-Box Marking Animation while AI is processing ---- */
+.rc-mark-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.rc-mbox {
+  position: absolute;
+  border: 2px solid var(--red);
+  background: rgba(238, 59, 59, 0.08);
+  border-radius: 2px;
+  opacity: 0;
+  animation: markLock 1.8s ease-in-out infinite;
+}
+.rc-mbox::before {
+  content: attr(data-lbl);
+  position: absolute;
+  top: -16px;
+  left: -2px;
+  background: var(--red);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 2px 2px 0 0;
+  white-space: nowrap;
+}
+.rc-mbox.m1 { left: 10%; top: 14%; width: 42%; height: 22%; animation-delay: 0s; border-color: #111; background: rgba(17,17,17,0.08); }
+.rc-mbox.m1::before { background: #111; }
+.rc-mbox.m2 { left: 28%; top: 44%; width: 54%; height: 22%; animation-delay: 0.45s; border-color: #c98a12; background: rgba(201,138,18,0.10); }
+.rc-mbox.m2::before { background: #c98a12; }
+.rc-mbox.m3 { left: 16%; top: 72%; width: 68%; height: 18%; animation-delay: 0.9s; }
+@keyframes markLock {
+  0%   { opacity: 0; transform: scale(1.08); }
+  20%  { opacity: 1; transform: scale(1); }
+  75%  { opacity: 0.95; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.98); }
+}
