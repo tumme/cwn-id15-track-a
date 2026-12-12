@@ -111,3 +111,16 @@ export function bangkokToday() {
     day: "2-digit",
   }).format(new Date());
 }
+
+// Which R1–R4 rules this answer triggers, for the results page. Mirrors evaluateRoadCount (without BUG_MODE).
+export function explainStatus(answer, shortSide) {
+  if (shortSide < 320) return [{ rule: "R4", level: "INVALID", text: `ด้านสั้น ${shortSide}px < 320` }];
+  const car = Number(answer?.car || 0), bus = Number(answer?.bus || 0), truck = Number(answer?.truck || 0);
+  const T = car + bus + truck, H = bus + truck;
+  const out = [];
+  if (T >= 31) out.push({ rule: "R1", level: "ALERT", text: `รถทั้งหมด ${T} ≥ 31` });
+  else if (T >= 16) out.push({ rule: "R1", level: "WARN", text: `รถทั้งหมด ${T} อยู่ช่วง 16–30` });
+  if (T >= 1 && H * 100 > 40 * T) out.push({ rule: "R2", level: "WARN", text: `รถใหญ่ ${H}/${T} เกิน 40%` });
+  if (truck >= 8) out.push({ rule: "R3", level: "ALERT", text: `รถบรรทุก ${truck} ≥ 8` });
+  return out;
+}
