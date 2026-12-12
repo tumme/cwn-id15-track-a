@@ -29,3 +29,14 @@ export async function GET() {
 
   return NextResponse.json({ items: res.rows, user });
 }
+
+export async function DELETE() {
+  if (!process.env.AUTO_LOGIN_USER) {
+    return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  }
+  await ensureDb();
+  await pool.query("DELETE FROM overrides");
+  await pool.query("DELETE FROM items");
+  await pool.query("UPDATE dispatcher_state SET paused = FALSE, consecutive_urgent = 0, next_seq = 1 WHERE id = 1");
+  return NextResponse.json({ ok: true });
+}

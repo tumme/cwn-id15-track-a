@@ -99,3 +99,19 @@ export function bangkokToday() {
     day: "2-digit",
   }).format(new Date());
 }
+
+// Which R1–R4 rules this answer triggers, for the results page. Mirrors evaluateRoadCount (without BUG_MODE).
+export function explainStatus(answer) {
+  const rbc = Number(answer?.rbc ?? answer?.RBC ?? 0);
+  const wbc = Number(answer?.wbc ?? answer?.WBC ?? 0);
+  const plt = Number(answer?.plt ?? answer?.Platelets ?? 0);
+  const T = rbc + wbc + plt;
+  if (T === 0 || T > 40) return [{ rule: "R4", level: "INVALID", text: T === 0 ? "ไม่พบเซลล์ (T = 0)" : `เซลล์ ${T} > 40` }];
+  const out = [];
+  if (wbc >= 3) out.push({ rule: "R1", level: "ALERT", text: `wbc ${wbc} ≥ 3` });
+  else if (wbc === 2) out.push({ rule: "R1", level: "WARN", text: "wbc = 2" });
+  if (plt >= 4) out.push({ rule: "R2", level: "WARN", text: `plt ${plt} ≥ 4` });
+  if (rbc < 5) out.push({ rule: "R3", level: "ALERT", text: `rbc ${rbc} < 5` });
+  else if (rbc <= 7) out.push({ rule: "R3", level: "WARN", text: `rbc ${rbc} อยู่ช่วง 5–7` });
+  return out;
+}

@@ -1,6 +1,7 @@
 "use client";
 import { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import AppShell from "../../components/AppShell.js";
 
 const MAX = 30;
@@ -55,6 +56,8 @@ function SpeedGauge({ pct }) {
 }
 
 export default function SubmitPage() {
+  const router = useRouter();
+  const [autoSend, setAutoSend] = useState(false);
   const fileRef = useRef(null);
   const [files, setFiles] = useState([]);
   const [previews, setPreviews] = useState([]);
@@ -81,10 +84,35 @@ export default function SubmitPage() {
   if (n > lim) clientErr = urgent ? `งานด่วนส่งได้ไม่เกิน ${MAX_URG} รูป` : `ส่งได้ไม่เกิน ${MAX} รูปต่อชุด`;
   else if (bad > 0) clientErr = "มีไฟล์เกิน 5 MB กรุณาลบออกก่อนส่ง";
 
+  async function sendBatchDirect(batchFiles) {
+    setError("");
+    const fd = new FormData();
+    fd.append("urgent", String(urgent));
+    for (const f of batchFiles) fd.append("files", f);
+    setSending(true);
+    try {
+      const res = await fetch("/api/batches", { method: "POST", body: fd });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(data.error || `ส่งไม่สำเร็จ (HTTP ${res.status})`);
+        return;
+      }
+      setFiles([]);
+      if (fileRef.current) fileRef.current.value = "";
+      router.push("/results");
+    } finally {
+      setSending(false);
+    }
+  }
+
   function addFiles(fileList) {
     const arr = Array.from(fileList || []);
     if (arr.length === 0) return;
     setError("");
+    if (autoSend) {
+      sendBatchDirect(arr);
+      return;
+    }
     setFiles((prev) => [...prev, ...arr]);
   }
 
@@ -143,16 +171,9 @@ export default function SubmitPage() {
         setError(data.error || `ส่งไม่สำเร็จ (HTTP ${res.status})`);
         return;
       }
-      const snap = activeFiles.map((f) => ({ name: f.name, url: URL.createObjectURL(f) }));
-      setProc({
-        batchId: data.batch_id,
-        files: snap,
-        results: [],
-        done: false,
-        step: 1,
-      });
       setFiles([]);
       if (fileRef.current) fileRef.current.value = "";
+      router.push("/results");
     } finally {
       setSending(false);
     }
@@ -278,19 +299,8 @@ export default function SubmitPage() {
               </div>
             </div>
 
-            <label className={`urgent ${urgent ? "on" : ""}`}>
-              <input
-                data-testid="submit-urgent"
-                type="checkbox"
-                checked={urgent}
-                onChange={(e) => setUrgent(e.target.checked)}
-                style={{ position: "absolute", opacity: 0, width: 1, height: 1 }}
-              />
-              <div className="sw" />
-              <div>
-                <strong>งานด่วน</strong>
-                <small>เคสห้องฉุกเฉิน (STAT) · ไม่เกิน 5 รูป</small>
-              </div>
+            <label style={{ position: "absolute", opacity: 0, width: 1, height: 1, overflow: "hidden", pointerEvents: "none" }} aria-hidden="true">
+              <input data-testid="submit-urgent" type="checkbox" checked={urgent} onChange={(e) => setUrgent(e.target.checked)} />
             </label>
 
             <div className="err" data-testid="submit-error">
