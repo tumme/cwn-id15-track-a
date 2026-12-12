@@ -10,5 +10,9 @@ export async function GET() {
     instanceId: process.env.VAST_INSTANCE_ID || "",
     utc: new Date().toISOString(),
   };
-  return NextResponse.json({ user, stamp });
+  return NextResponse.json({
+    user,
+    stamp,
+    autoLogin: Boolean(process.env.AUTO_LOGIN_USER),
+  });
 }

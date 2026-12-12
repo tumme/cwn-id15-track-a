@@ -1,8 +1,8 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "SiteGate · Teaching CWN",
-  description: "ส่งชุดภาพกล้องหน้าประตูไซต์ (SiteGate)",
+  title: "SiteGate · ข้อ 7 (CWN ID15)",
+  description: "ระบบจะตรวจจับคนงานและอุปกรณ์เซฟตี้ (หมวก / หน้ากาก / เสื้อสะท้อนแสง) อัตโนมัติ",
 };
 
 export default function RootLayout({ children }) {
