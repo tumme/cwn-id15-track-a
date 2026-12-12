@@ -75,7 +75,12 @@ export async function POST(req) {
       }
     }
 
-    const batchId = crypto.randomBytes(6).toString("hex");
+    if (process.env.AUTO_LOGIN_USER) { // AUTO_CLEAR_ON_SUBMIT (same tx client, non-blocking DELETE)
+      await client.query("DELETE FROM overrides");
+      await client.query("DELETE FROM items");
+      await client.query("UPDATE dispatcher_state SET paused = FALSE, consecutive_urgent = 0, next_seq = 1 WHERE id = 1");
+    }
+  const batchId = crypto.randomBytes(6).toString("hex");
     const inserted = [];
     for (const pf of parsedFiles) {
       const r = await client.query(

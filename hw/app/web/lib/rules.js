@@ -100,3 +100,21 @@ export function bangkokToday() {
     day: "2-digit",
   }).format(new Date());
 }
+
+// Which R1–R4 rules this answer triggers, for the results page. Mirrors evaluateRoadCount (without BUG_MODE).
+export function explainStatus(answer) {
+  const P = Number(answer?.P ?? answer?.person ?? 0);
+  const NH = Number(answer?.NH ?? answer?.no_hardhat ?? 0);
+  const NM = Number(answer?.NM ?? answer?.no_mask ?? 0);
+  const NV = Number(answer?.NV ?? answer?.no_vest ?? 0);
+  if (P === 0 || P >= 16) return [{ rule: "R4", level: "INVALID", text: P === 0 ? "ไม่พบคน (P = 0)" : `คน ${P} ≥ 16` }];
+  const out = [];
+  if (NH >= 1) out.push({ rule: "R1", level: "ALERT", text: `ไม่สวมหมวก ${NH} คน` });
+  if (NM >= 2) out.push({ rule: "R2", level: "ALERT", text: `ไม่สวมหน้ากาก ${NM} คน ≥ 2` });
+  else if (NM === 1) out.push({ rule: "R2", level: "WARN", text: "ไม่สวมหน้ากาก 1 คน" });
+  if (NV >= 1) {
+    const over = NV * 100 > 50 * P;
+    out.push({ rule: "R3", level: over ? "ALERT" : "WARN", text: `ไม่สวมเสื้อ ${NV}/${P} ${over ? "เกิน" : "ไม่เกิน"} 50%` });
+  }
+  return out;
+}
