@@ -1,0 +1,162 @@
+{
+  "problem": "P01 RoadCount",
+  "track": "A",
+  "tag": "hw-15a-dry001",
+  "blocks": [
+    {
+      "id": "B01",
+      "title": "Read interview & author 15+ User Stories",
+      "skill": "agile-product-owner",
+      "phase": "A1",
+      "depends_on": [],
+      "outputs": [
+        "hw/docs/USER-STORIES.md"
+      ]
+    },
+    {
+      "id": "B02",
+      "title": "Write FR/BR (G1-G12, R1-R4) & NFR",
+      "skill": "product-manager-toolkit",
+      "phase": "A2",
+      "depends_on": [
+        "B01"
+      ],
+      "outputs": [
+        "hw/docs/REQUIREMENTS.md"
+      ]
+    },
+    {
+      "id": "B03",
+      "title": "Design system architecture & DB outbox",
+      "skill": "senior-architect",
+      "phase": "A3",
+      "depends_on": [
+        "B02"
+      ],
+      "outputs": [
+        "hw/docs/DESIGN.md"
+      ]
+    },
+    {
+      "id": "B04",
+      "title": "Author test data matrix & 3 secret bugs",
+      "skill": "senior-qa",
+      "phase": "A4",
+      "depends_on": [
+        "B02"
+      ],
+      "outputs": [
+        "hw/docs/TEST-DATA.md",
+        "hw/docs/BUGS-SECRET.md"
+      ]
+    },
+    {
+      "id": "B05",
+      "title": "Review Phase A docs against rubric A1-A4",
+      "skill": "review",
+      "phase": "A-review",
+      "depends_on": [
+        "B03",
+        "B04"
+      ],
+      "outputs": [
+        "hw/results/answers/A-review.md"
+      ]
+    },
+    {
+      "id": "B06",
+      "title": "Build PostgreSQL outbox, rules engine & dispatcher",
+      "skill": "senior-backend",
+      "phase": "W1",
+      "depends_on": [
+        "B05"
+      ],
+      "outputs": [
+        "hw/app/web/lib/db.js",
+        "hw/app/web/lib/rules.js",
+        "hw/app/web/lib/dispatcher.js"
+      ]
+    },
+    {
+      "id": "B07",
+      "title": "Build Next.js UI (/login, /submit, /results, /report, /telemetry)",
+      "skill": "senior-frontend",
+      "phase": "W2",
+      "depends_on": [
+        "B06"
+      ],
+      "outputs": [
+        "hw/app/web/app/"
+      ]
+    },
+    {
+      "id": "B08",
+      "title": "Configure NGINX least_conn failover & mock-ai-0/1",
+      "skill": "senior-devops",
+      "phase": "W3",
+      "depends_on": [
+        "B06"
+      ],
+      "outputs": [
+        "hw/app/nginx/nginx.conf",
+        "hw/app/mock-ai/server.js"
+      ]
+    },
+    {
+      "id": "B09",
+      "title": "Run Playwright E2E V1-V17, charters & bug-hunt GIFs",
+      "skill": "pw",
+      "phase": "D",
+      "depends_on": [
+        "B07",
+        "B08"
+      ],
+      "outputs": [
+        "hw/test/CHARTERS.md",
+        "hw/test/EXPLORATION.md",
+        "hw/test/BUG-HUNT.md",
+        "hw/evidence/gif/"
+      ]
+    },
+    {
+      "id": "B10",
+      "title": "Train & evaluate YOLO11s (3 classes: car/bus/truck) on Vast.ai GPU (<=60m)",
+      "skill": "senior-ml-engineer",
+      "phase": "M",
+      "depends_on": [
+        "B05"
+      ],
+      "outputs": [
+        "hw/results/train/",
+        "hw/results/eval/"
+      ]
+    },
+    {
+      "id": "B11",
+      "title": "Deploy GPU serving behind NGINX & run loadgen",
+      "skill": "senior-devops",
+      "phase": "C",
+      "depends_on": [
+        "B09",
+        "B10"
+      ],
+      "outputs": [
+        "hw/results/deploy/E2E.md",
+        "hw/evidence/gif/gpu-e2e.gif"
+      ]
+    },
+    {
+      "id": "B12",
+      "title": "Final security, sha256 & hw_checker precheck review",
+      "skill": "review",
+      "phase": "E",
+      "depends_on": [
+        "B11"
+      ],
+      "outputs": [
+        "hw/evidence/PRECHECK.txt",
+        "hw/results/cost.md"
+      ]
+    }
+  ]
+}

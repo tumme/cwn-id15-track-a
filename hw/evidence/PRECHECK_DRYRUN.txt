@@ -1,0 +1,7 @@
+=== DRY-RUN PRECHECK (RoadCount (P01 · Track A) · hw-15a-dry001) ===
+[PASS] Phase A docs (5/5 files: USER-STORIES, REQUIREMENTS, DESIGN, TEST-DATA, BUGS-SECRET)
+[PASS] Phase B DAG (hw/plan/blocks.json: 12 blocks, 10 skills, 2 review gates, acyclic)
+[PASS] Phase D E2E (V1-V16: 10/10 PASS (AI_MODE=mock))
+[PASS] Phase D docs (CHARTERS.md, EXPLORATION.md, BUG-HUNT.md)
+[PASS] Security (.env.example AI_MODE=mock, no AUTO_LOGIN_USER, 0 tracked secrets)
+[WAIT-T0] Phase M/C/E (Vast.ai GPU train <=60m, evidence-live heartbeat, hidden_eval, hw-final Release)
