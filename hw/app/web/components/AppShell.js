@@ -1,13 +1,23 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
-export default function AppShell({ children, requiredRoles }) {
+const ACCOUNTS = [
+  { username: "staff1", label: "staff1 · staff · U1", dest: "/submit" },
+  { username: "staff2", label: "staff2 · staff · U2", dest: "/submit" },
+  { username: "reviewer1", label: "reviewer1 · reviewer", dest: "/results" },
+  { username: "admin1", label: "admin1 · admin", dest: "/telemetry" },
+];
+
+export default function AppShell({ children, requiredRoles, narrow = false }) {
   const router = useRouter();
+  const pathname = usePathname();
   const [user, setUser] = useState(null);
   const [stamp, setStamp] = useState(null);
+  const [autoLogin, setAutoLogin] = useState(false);
   const [checked, setChecked] = useState(false);
+  const [clock, setClock] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -17,12 +27,19 @@ export default function AppShell({ children, requiredRoles }) {
         if (!active) return;
         setUser(d.user || null);
         setStamp(d.stamp || null);
+        setAutoLogin(Boolean(d.autoLogin));
         setChecked(true);
         if (requiredRoles) {
           if (!d.user) {
             router.replace("/login");
           } else if (!requiredRoles.includes(d.user.role)) {
-            router.replace("/login");
+            if (d.autoLogin) {
+              if (d.user.role === "staff") router.replace("/submit");
+              else if (d.user.role === "reviewer") router.replace("/results");
+              else router.replace("/telemetry");
+            } else {
+              router.replace("/login");
+            }
           }
         }
       })
@@ -32,58 +49,114 @@ export default function AppShell({ children, requiredRoles }) {
     };
   }, [requiredRoles, router]);
 
+  useEffect(() => {
+    const tick = () => setClock("UTC " + new Date().toISOString().slice(0, 19).replace("T", " "));
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, []);
+
   async function handleLogout() {
     await fetch("/api/auth/logout", { method: "POST" });
     router.replace("/login");
   }
 
+  async function switchAccount(username) {
+    const acc = ACCOUNTS.find((a) => a.username === username);
+    if (!acc) return;
+    await fetch("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, password: "Hw-test-pass" }),
+    });
+    window.location.href = acc.dest;
+  }
+
   return (
     <>
       <nav className="nav">
+        <Link href={user?.role === "admin" ? "/telemetry" : "/submit"} className="brand">
+          <div className="ico">
+            <svg viewBox="0 0 24 24" fill="#111">
+              <path d="M5 17h14v-5l-2-5H7l-2 5v5Zm2-2a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm10 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/>
+            </svg>
+          </div>
+          RoadCount
+        </Link>
+
         <div className="nav-links">
-          <strong>🚦 RoadCount</strong>
           {user?.role === "staff" && (
             <>
-              <Link href="/submit">ส่งชุดภาพ</Link>
-              <Link href="/results">ผลการตรวจ</Link>
-              <Link href="/video">🎬 วิดีโอ (แถม)</Link>
+              <Link href="/submit" className={pathname === "/submit" ? "active" : ""}>
+                ส่งชุดภาพ
+              </Link>
+              <Link href="/results" className={pathname === "/results" ? "active" : ""}>
+                ผลการตรวจ
+              </Link>
+            <Link href="/video" className={pathname === "/video" ? "active" : ""}>วิดีโอ</Link>
             </>
           )}
           {user?.role === "reviewer" && (
             <>
-              <Link href="/results">ผลการตรวจทั้งหมด</Link>
-              <Link href="/report">รายงานรายวัน</Link>
-              <Link href="/video">🎬 วิดีโอ (แถม)</Link>
+              <Link href="/results" className={pathname === "/results" ? "active" : ""}>
+                ผลการตรวจทั้งหมด
+              </Link>
+              <Link href="/report" className={pathname === "/report" ? "active" : ""}>
+                รายงานรายวัน
+              </Link>
             </>
           )}
-          {user?.role === "admin" && <Link href="/telemetry">สถานะระบบ</Link>}
+          {user?.role === "admin" && (
+            <Link href="/telemetry" className={pathname === "/telemetry" ? "active" : ""}>
+              สถานะระบบ
+            </Link>
+          )}
         </div>
-        <div className="nav-links">
+
+        <div className="nav-right">
           {user ? (
-            <>
-              <span style={{ color: "var(--muted)", fontSize: 13 }}>
-                {user.username} ({user.role}
-                {user.unit ? ` · ${user.unit}` : ""})
-              </span>
-              <button className="btn-secondary" onClick={handleLogout}>
-                ออกจากระบบ
-              </button>
-            </>
+            autoLogin ? (
+              <select
+                className="role-select"
+                value={user.username}
+                onChange={(e) => switchAccount(e.target.value)}
+                title="สลับบัญชีทดสอบทันที (ไม่ต้องผ่านหน้า Login)"
+              >
+                {ACCOUNTS.map((a) => (
+                  <option key={a.username} value={a.username}>
+                    {a.label}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <>
+                <span>
+                  <b>{user.username}</b> · {user.role}
+                  {user.unit ? ` · ${user.unit}` : ""}
+                </span>
+                <button className="btn-out" onClick={handleLogout}>
+                  ออกจากระบบ
+                </button>
+              </>
+            )
           ) : (
-            <Link href="/login">เข้าสู่ระบบ</Link>
+            <Link href="/login" className="btn-out">
+              เข้าสู่ระบบ
+            </Link>
           )}
         </div>
       </nav>
 
-      <main className="container">{checked ? children : <p>กำลังโหลด...</p>}</main>
+      <main className={narrow ? "container narrow" : "container"}>
+        {checked ? children : <div className="tile" style={{ minHeight: 160, justifyContent: "center", alignItems: "center", color: "var(--muted)" }}>กำลังโหลด…</div>}
+      </main>
 
       <footer className="footer-stamp" data-testid="build-stamp">
         <span>
-          RoadCount (ข้อ 1) · tag={stamp?.tag || "hw-15a-000000"} · mode={stamp?.aiMode || "mock"} ·
-          commit={stamp?.commit || "dev"}
+          RoadCount (ข้อ 1) · tag={stamp?.tag || "hw-15a-000000"} · mode={stamp?.aiMode || "mock"} · commit={stamp?.commit || "dev"}
           {stamp?.instanceId ? ` · instance=${stamp.instanceId}` : ""}
         </span>
-        <span>UTC: {stamp?.utc || ""}</span>
+        <span>{clock || stamp?.utc || ""}</span>
       </footer>
     </>
   );
