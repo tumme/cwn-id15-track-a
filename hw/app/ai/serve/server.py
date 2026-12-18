@@ -30,17 +30,17 @@ queue: asyncio.Queue = asyncio.Queue()
 
 def parse_result(res) -> dict[str, Any]:
     boxes = []
-    counts: dict[str, int] = {}
-    for name in model.names.values():
-        counts[str(name)] = 0
+    # problem 7 answer schema: counts of the 4 classes used, from boxes with conf >= conf_threshold
+    keys = {"Person": "P", "NO-Hardhat": "NH", "NO-Mask": "NM", "NO-Safety Vest": "NV"}
+    counts: dict[str, int] = {"P": 0, "NH": 0, "NM": 0, "NV": 0}
     if res.boxes is not None:
         for b in res.boxes:
             cls_name = str(model.names[int(b.cls.item())])
             conf = round(float(b.conf.item()), 4)
             x1, y1, x2, y2 = [round(float(v), 1) for v in b.xyxy[0].tolist()]
             boxes.append({"cls": cls_name, "conf": conf, "xyxy": [x1, y1, x2, y2]})
-            if conf >= CONF_THR:
-                counts[cls_name] = counts.get(cls_name, 0) + 1
+            if conf >= CONF_THR and cls_name in keys:
+                counts[keys[cls_name]] += 1
     return {
         "raw": {"boxes": boxes, "conf_threshold": CONF_THR, "imgsz": IMGSZ},
         "answer": counts,
