@@ -1,7 +1,7 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import AppShell from "../../components/AppShell.js";
+import AppShell from "../../components/AppShell";
 
 const MAX = 30;
 const MAX_URG = 5;
