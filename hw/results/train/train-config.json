@@ -1,0 +1,14 @@
+{
+  "tag": "hw-15a-c3bv3n",
+  "base_model": "yolo11s.pt",
+  "method": "finetune",
+  "seed": 2404432068,
+  "epochs": 30,
+  "batch_size": 32,
+  "learning_rate": 0.01,
+  "image_size": 640,
+  "lora_rank": null,
+  "gpus": 2,
+  "conf_threshold": 0.25,
+  "selected_checkpoint": "weights/best.pt"
+}
