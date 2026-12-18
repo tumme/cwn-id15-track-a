@@ -3,7 +3,7 @@
 **ระบบ:** SiteGate — ระบบตรวจอุปกรณ์ความปลอดภัยหน้าประตูไซต์ก่อสร้าง (`NO-Hardhat`, `NO-Mask`, `NO-Safety Vest`, `Person`)  
 **แทร็ก:** A (YOLO11s Fine-tune · FastAPI Micro-batching · NGINX `least_conn`)  
 **ผู้จัดทำ:** เกียรติบรรจง ชาวน่าน · **รหัสพนักงาน:** 33562 · **เลขผู้สอบ:** 15 · **Repo:** `cwn-id15-track-a`  
-**ป้ายเครื่อง (`STUDENT_TAG`):** `hw-15a-<nonce6>` *(กำหนดค่าจริงจาก Nonce วัน T0)*  
+**ป้ายเครื่อง (`STUDENT_TAG`):** `hw-15a-c3bv3n` *(กำหนดค่าจริงจาก Nonce วัน T0)*  
 **อ้างอิง:** [USER-STORIES.md](USER-STORIES.md) · `problems/07_sitegate.md` · `README.md`
 
 ---
@@ -22,7 +22,7 @@
 | **FR-08** | รายงานสรุปรายวันและส่งออก CSV (`/report`) | ผู้ตรวจทานเลือกวันที่ (`report-date`, ค่าเริ่มต้นวันนี้ตาม `Asia/Bangkok`) เพื่อดูตารางสรุปรายวันแยกตามไซต์ `U1` และ `U2` ตาม G9–G10 (เกณฑ์สีแดง < 90.0%) และกดดาวน์โหลด CSV (`report-export-csv`) ตามรูปแบบคอลัมน์ G11 |
 | **FR-09** | หน้าติดตามสถานะระบบ (`/telemetry`) | ผู้ดูแลระบบ (`admin1`) เท่านั้นที่เข้าดู `/telemetry` เพื่อดูจำนวนงานปกติที่ค้างคิว (`telemetry-pending`) และสถานะของแต่ละ upstream (`upstream-row` พร้อม `data-upstream`, `data-state`, `data-count`) |
 | **FR-10** | การบังคับใช้สิทธิ์ตามบทบาท (RBAC · G12) | ตรวจสิทธิ์ทั้งระดับหน้าเว็บ (middleware/SSR redirect ไป `/login` หรือตอบ `403`) และระดับ API (ตอบ `401`/`403`) ตามเมทริกซ์สิทธิ์ G12 |
-| **FR-11** | ป้ายรุ่นระบบ (`build-stamp`) และ Health Check | แสดง `build-stamp` ท้ายทุกหน้า (`STUDENT_TAG`, `AI_MODE`, short commit, server UTC time, และ Vast instance id ในโหมด GPU) และมี `GET /api/health` ตอบ `200` `{"status":"ok"}` เมื่อเว็บและฐานข้อมูลพร้อม |
+| **FR-11** | ป้ายรุ่นระบบ (`build-stamp`) และ Health Check | แสดง `build-stamp` ท้ายทุกหน้า (`STUDENT_TAG`, `AI_MODE`, short commit, server UTC time, และ Modal task id ในโหมด GPU) และมี `GET /api/health` ตอบ `200` `{"status":"ok"}` เมื่อเว็บและฐานข้อมูลพร้อม |
 | **FR-12** | โหมดจำลองและ Test API | รองรับ `AI_MODE=mock` ผ่าน container `nginx` + `mock-ai-0` + `mock-ai-1` (อ่านค่าจากชื่อไฟล์ `^p([0-9]+)_nh([0-9]+)_nm([0-9]+)_nv([0-9]+)`, ค่าตั้งต้น `p3_nh0_nm0_nv0`, รองรับ `poison`/`fail2`) และเปิด `POST /api/test/reset` กับ `POST /api/test/dispatcher` เมื่อ `ENABLE_TEST_API=1` และส่ง header `X-Test-Key: hw-test-key` |
 | **FR-13** | โหมดทดสอบบั๊ก (`BUG_MODE=1`) | เมื่อตั้ง `BUG_MODE=1` โมดูลกติกา (`web/lib/rules.ts`) ต้องทำให้เกิดความผิดพลาดที่ค่าขอบจำนวน 3 กติกาจากกลุ่ม R1–R4 และ G3–G6 ตามที่ระบุใน `BUGS-SECRET.md` โดยไม่แสดงคำใบ้บนหน้าเว็บ |
 | **FR-14** | ไปป์ไลน์เตรียมข้อมูลและเทรนโมเดล (`ai/train/`) | ดาวน์โหลด `construction-site-safety` รุ่น 28 (Roboflow Universe, YOLO format), ใช้ Training Set 2,605 ภาพ และ Validation Set 114 ภาพทั้งหมดโดยห้ามแตะ Test Set (82 ภาพ), สร้าง `split.json`, `data.yaml`, `train-config.json`, `DATA-CARD.md`, เทรน `yolo11s.pt` ครบ 10 คลาสด้วย `SEED` จาก Nonce (≥ 10 epochs, ≤ 60 นาที), เซฟ `baseline.pt` จบ epoch 3 และ `best.pt`, บันทึก `train-log.csv`, `val-log.csv`, `val_predictions.jsonl`, `COMPARE.md` |

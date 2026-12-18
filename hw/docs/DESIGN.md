@@ -3,7 +3,7 @@
 **ระบบ:** SiteGate — ตรวจอุปกรณ์ความปลอดภัยหน้าประตูไซต์ก่อสร้าง (`NO-Hardhat`, `NO-Mask`, `NO-Safety Vest`, `Person`)  
 **แทร็ก:** A · YOLO11s Fine-tune · FastAPI Micro-batching · NGINX `least_conn` + Passive Failover  
 **ผู้จัดทำ:** เกียรติบรรจง ชาวน่าน · **รหัสพนักงาน:** 33562 · **เลขผู้สอบ:** 15 · **Repo:** `cwn-id15-track-a`  
-**ป้ายเครื่อง (`STUDENT_TAG`):** `hw-15a-<nonce6>` *(กำหนดค่าจริงจาก Nonce วัน T0)*  
+**ป้ายเครื่อง (`STUDENT_TAG`):** `hw-15a-c3bv3n` *(กำหนดค่าจริงจาก Nonce วัน T0)*  
 **อ้างอิง:** [REQUIREMENTS.md](REQUIREMENTS.md) · [USER-STORIES.md](USER-STORIES.md) · `problems/07_sitegate.md` · `README.md`
 
 ---
@@ -12,7 +12,7 @@
 
 ระบบแบ่งเป็น 2 ฝั่งที่สื่อสารกันด้วย HTTP โดยตรง (**ไม่มี message broker**):
 1. **เครื่องเรา (`hw/app/docker-compose.yml`)**: เว็บ Next.js (พอร์ต `3430`), PostgreSQL 16 (เก็บข้อมูลหลัก + Outbox Queue), Outbox Dispatcher, และชุดโหมดจำลอง (`nginx`, `mock-ai-0`, `mock-ai-1`)
-2. **เครื่องเช่า GPU (2 GPU บน Vast.ai, โหมด `AI_MODE=gpu`)**: NGINX 1.27 (พอร์ต `8080`, พอร์ตเดียวที่เปิดออกอินเทอร์เน็ต) กระจายโหลดด้วย `least_conn` + Passive Failover ไปยัง FastAPI Micro-batching 8 process (`8101–8104` บน GPU 0 และ `8201–8204` บน GPU 1)
+2. **เครื่องเช่า GPU (2× NVIDIA L4 บน Modal, โหมด `AI_MODE=gpu`, `hw/app/ai/serve/modal_app.py`)**: NGINX (พอร์ต `8080` ภายใน container, เปิดออกอินเทอร์เน็ตผ่าน HTTPS URL ของ Modal เท่านั้น) กระจายโหลดด้วย `least_conn` + Passive Failover ไปยัง FastAPI Micro-batching 8 process (`8101–8104` บน GPU 0 และ `8201–8204` บน GPU 1)
 
 ```mermaid
 flowchart LR
@@ -31,7 +31,7 @@ flowchart LR
         MOCKNGX -->|"access_log"| MLOG["hw/app/logs/nginx_access.log"]
     end
 
-    subgraph GPU["Rented Node (2x GPU · Vast.ai · STUDENT_TAG)"]
+    subgraph GPU["Rented Node (2x L4 · Modal · STUDENT_TAG)"]
         NGX["NGINX 1.27 (:8080 least_conn + Failover)"]
         G0["GPU 0: FastAPI Micro-batch (:8101-:8104)"]
         G1["GPU 1: FastAPI Micro-batch (:8201-:8204)"]
@@ -47,7 +47,7 @@ flowchart LR
 **หลักการออกแบบสำคัญ:**
 - เครื่องเช่า GPU ไม่สามารถเรียกกลับมาหาเครื่องเราได้ → **Dispatcher เป็นฝ่ายเรียก NGINX เสมอ** (pull จาก PostgreSQL Outbox → push ผ่าน HTTP ไป NGINX)
 - **กติกา R1–R4 และ G7 คิดที่ฝั่งเว็บ/Dispatcher เสมอ** (`web/lib/rules.ts` เป็น Single Source of Truth) ฝั่ง GPU/Mock คืนเฉพาะ `raw` และ `answer` (`P`, `NH`, `NM`, `NV`)
-- สลับโหมดด้วย `.env`: `AI_MODE=mock` ชี้ `AI_BASE_URL=http://nginx:8080` · `AI_MODE=gpu` ชี้ `AI_BASE_URL=http://<VAST_IP>:<PORT>`
+- สลับโหมดด้วย `.env`: `AI_MODE=mock` ชี้ `AI_BASE_URL=http://nginx:8080` · `AI_MODE=gpu` ชี้ `AI_BASE_URL=https://<workspace>--cwn-id15-track-a-serve-serve.modal.run`
 
 ---
 
@@ -309,7 +309,7 @@ stateDiagram-v2
 ### 5.4 NGINX Configuration & Log Format (Track A Micro-batching Ports)
 
 ```nginx
-log_format hw '$request_id|$msec|$upstream_addr|$upstream_response_time|$request_time|$status|$request_method|$uri|hw-15a-<nonce6>';
+log_format hw '$request_id|$msec|$upstream_addr|$upstream_response_time|$request_time|$status|$request_method|$uri|hw-15a-c3bv3n';
 access_log /root/hw/results/serving/nginx_access.log hw;   # โหมดจำลอง: /var/log/nginx/nginx_access.log -> hw/app/logs/nginx_access.log
 error_log  /root/hw/results/serving/nginx_error.log warn;
 
@@ -403,8 +403,8 @@ docker compose up -d --build
   - `TEST_KEY=hw-test-key`
   - `BUG_MODE=0`
   - `MOCK_DELAY_MS=200`
-  - `STUDENT_TAG=hw-15a-<nonce6>`
-  - `VAST_INSTANCE_ID=` (ว่างในโหมด mock, ใส่ instance id ในโหมด GPU)
+  - `STUDENT_TAG=hw-15a-c3bv3n`
+  - `MODAL_TASK_ID=` (ว่างในโหมด mock, ใส่ task id ของ container serve บน Modal ในโหมด GPU)
   - `TZ=Asia/Bangkok`
 - service ใน `docker-compose.yml` ใช้ชื่อตรงตามข้อกำหนด: `web` · `db` · `nginx` · `mock-ai-0` · `mock-ai-1`
 - NGINX ของโหมดจำลองใช้ `least_conn` + Failover และ `log_format hw` เขียนล็อกที่ `hw/app/logs/nginx_access.log` (mount ออกมานอก container)
@@ -448,7 +448,7 @@ docker compose up -d --build
 | แก้ผล | กล่องโต้ตอบใน `/results` | `override-status` (select) · `override-reason` · `override-submit` · `override-error` | เหตุผล < 10 ตัวอักษร (หลัง trim) แสดง `override-error` |
 | รายงานรายวัน | `/report` | `report-date` (`<input type="date">`) · `report-row` (1 แถวต่อ 1 ไซต์) · `report-export-csv` | เปิดมาเป็นวันนี้ตาม `Asia/Bangkok` · `total = OK + WARN + ALERT + INVALID + ERROR` |
 | สถานะระบบ | `/telemetry` | `telemetry-pending` (จำนวนรายการปกติที่ `QUEUED` + `PROCESSING`) · `upstream-row` (1 แถวต่อ 1 upstream) | อัปเดตสด (polling ทุก 2 วินาที) |
-| ทุกหน้า | Footer | `build-stamp` | แสดง `STUDENT_TAG` · `AI_MODE` · short commit · เวลา UTC ของเซิร์ฟเวอร์ (โหมด GPU แสดง Vast instance id ด้วย) |
+| ทุกหน้า | Footer | `build-stamp` | แสดง `STUDENT_TAG` · `AI_MODE` · short commit · เวลา UTC ของเซิร์ฟเวอร์ (โหมด GPU แสดง Modal task id ด้วย) |
 
 | องค์ประกอบ | แอตทริบิวต์ที่ต้องมี |
 |---|---|

@@ -8,7 +8,7 @@ Automatically runs:
 
 Usage:
     modal volume put hw-data /path/to/dataset_yolo /track_a
-    modal run --detach modal_train_track_a.py --data-yaml /data/track_a/data.yaml --epochs 30 --name roadcount
+    modal run --detach modal_train_track_a.py --data-yaml /data/track_a/data.yaml --epochs 30 --name sitegate
     modal volume get hw-results track_a_train ./hw/results/train/
 """
 import modal
