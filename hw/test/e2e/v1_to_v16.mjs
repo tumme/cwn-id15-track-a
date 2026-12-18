@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 /**
  * Reusable Playwright E2E Verification Suite covering grading checks V1–V16
- * (tested against RoadCount on http://127.0.0.1:3430 in AI_MODE=mock).
+ * for P07 SiteGate (http://127.0.0.1:3430 in AI_MODE=mock).
+ * Mock AI reads the answer from the file name: p{P}_nh{NH}_nm{NM}_nv{NV}.
  *
  * Run:
- *   NODE_PATH=../_prep_id15/node_modules \
+ *   PLAYWRIGHT_PATH=/abs/path/to/node_modules/playwright \
  *     node hw/test/e2e/v1_to_v16.mjs
  */
-import { chromium } from "playwright";
+import { createRequire } from "module";
+const require = createRequire(import.meta.url);
+const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright");
 import assert from "assert";
 import zlib from "zlib";
 import { execSync } from "child_process";
@@ -56,8 +59,6 @@ function makePngBuf(width = 640, height = 640) {
 }
 
 const PNG_640 = makePngBuf(640, 640);
-const PNG_319 = makePngBuf(640, 319);
-const PNG_320 = makePngBuf(640, 320);
 
 async function resetDb() {
   const r = await fetch(`${BASE}/api/test/reset`, {
@@ -157,22 +158,31 @@ try {
     await page.close();
   });
 
-  // V2-V6: RoadCount R1-R4 3-point boundaries + G7 precedence
+  // V2-V6: SiteGate R1-R4 3-point boundaries + G7 precedence
   await runTest("V2-6", "R1–R4 3-point boundaries + G7 precedence", async () => {
     await resetDb();
     const { cookie } = await loginApi("staff1");
     const cases = [
-      ["c15_b0_t0.png", PNG_640, "OK"],
-      ["c16_b0_t0.png", PNG_640, "WARN"],
-      ["c30_b0_t0.png", PNG_640, "WARN"],
-      ["c31_b0_t0.png", PNG_640, "ALERT"],
-      ["c6_b4_t0.png", PNG_640, "OK"],
-      ["c5_b5_t0.png", PNG_640, "WARN"],
-      ["c9_b0_t7.png", PNG_640, "WARN"],
-      ["c8_b0_t8.png", PNG_640, "ALERT"],
-      ["c5_b0_t0_319.png", PNG_319, "INVALID"],
-      ["c5_b0_t0_320.png", PNG_320, "OK"],
-      ["c2_b0_t8_319.png", PNG_319, "INVALID"], // G7: INVALID > ALERT
+      // R1: NH >= 1 -> ALERT
+      ["p3_nh0_nm0_nv0.png", PNG_640, "OK"],
+      ["p3_nh1_nm0_nv0.png", PNG_640, "ALERT"],
+      ["p3_nh2_nm0_nv0.png", PNG_640, "ALERT"],
+      // R2: NM == 1 -> WARN, NM >= 2 -> ALERT
+      ["p3_nh0_nm1_nv0.png", PNG_640, "WARN"],
+      ["p3_nh0_nm2_nv0.png", PNG_640, "ALERT"],
+      ["p3_nh0_nm3_nv0.png", PNG_640, "ALERT"],
+      // R3: NV >= 1 -> WARN, NV > 50% of P -> ALERT
+      ["p4_nh0_nm0_nv1.png", PNG_640, "WARN"],
+      ["p4_nh0_nm0_nv2.png", PNG_640, "WARN"], // exactly 50% stays WARN
+      ["p4_nh0_nm0_nv3.png", PNG_640, "ALERT"],
+      // R4: P == 0 or P >= 16 -> INVALID
+      ["p0_nh0_nm0_nv0.png", PNG_640, "INVALID"],
+      ["p1_nh0_nm0_nv0.png", PNG_640, "OK"],
+      ["p15_nh0_nm0_nv0.png", PNG_640, "OK"],
+      ["p16_nh0_nm0_nv0.png", PNG_640, "INVALID"],
+      // G7 precedence
+      ["p16_nh1_nm0_nv0.png", PNG_640, "INVALID"], // INVALID > ALERT
+      ["p3_nh1_nm1_nv0.png", PNG_640, "ALERT"], // ALERT > WARN
     ];
     const up = await uploadApi(
       cookie,
@@ -190,11 +200,11 @@ try {
   await runTest("V7", "G1 batch size 30/31 & G2 file type/size", async () => {
     await resetDb();
     const { cookie } = await loginApi("staff1");
-    const f31 = Array.from({ length: 31 }, (_, i) => ({ name: `c5_b0_t0_${i}.png`, buf: PNG_640 }));
+    const f31 = Array.from({ length: 31 }, (_, i) => ({ name: `p3_nh0_nm0_nv0_${i}.png`, buf: PNG_640 }));
     assert.strictEqual((await uploadApi(cookie, f31)).status, 400);
     const badTxt = [{ name: "bad.txt", buf: Buffer.from("hello"), mime: "text/plain" }];
     assert.strictEqual((await uploadApi(cookie, badTxt)).status, 400);
-    const f30 = Array.from({ length: 30 }, (_, i) => ({ name: `c5_b0_t0_${i}.png`, buf: PNG_640 }));
+    const f30 = Array.from({ length: 30 }, (_, i) => ({ name: `p3_nh0_nm0_nv0_${i}.png`, buf: PNG_640 }));
     assert.strictEqual((await uploadApi(cookie, f30)).status, 201);
     await waitDone(cookie, 30);
   });
@@ -203,7 +213,7 @@ try {
   await runTest("V8", "G3 urgent batch size 5 ok / 6 reject", async () => {
     await resetDb();
     const { cookie } = await loginApi("staff1");
-    const f6 = Array.from({ length: 6 }, (_, i) => ({ name: `c5_b0_t0_u${i}.png`, buf: PNG_640 }));
+    const f6 = Array.from({ length: 6 }, (_, i) => ({ name: `p3_nh0_nm0_nv0_u${i}.png`, buf: PNG_640 }));
     assert.strictEqual((await uploadApi(cookie, f6, true)).status, 400);
     const f5 = f6.slice(0, 5);
     assert.strictEqual((await uploadApi(cookie, f5, true)).status, 201);
@@ -216,9 +226,9 @@ try {
     await resetDb();
     await setDispatcher(true);
     const { cookie } = await loginApi("staff1");
-    const norm10 = Array.from({ length: 10 }, (_, i) => ({ name: `c5_b0_t0_n${i}.png`, buf: PNG_640 }));
-    const urg5a = Array.from({ length: 5 }, (_, i) => ({ name: `c5_b0_t0_ua${i}.png`, buf: PNG_640 }));
-    const urg5b = Array.from({ length: 5 }, (_, i) => ({ name: `c5_b0_t0_ub${i}.png`, buf: PNG_640 }));
+    const norm10 = Array.from({ length: 10 }, (_, i) => ({ name: `p3_nh0_nm0_nv0_n${i}.png`, buf: PNG_640 }));
+    const urg5a = Array.from({ length: 5 }, (_, i) => ({ name: `p3_nh0_nm0_nv0_ua${i}.png`, buf: PNG_640 }));
+    const urg5b = Array.from({ length: 5 }, (_, i) => ({ name: `p3_nh0_nm0_nv0_ub${i}.png`, buf: PNG_640 }));
     assert.strictEqual((await uploadApi(cookie, norm10, false)).status, 201);
     assert.strictEqual((await uploadApi(cookie, urg5a, true)).status, 201);
     assert.strictEqual((await uploadApi(cookie, urg5b, true)).status, 201);
@@ -248,17 +258,17 @@ try {
     await resetDb();
     const { cookie } = await loginApi("staff1");
     const files = [
-      { name: "fail2_c5_b0_t0.png", buf: PNG_640 },
-      { name: "poison_c5_b0_t0.png", buf: PNG_640 },
-      { name: "c5_b0_t0_ok.png", buf: PNG_640 },
+      { name: "fail2_p3_nh0_nm0_nv0.png", buf: PNG_640 },
+      { name: "poison_p3_nh0_nm0_nv0.png", buf: PNG_640 },
+      { name: "p3_nh0_nm0_nv0_ok.png", buf: PNG_640 },
     ];
     assert.strictEqual((await uploadApi(cookie, files)).status, 201);
     const items = await waitDone(cookie, 3);
     const byName = Object.fromEntries(items.map((x) => [x.item_name, x]));
-    assert.strictEqual(byName["fail2_c5_b0_t0.png"].status, "OK");
-    assert.strictEqual(byName["fail2_c5_b0_t0.png"].attempts, 3);
-    assert.strictEqual(byName["poison_c5_b0_t0.png"].status, "ERROR");
-    assert.strictEqual(byName["poison_c5_b0_t0.png"].attempts, 3);
+    assert.strictEqual(byName["fail2_p3_nh0_nm0_nv0.png"].status, "OK");
+    assert.strictEqual(byName["fail2_p3_nh0_nm0_nv0.png"].attempts, 3);
+    assert.strictEqual(byName["poison_p3_nh0_nm0_nv0.png"].status, "ERROR");
+    assert.strictEqual(byName["poison_p3_nh0_nm0_nv0.png"].attempts, 3);
   });
 
   // V11: G6 queue cap 200 + HTTP 429 + Retry-After: 60 + urgent still accepted
@@ -266,14 +276,14 @@ try {
     await resetDb();
     await setDispatcher(true);
     const { cookie } = await loginApi("staff1");
-    const batch20 = Array.from({ length: 20 }, (_, i) => ({ name: `c5_b0_t0_q${i}.png`, buf: PNG_640 }));
+    const batch20 = Array.from({ length: 20 }, (_, i) => ({ name: `p3_nh0_nm0_nv0_q${i}.png`, buf: PNG_640 }));
     for (let b = 0; b < 10; b++) {
       assert.strictEqual((await uploadApi(cookie, batch20, false)).status, 201);
     }
-    const over = await uploadApi(cookie, [{ name: "c5_b0_t0_201.png", buf: PNG_640 }], false);
+    const over = await uploadApi(cookie, [{ name: "p3_nh0_nm0_nv0_201.png", buf: PNG_640 }], false);
     assert.strictEqual(over.status, 429);
     assert.strictEqual(over.retryAfter, "60");
-    const urg = await uploadApi(cookie, [{ name: "c5_b0_t0_urg.png", buf: PNG_640 }], true);
+    const urg = await uploadApi(cookie, [{ name: "p3_nh0_nm0_nv0_urg.png", buf: PNG_640 }], true);
     assert.strictEqual(urg.status, 201);
     await resetDb();
   });
@@ -286,18 +296,22 @@ try {
     const rev = await loginApi("reviewer1");
     const adm = await loginApi("admin1");
 
-    // Upload 2 items as staff1 (1 OK, 1 ALERT) -> ok_rate = 50.0 (< 70.0 -> red)
+    // Upload 2 items as staff1 (1 OK, 1 ALERT) -> ok_rate = 50.0 (< 90.0 -> red)
     await uploadApi(s1.cookie, [
-      { name: "c5_b0_t0_a.png", buf: PNG_640 },
-      { name: "c31_b0_t0_b.png", buf: PNG_640 },
+      { name: "p3_nh0_nm0_nv0_a.png", buf: PNG_640 },
+      { name: "p3_nh1_nm0_nv0_b.png", buf: PNG_640 },
     ]);
     const items = await waitDone(s1.cookie, 2);
+    const before = await fetch(`${BASE}/api/report`, { headers: { Cookie: rev.cookie } }).then((r) => r.json());
+    const u1Before = before.rows.find((x) => x.unit === "U1");
+    assert.strictEqual(u1Before.ok_rate, "50.0");
+    assert.strictEqual(u1Before.alert_color, "red");
 
     // G12: staff2 cannot see U1 items; staff1 cannot view /api/telemetry; admin cannot submit
     const s2Res = await fetch(`${BASE}/api/results`, { headers: { Cookie: s2.cookie } }).then((r) => r.json());
     assert.strictEqual(s2Res.items.length, 0, "staff2 saw U1 items");
     assert.strictEqual((await fetch(`${BASE}/api/telemetry`, { headers: { Cookie: s1.cookie } })).status, 403);
-    assert.strictEqual((await uploadApi(adm.cookie, [{ name: "c5_b0_t0.png", buf: PNG_640 }])).status, 403);
+    assert.strictEqual((await uploadApi(adm.cookie, [{ name: "p3_nh0_nm0_nv0.png", buf: PNG_640 }])).status, 403);
 
     // G8: override reason 9 chars rejected, 10 chars accepted
     const alertItem = items.find((x) => x.status === "ALERT");
@@ -330,7 +344,7 @@ try {
     await resetDb();
     const s1 = await loginApi("staff1");
     const adm = await loginApi("admin1");
-    const f30 = Array.from({ length: 30 }, (_, i) => ({ name: `c5_b0_t0_lb${i}.png`, buf: PNG_640 }));
+    const f30 = Array.from({ length: 30 }, (_, i) => ({ name: `p3_nh0_nm0_nv0_lb${i}.png`, buf: PNG_640 }));
     assert.strictEqual((await uploadApi(s1.cookie, f30)).status, 201);
     await waitDone(s1.cookie, 30);
     const tel = await fetch(`${BASE}/api/telemetry`, { headers: { Cookie: adm.cookie } }).then((r) => r.json());
@@ -345,7 +359,7 @@ try {
     execSync("docker compose stop mock-ai-1", { cwd: COMPOSE_DIR, stdio: "ignore" });
     try {
       await new Promise((r) => setTimeout(r, 2000));
-      const f20 = Array.from({ length: 20 }, (_, i) => ({ name: `c5_b0_t0_fo${i}.png`, buf: PNG_640 }));
+      const f20 = Array.from({ length: 20 }, (_, i) => ({ name: `p3_nh0_nm0_nv0_fo${i}.png`, buf: PNG_640 }));
       assert.strictEqual((await uploadApi(s1.cookie, f20)).status, 201);
       const items = await waitDone(s1.cookie, 20);
       const errs = items.filter((x) => x.status === "ERROR");
