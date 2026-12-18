@@ -33,6 +33,30 @@ def find_image(img_dir: str, item_id: str) -> str:
     raise FileNotFoundError(f"Image not found for id={item_id} in {img_dir}")
 
 
+TRUTH_KEYS = {"Person": "P", "NO-Hardhat": "NH", "NO-Mask": "NM", "NO-Safety Vest": "NV"}
+
+
+def load_names(data_yaml: str) -> list:
+    """class names from the Dataset data.yaml (line `names: [...]`)."""
+    import ast
+    for line in open(data_yaml):
+        if line.strip().startswith("names:"):
+            return ast.literal_eval(line.split(":", 1)[1].strip())
+    raise ValueError(f"no names in {data_yaml}")
+
+
+def truth_counts(label_file: str, names: list) -> dict:
+    """answer-shaped truth {P, NH, NM, NV} counted from a YOLO label file."""
+    out = dict.fromkeys(TRUTH_KEYS.values(), 0)
+    if os.path.exists(label_file):
+        for line in open(label_file):
+            if line.strip():
+                k = TRUTH_KEYS.get(names[int(line.split()[0])])
+                if k:
+                    out[k] += 1
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--nonce", required=True)
@@ -44,7 +68,11 @@ def main():
     ap.add_argument("--url", default="http://127.0.0.1:8080/v1/detect")
     ap.add_argument("--api-key", default=os.environ.get("AI_API_KEY", "mock-dev-key"))
     ap.add_argument("--concurrency", type=int, default=4)
+    ap.add_argument("--truth-labels", help="validation only: YOLO labels dir, adds `truth` to every row")
+    ap.add_argument("--data-yaml", help="Dataset data.yaml (class names) for --truth-labels")
+    ap.add_argument("--append", action="store_true", help="append (val_predictions holds baseline + trained)")
     args = ap.parse_args()
+    names = load_names(args.data_yaml) if args.truth_labels else None
 
     with open(args.manifest) as f:
         ids = [r["id"] for r in csv.DictReader(f)]
@@ -93,9 +121,15 @@ def main():
                 "raw": None, "answer": None, "error": str(e),
             }
 
+    def eval_with_truth(item_id: str) -> dict:
+        rec = eval_one(item_id)
+        if names is not None:
+            rec["truth"] = truth_counts(os.path.join(args.truth_labels, item_id + ".txt"), names)
+        return rec
+
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
-    with ThreadPoolExecutor(max_workers=args.concurrency) as ex, open(args.out, "w") as out_f:
-        for rec in ex.map(eval_one, ordered):
+    with ThreadPoolExecutor(max_workers=args.concurrency) as ex, open(args.out, "a" if args.append else "w") as out_f:
+        for rec in ex.map(eval_with_truth, ordered):
             out_f.write(json.dumps(rec, ensure_ascii=False) + "\n")
             out_f.flush()
 
