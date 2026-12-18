@@ -1,4 +1,4 @@
-"""Track A (SiteGate) end-to-end GPU run on Modal, in ONE 2x L4 container, with the course recorder.
+"""Track A (SiteGate) end-to-end GPU run on Modal, in ONE 2x A10G container, with the course recorder.
 
 Phases written to ~/hw/PHASE (recorder.py logs every change and pushes evidence-live):
   setup -> train -> eval -> serve -> load -> failover -> teardown
@@ -38,7 +38,7 @@ app = modal.App("cwn-id15-track-a-pipeline", image=image)
 WORKERS = {"c1": [8101], "c2": [8101], "c3": [8101, 8102, 8103, 8104, 8201, 8202, 8203, 8204]}
 
 
-@app.function(gpu="L4:2", cpu=16, memory=32768, timeout=5 * 60 * 60,
+@app.function(gpu="A10G:2", cpu=16, memory=32768, timeout=5 * 60 * 60,
               volumes={"/data": data_vol, "/vol": results_vol},
               secrets=[modal.Secret.from_name("hw-api-key"), modal.Secret.from_name("hw-gh-15a")])
 def run_all(epochs: int = 30, dry_run: bool = False, serve_wait_s: int = 1800, api_key: str = ""):
@@ -91,7 +91,7 @@ def run_all(epochs: int = 30, dry_run: bool = False, serve_wait_s: int = 1800, a
     subprocess.run(["git", "clone", "-q", "--branch", "evidence-live", "--single-branch",
                     f"https://x-access-token:{tok}@github.com/{REPO}.git", EVI], check=True)
     os.makedirs(FRAMES, exist_ok=True)
-    inst = {"platform": "modal", "app_id": app_id, "task_id": task_id, "label": TAG, "gpu": "L4:2",
+    inst = {"platform": "modal", "app_id": app_id, "task_id": task_id, "label": TAG, "gpu": "A10G:2",
             "gpu_count": 2, "cpu": 16, "memory_mb": 32768, "image": "debian_slim py3.11", "start_utc": utc()}
     json.dump(inst, open(f"{LIVE}/modal_instance_start.json", "w"), indent=2)
     rec_cmd = [sys.executable, f"{HOME}/recorder.py", "--nonce", NONCE, "--examinee", EXAMINEE, "--repo", EVI,
@@ -133,7 +133,7 @@ def run_all(epochs: int = 30, dry_run: bool = False, serve_wait_s: int = 1800, a
     seed = 2404432068
     cfg = {"tag": TAG, "base_model": "yolo11s.pt", "method": "finetune", "seed": seed, "epochs": epochs, "batch_size": 32,
            "learning_rate": 0.01, "image_size": 640, "lora_rank": None, "gpus": 2, "conf_threshold": 0.25,
-           "selected_checkpoint": "weights/best.pt", "platform": "modal L4:2"}
+           "selected_checkpoint": "weights/best.pt", "platform": "modal A10G:2"}
     json.dump(cfg, open(f"{RES}/train/train-config.json", "w"), indent=2)
     t_tr = time.time()
     tr = subprocess.run([sys.executable, "-c", f"""
@@ -231,7 +231,7 @@ YOLO('yolo11s.pt').train(data='/data/sitegate/data_modal.yaml', epochs={epochs},
     run_eval("trained", f"{RES}/quality/predictions.jsonl")
     dash["on"] = False
     delta = {k: round(after[k] - before[k], 4) for k in after}
-    json.dump({"tag": TAG, "gpus": 2, "gpu_type": "NVIDIA L4 x2 (Modal)", "epochs": epochs, "train_seconds": train_s,
+    json.dump({"tag": TAG, "gpus": 2, "gpu_type": "NVIDIA A10G x2 (Modal)", "epochs": epochs, "train_seconds": train_s,
                "before_baseline": before, "after_trained": after, "delta": delta}, open(f"{RES}/train/before_after.json", "w"), indent=2)
     files = [{"name": n, "sha256": hashlib.sha256(open(f"{RES}/train/weights/{n}", "rb").read()).hexdigest(),
               "bytes": os.path.getsize(f"{RES}/train/weights/{n}")} for n in ("best.pt", "baseline.pt")]
