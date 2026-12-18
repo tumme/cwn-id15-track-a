@@ -159,7 +159,8 @@ function AnnotatedImage({ item, maxWidth = 52, showLabels = false, scanning = fa
   const h = item.height || 640;
   const boxes = item.raw_json?.boxes || [];
   const confThr = item.raw_json?.conf_threshold ?? 0.25;
-  const visibleBoxes = boxes.filter((b) => (b.conf ?? 1) >= confThr);
+  // real YOLO also returns non-violation classes (Hardhat, Machinery…); show only classes in the legend
+  const visibleBoxes = boxes.filter((b) => (b.conf ?? 1) >= confThr && (PID !== 7 || BOX_COLORS[b.cls]));
 
   if (!item.has_image) {
     return <span style={{ color: "var(--muted)", fontSize: 11 }}>TXT</span>;
