@@ -1,14 +1,14 @@
 import crypto from "crypto";
 import { NextResponse } from "next/server";
-import { pool, ensureDb } from "../../../lib/db.js";
-import { getSession } from "../../../lib/auth.js";
-import { startDispatcher } from "../../../lib/dispatcher.js";
+import { pool, ensureDb } from "../../../lib/db";
+import { getSession } from "../../../lib/auth";
+import { startDispatcher } from "../../../lib/dispatcher";
 import {
   MAX_FILE_BYTES,
   MAX_NORMAL_PENDING,
   imageInfo,
   validateBatchMeta,
-} from "../../../lib/rules.js";
+} from "../../../lib/rules";
 
 export async function POST(req) {
   await ensureDb();
