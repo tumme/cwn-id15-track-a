@@ -1,7 +1,7 @@
 export const MAX_FILE_BYTES = 5 * 1024 * 1024;
 export const MAX_BATCH_SIZE = 30;
 export const MAX_NORMAL_PENDING = 200;
-export const OK_RATE_RED_THRESHOLD = 90.0; // G10 red threshold
+export const OK_RATE_RED_THRESHOLD = 90.0; // G10 for RoadCount (< 70.0 -> red)
 
 export function isBugMode() {
   return process.env.BUG_MODE === "1";
@@ -49,7 +49,7 @@ export function validateBatchMeta(count, urgent, bugMode = isBugMode()) {
   return null;
 }
 
-export function evaluateRules(answer, _shortSide, bugMode = isBugMode()) {
+export function evaluateRoadCount(answer, _shortSide, bugMode = isBugMode()) {
   const P = Number(answer?.P ?? answer?.person ?? 0);
   const NH = Number(answer?.NH ?? answer?.no_hardhat ?? 0);
   const NM = Number(answer?.NM ?? answer?.no_mask ?? 0);
@@ -101,7 +101,7 @@ export function bangkokToday() {
   }).format(new Date());
 }
 
-// Which R1–R4 rules this answer triggers, for the results page. Mirrors evaluateRules (without BUG_MODE).
+// Which R1–R4 rules this answer triggers, for the results page. Mirrors evaluateRoadCount (without BUG_MODE).
 export function explainStatus(answer) {
   const P = Number(answer?.P ?? answer?.person ?? 0);
   const NH = Number(answer?.NH ?? answer?.no_hardhat ?? 0);

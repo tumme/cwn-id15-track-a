@@ -8,7 +8,7 @@ repository นี้: แทร็ก A ข้อ 7 SiteGate
 แทร็ก A: ข้อ 7 SiteGate
 github.com/tumme/cwn-id15-track-a
 
-แทร็ก B: ข้อ 2 VoiceOfCustomer
+แทร็ก B: ข้อ <เลขข้อB> <ชื่อโจทย์B>
 github.com/tumme/cwn-id15-track-b
 
 ---
@@ -25,5 +25,5 @@ docker compose up -d --build
 
 ## ข้อมูลแทร็ก A
 - กลุ่มโจทย์: ข้อ 1 · 7 · 9 · 10 (YOLO11s Fine-tune + FastAPI Micro-batching)
-- ป้ายเครื่อง (`STUDENT_TAG`): `hw-15a-c3bv3n`
+- ป้ายเครื่อง (`STUDENT_TAG`): `hw-15a-<nonce6>`
 - Fine-grained token name: `hw-evidence-15a`

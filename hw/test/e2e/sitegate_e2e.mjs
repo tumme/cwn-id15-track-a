@@ -6,11 +6,13 @@ import assert from "assert";
 import zlib from "zlib";
 import fs from "fs";
 import path from "path";
+import { fileURLToPath } from "url";
 import { execFileSync } from "child_process";
 
 const BASE = process.env.BASE_URL || "http://127.0.0.1:3430";
 const TEST_KEY = process.env.TEST_KEY || "hw-test-key";
-const GIF_OUT = process.env.GIF_OUT || "/Volumes/External/Labs/05_Final_Homework/cwn-id15-track-a/hw/evidence/gif/TC-01-sitegate-e2e.gif";
+const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const GIF_OUT = process.env.GIF_OUT || path.resolve(SCRIPT_DIR, "../../evidence/gif/TC-01-sitegate-e2e.gif");
 
 function makePng(w = 640, h = 640) {
   const crc = (b) => { let c = 0xffffffff; for (const x of b) { c ^= x; for (let i = 0; i < 8; i++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1)); } return (c ^ 0xffffffff) >>> 0; };

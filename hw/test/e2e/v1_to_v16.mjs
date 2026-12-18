@@ -1,22 +1,25 @@
 #!/usr/bin/env node
 /**
  * Reusable Playwright E2E Verification Suite covering grading checks V1–V16
- * (tested against SiteGate on http://127.0.0.1:3430 in AI_MODE=mock).
+ * (tested against RoadCount on http://127.0.0.1:3430 in AI_MODE=mock).
  *
  * Run:
- *   NODE_PATH=/Volumes/External/Labs/05_Final_Homework/_prep_id15/node_modules \
- *     node /Volumes/External/Labs/05_Final_Homework/_prep_id15/e2e_template/v1_to_v16.mjs
+ *   NODE_PATH=../_prep_id15/node_modules \
+ *     node hw/test/e2e/v1_to_v16.mjs
  */
 import { chromium } from "playwright";
 import assert from "assert";
 import zlib from "zlib";
 import { execSync } from "child_process";
+import path from "path";
+import { fileURLToPath } from "url";
 
 const BASE = process.env.BASE_URL || "http://127.0.0.1:3430";
 const TEST_KEY = process.env.TEST_KEY || "hw-test-key";
+const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const COMPOSE_DIR =
   process.env.COMPOSE_DIR ||
-  "/Volumes/External/Labs/05_Final_Homework/cwn-id15-track-a/hw/app";
+  path.resolve(SCRIPT_DIR, "../../app");
 
 function makePngBuf(width = 640, height = 640) {
   const crc = (buf) => {
@@ -154,7 +157,7 @@ try {
     await page.close();
   });
 
-  // V2-V6: SiteGate R1-R4 3-point boundaries + G7 precedence
+  // V2-V6: RoadCount R1-R4 3-point boundaries + G7 precedence
   await runTest("V2-6", "R1–R4 3-point boundaries + G7 precedence", async () => {
     await resetDb();
     const { cookie } = await loginApi("staff1");
