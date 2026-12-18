@@ -91,7 +91,12 @@ def render(out_path, *, phase, nonce, tag, app_id, task_id, started, results_csv
     ax.tick_params(colors=DIM, labelsize=8)
     for s in ax.spines.values():
         s.set_color("#2a2f3a")
-    if rows:
+    if rows and "loss" in rows[0]:  # Track B LoRA: train-log.csv (step, epoch, loss)
+        ax.set_title("3 · train loss (LoRA, 2x L4 DDP)", color=BLUE, fontsize=11, loc="left")
+        ax.plot([int(r["step"]) for r in rows], [float(r["loss"]) for r in rows], color=RED, label="train loss")
+        ax.legend(loc="upper right", fontsize=8, facecolor=BG, labelcolor=FG, edgecolor=BG)
+        ax.set_xlabel("step", color=DIM, fontsize=8)
+    elif rows:
         ep = [int(float(r["epoch"])) for r in rows]
         ax.plot(ep, [float(r["train/box_loss"]) for r in rows], color=RED, label="train box_loss")
         ax.plot(ep, [float(r["val/box_loss"]) for r in rows], color=YEL, label="val box_loss")
