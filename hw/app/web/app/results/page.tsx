@@ -134,6 +134,14 @@ const StatusTag = ({ s }) => (
   </span>
 );
 const SENTI = { pos: ["เชิงบวก", "pos"], neu: ["กลางๆ", "neu"], neg: ["เชิงลบ", "neg"], q: ["คำถาม", "q"] };
+// real YOLO answers carry class names ("Person", "NO-Hardhat", …); the mock already uses P/NH/NM/NV
+const YOLO_KEYS: Record<string, string> = { Person: "P", "NO-Hardhat": "NH", "NO-Mask": "NM", "NO-Safety Vest": "NV" };
+function withShortKeys(a: any) {
+  const out = { ...a };
+  for (const [k, short] of Object.entries(YOLO_KEYS)) if (out[short] == null && a[k] != null) out[short] = a[k];
+  return out;
+}
+
 const BOX_COLORS: Record<string, any> = {
   car: "#1a73e8", bus: "#f9ab00", truck: "#d93025",
   RBC: "#d93025", WBC: "#1a73e8", Platelets: "#f9ab00", rbc: "#d93025", wbc: "#1a73e8", plt: "#f9ab00",
@@ -142,7 +150,7 @@ const BOX_COLORS: Record<string, any> = {
 };
 
 function viewOf(it) {
-  const a = it.answer_json || {};
+  const a = withShortKeys(it.answer_json || {});
   const shortSide = Math.min(it.width || 640, it.height || 640); // same input the dispatcher gives evaluateRoadCount
   return {
     a,
@@ -318,7 +326,7 @@ const LEGEND_BY_PID = {
 };
 
 function CardInsights({ it }) {
-  const a = it.answer_json || {};
+  const a = withShortKeys(it.answer_json || {});
   const [copied, setCopied] = useState(false);
 
   // Archetype 1: Track A Object Counting (1, 7, 9, 10)

@@ -183,7 +183,8 @@ def main():
         def killer():
             time.sleep(30.0)
             stop_ts_holder["stop"] = time.time()
-            subprocess.run(["bash", "-c", "pkill -f 'PORT=820' || fuser -k 8201/tcp 8202/tcp 8203/tcp 8204/tcp || true"])
+            # kill only the processes LISTENING on 8201-8204 (GPU 1); fuser -k would also kill NGINX workers connected to them
+            subprocess.run(["bash", "-c", "for p in 8201 8202 8203 8204; do kill $(lsof -t -iTCP:$p -sTCP:LISTEN) 2>/dev/null; done; true"])
 
         threading.Thread(target=killer, daemon=True).start()
         recs = run_level("failover", args.failover_n, 1, 90.0, 0.0, items, args.url, args.api_key, args.tag, raw_path)

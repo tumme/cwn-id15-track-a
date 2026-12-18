@@ -50,10 +50,10 @@ export function validateBatchMeta(count, urgent, bugMode = isBugMode()) {
 }
 
 export function evaluateRoadCount(answer, _shortSide, bugMode = isBugMode()) {
-  const P = Number(answer?.P ?? answer?.person ?? 0);
-  const NH = Number(answer?.NH ?? answer?.no_hardhat ?? 0);
-  const NM = Number(answer?.NM ?? answer?.no_mask ?? 0);
-  const NV = Number(answer?.NV ?? answer?.no_vest ?? 0);
+  const P = Number(answer?.P ?? answer?.person ?? answer?.["Person"] ?? 0);
+  const NH = Number(answer?.NH ?? answer?.no_hardhat ?? answer?.["NO-Hardhat"] ?? 0);
+  const NM = Number(answer?.NM ?? answer?.no_mask ?? answer?.["NO-Mask"] ?? 0);
+  const NV = Number(answer?.NV ?? answer?.no_vest ?? answer?.["NO-Safety Vest"] ?? 0);
 
   // R4: P == 0 || P >= 16 -> INVALID (BUG-02: P >= 17)
   const pMax = bugMode ? 17 : 16;
@@ -103,10 +103,10 @@ export function bangkokToday() {
 
 // Which R1–R4 rules this answer triggers, for the results page. Mirrors evaluateRoadCount (without BUG_MODE).
 export function explainStatus(answer) {
-  const P = Number(answer?.P ?? answer?.person ?? 0);
-  const NH = Number(answer?.NH ?? answer?.no_hardhat ?? 0);
-  const NM = Number(answer?.NM ?? answer?.no_mask ?? 0);
-  const NV = Number(answer?.NV ?? answer?.no_vest ?? 0);
+  const P = Number(answer?.P ?? answer?.person ?? answer?.["Person"] ?? 0);
+  const NH = Number(answer?.NH ?? answer?.no_hardhat ?? answer?.["NO-Hardhat"] ?? 0);
+  const NM = Number(answer?.NM ?? answer?.no_mask ?? answer?.["NO-Mask"] ?? 0);
+  const NV = Number(answer?.NV ?? answer?.no_vest ?? answer?.["NO-Safety Vest"] ?? 0);
   if (P === 0 || P >= 16) return [{ rule: "R4", level: "INVALID", text: P === 0 ? "ไม่พบคน (P = 0)" : `คน ${P} ≥ 16` }];
   const out = [];
   if (NH >= 1) out.push({ rule: "R1", level: "ALERT", text: `ไม่สวมหมวก ${NH} คน` });

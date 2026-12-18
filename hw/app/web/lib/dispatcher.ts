@@ -134,6 +134,17 @@ async function processItem(item) {
         const finalStatus = evaluateRoadCount(data.answer, shortSide);
 
         if (lastUpstream) {
+          // NGINX lists every upstream it tried ("a, b"): the earlier ones failed, only the last answered
+          const tried = lastUpstream.split(",").map((s) => s.trim()).filter(Boolean);
+          lastUpstream = tried[tried.length - 1];
+          for (const failed of tried.slice(0, -1)) {
+            await pool.query(
+              `INSERT INTO upstream_stats (upstream, success_count, last_ok, last_seen)
+               VALUES ($1, 0, FALSE, NOW())
+               ON CONFLICT (upstream) DO UPDATE SET last_ok = FALSE, last_seen = NOW()`,
+              [failed]
+            );
+          }
           await pool.query(
             `INSERT INTO upstream_stats (upstream, success_count, last_ok, last_seen)
              VALUES ($1, 1, TRUE, NOW())
@@ -163,13 +174,14 @@ async function processItem(item) {
       }
 
       lastError = `HTTP ${resp.status}`;
-      if (lastUpstream) {
+      // every upstream NGINX tried for this request failed
+      for (const failed of (lastUpstream || "").split(",").map((s) => s.trim()).filter(Boolean)) {
         await pool.query(
           `INSERT INTO upstream_stats (upstream, success_count, last_ok, last_seen)
            VALUES ($1, 0, FALSE, NOW())
            ON CONFLICT (upstream) DO UPDATE
            SET last_ok = FALSE, last_seen = NOW()`,
-          [lastUpstream]
+          [failed]
         );
       }
     } catch (err) {
