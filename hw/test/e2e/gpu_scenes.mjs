@@ -57,7 +57,7 @@ function toGif(vid, startS, lenS, speed = 1) {
 
 const tmp = fs.mkdtempSync("/tmp/gpu-scene-");
 const browser = await chromium.launch({ headless: true });
-const ctx = await browser.newContext({ viewport: { width: 1280, height: 1180 }, recordVideo: { dir: tmp, size: { width: 1280, height: 1180 } } });
+const ctx = await browser.newContext({ viewport: { width: 1280, height: 1320 }, recordVideo: { dir: tmp, size: { width: 1280, height: 1320 } } });
 const page = await ctx.newPage();
 const tRec = Date.now();
 let gifStart = 0, gifLen = 20, speed = 1;
@@ -103,6 +103,12 @@ if (SCENE === "e2e") {
   const rows = await page.getByTestId("upstream-row").allInnerTexts();
   console.log("telemetry rows:", rows.map((r) => r.replace(/\s+/g, " ")).join(" | "));
   await busy;
+}
+// course rule: the build stamp must be on screen in every GIF
+const stampBox = await page.getByTestId("build-stamp").boundingBox();
+if (!stampBox || stampBox.y + stampBox.height > page.viewportSize().height) {
+  console.error(`build stamp off screen: ${JSON.stringify(stampBox)}`);
+  process.exitCode = 3;
 }
 const vid = await page.video().path();
 await ctx.close();
