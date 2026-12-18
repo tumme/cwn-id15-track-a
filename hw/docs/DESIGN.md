@@ -404,7 +404,7 @@ docker compose up -d --build
   - `BUG_MODE=0`
   - `MOCK_DELAY_MS=200`
   - `STUDENT_TAG=hw-15a-c3bv3n`
-  - `VAST_INSTANCE_ID=` (ว่างในโหมด mock, ใส่ `MODAL_TASK_ID` ของ container serve ในโหมด GPU — ชื่อตัวแปรคงเดิมเพื่อไม่ต้องแก้โค้ดเว็บ)
+  - `MODAL_TASK_ID=` (ว่างในโหมด mock, ใส่ task id ของ container serve บน Modal ในโหมด GPU)
   - `TZ=Asia/Bangkok`
 - service ใน `docker-compose.yml` ใช้ชื่อตรงตามข้อกำหนด: `web` · `db` · `nginx` · `mock-ai-0` · `mock-ai-1`
 - NGINX ของโหมดจำลองใช้ `least_conn` + Failover และ `log_format hw` เขียนล็อกที่ `hw/app/logs/nginx_access.log` (mount ออกมานอก container)

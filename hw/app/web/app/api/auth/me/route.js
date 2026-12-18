@@ -7,7 +7,7 @@ export async function GET() {
     tag: process.env.STUDENT_TAG || "hw-15a-c3bv3n",
     aiMode: process.env.AI_MODE || "mock",
     commit: process.env.GIT_COMMIT_SHORT || "dev",
-    instanceId: process.env.VAST_INSTANCE_ID || "",
+    instanceId: process.env.MODAL_TASK_ID || "",
     utc: new Date().toISOString(),
   };
   return NextResponse.json({

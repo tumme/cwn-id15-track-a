@@ -11,7 +11,7 @@ Then in hw/app/.env:
     AI_MODE=gpu
     AI_BASE_URL=https://<workspace>--cwn-id15-track-a-serve-serve.modal.run   (printed by deploy)
     AI_API_KEY=<same real key>
-    VAST_INSTANCE_ID=<MODAL_TASK_ID printed in `modal app logs cwn-id15-track-a-serve`>
+    MODAL_TASK_ID=<printed in `modal app logs cwn-id15-track-a-serve`>
 Fetch logs:
     modal volume get hw-results serving ./hw/results/serving/
 Stop (billing!):

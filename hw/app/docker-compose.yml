@@ -55,5 +55,5 @@ services:
       BUG_MODE: "${BUG_MODE:-0}"
       MOCK_DELAY_MS: "${MOCK_DELAY_MS:-200}"
       STUDENT_TAG: "${STUDENT_TAG:-hw-15a-c3bv3n}"
-      VAST_INSTANCE_ID: "${VAST_INSTANCE_ID:-}"
+      MODAL_TASK_ID: "${MODAL_TASK_ID:-}"
       GIT_COMMIT_SHORT: "${GIT_COMMIT_SHORT:-dev}"
