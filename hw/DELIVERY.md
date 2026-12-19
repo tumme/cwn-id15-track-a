@@ -68,7 +68,7 @@ US-17 (SLO และ Failover) ทดสอบบนเว็บโหมดจ�
 | เรื่อง | สถานะ | ผลกระทบ |
 |---|---|---|
 | `results/cost.md` (E1a) | ใช้รายงานบิลของ Modal แทน `vast_billing.csv` · ไม่รวมรอบ L4 ช่วงแรกที่รันใน workspace เดิม | E1a |
-| ไฟล์ Vast.ai ใน `evidence-live` | ใช้ Modal แทน: มี `modal_instance_start/end.json` และ `instances_empty.txt` (จาก `modal app list`) · บิลอยู่ใน `results/modal_billing.csv` · วิดีโอย้อนตรวจ `vast_backcheck.mp4` ยังไม่มี | E1b · E1c |
+| ไฟล์ Vast.ai ใน `evidence-live` | ใช้ Modal แทน: มี `modal_instance_start/end.json` และ `instances_empty.txt` (จาก `modal app list`) · บิลอยู่ใน `results/modal_billing.csv` · วิดีโอย้อนตรวจ `evidence/live/modal_backcheck.mp4` (41 วินาที, 1280×720: หน้า Apps ไม่มี app ทำงาน + หน้า Usage & billing, เบลออีเมลและยอดเงิน) | E1b · E1c |
 | `agent-team/` (`board.md` · `state.json` · `ledger.jsonl`) | ไม่มี · งานไม่ได้รันผ่าน `agent-team` · `plan/REPORT.md` ใช้เวลาจาก git และ heartbeat กับ token จาก transcript ของ Claude Code แทน | B3b |
 | ชุดวัดผลลับ | `hidden_eval` ที่แจกมี 82 ภาพ ส่วนโจทย์เขียนว่า 150 ภาพ · ส่งครบตามที่แจก | แจ้งผู้สอน |
 | Release `hw-final` | ยังไม่สร้าง · ต้องแนบ `best.pt` และ `baseline.pt` | — |
