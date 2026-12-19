@@ -1,0 +1,24 @@
+object_id,description,interval_start_utc,resource,cost_usd
+ap-BaQZzNwgzPRJMgIOQHePxT,cwn-id15-track-a-pipeline,2026-12-18T17:00:00,CPU,0.00443605
+ap-BaQZzNwgzPRJMgIOQHePxT,cwn-id15-track-a-pipeline,2026-12-18T17:00:00,Memory,0.00009708
+ap-BaQZzNwgzPRJMgIOQHePxT,cwn-id15-track-a-pipeline,2026-12-18T17:00:00,Network Egress,0.00008823
+ap-9Oq7cxMDzPFPpKIp1nCvOJ,cwn-id15-track-a-pipeline,2026-12-18T18:00:00,A10G,0.02530025
+ap-9Oq7cxMDzPFPpKIp1nCvOJ,cwn-id15-track-a-pipeline,2026-12-18T18:00:00,CPU,0.00967032
+ap-9Oq7cxMDzPFPpKIp1nCvOJ,cwn-id15-track-a-pipeline,2026-12-18T18:00:00,Memory,0.00327114
+ap-9Oq7cxMDzPFPpKIp1nCvOJ,cwn-id15-track-a-pipeline,2026-12-18T18:00:00,Network Egress,0.00000373
+ap-ATSv0qAhrEirvuUuFHOtN0,cwn-id15-track-a-pipeline,2026-12-18T18:00:00,A10G,1.44979993
+ap-ATSv0qAhrEirvuUuFHOtN0,cwn-id15-track-a-pipeline,2026-12-18T18:00:00,CPU,0.55415190
+ap-ATSv0qAhrEirvuUuFHOtN0,cwn-id15-track-a-pipeline,2026-12-18T18:00:00,Memory,0.18744888
+ap-ATSv0qAhrEirvuUuFHOtN0,cwn-id15-track-a-pipeline,2026-12-18T18:00:00,Network Egress,0.00020879
+ap-9Oq7cxMDzPFPpKIp1nCvOJ,cwn-id15-track-a-pipeline,2026-12-18T19:00:00,A10G,0.43779982
+ap-9Oq7cxMDzPFPpKIp1nCvOJ,cwn-id15-track-a-pipeline,2026-12-18T19:00:00,CPU,0.16778903
+ap-9Oq7cxMDzPFPpKIp1nCvOJ,cwn-id15-track-a-pipeline,2026-12-18T19:00:00,Memory,0.05660442
+ap-9Oq7cxMDzPFPpKIp1nCvOJ,cwn-id15-track-a-pipeline,2026-12-18T19:00:00,Network Egress,0.00002644
+ap-aRBt1Qx68f7WYMCDSsIk2T,cwn-id15-track-a-pipeline,2026-12-18T19:00:00,A10G,1.39423862
+ap-aRBt1Qx68f7WYMCDSsIk2T,cwn-id15-track-a-pipeline,2026-12-18T19:00:00,CPU,0.53317105
+ap-aRBt1Qx68f7WYMCDSsIk2T,cwn-id15-track-a-pipeline,2026-12-18T19:00:00,Memory,0.18026519
+ap-aRBt1Qx68f7WYMCDSsIk2T,cwn-id15-track-a-pipeline,2026-12-18T19:00:00,Network Egress,0.00020773
+ap-DPK5vCTejOT6KAbX0x7GKF,cwn-id15-track-a-pipeline,2026-12-18T20:00:00,A10G,1.60709992
+ap-DPK5vCTejOT6KAbX0x7GKF,cwn-id15-track-a-pipeline,2026-12-18T20:00:00,CPU,0.61440710
+ap-DPK5vCTejOT6KAbX0x7GKF,cwn-id15-track-a-pipeline,2026-12-18T20:00:00,Memory,0.20778666
+ap-DPK5vCTejOT6KAbX0x7GKF,cwn-id15-track-a-pipeline,2026-12-18T20:00:00,Network Egress,0.00020893

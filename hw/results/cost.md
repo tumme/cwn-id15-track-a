@@ -1,8 +1,20 @@
-# Cost Summary — Track A · ข้อ 7 SiteGate (`hw-15a-c3bv3n`)
+# cost — Track A · ข้อ 7 SiteGate (`hw-15a-c3bv3n`)
 
-> **หมายเหตุ:** รันบน **Modal** (`2× NVIDIA L4`) ไม่ได้เช่า Vast.ai · กรุณากรอกยอดเงิน USD จริงจากหน้า Billing ของ Modal (https://modal.com/settings/tumme/usage) ก่อนส่งงาน · ตอนนี้ทุกแอปถูกสั่ง `stop` แล้ว (`0 tasks`)
+- **แพลตฟอร์ม:** Modal · GPU `A10G:2` (2 × NVIDIA A10G)
+- **ไม่ได้เช่า Vast.ai** จึงไม่มี `vast_billing.csv` · ใช้รายงานบิลของ Modal แทน
+- **ที่มาของตัวเลข:** `modal billing report --start 2026-12-17 --end 2026-12-20 -r h --show-resources --json` ดึงเมื่อ 2026-12-19 · แถวดิบของข้อนี้อยู่ใน [`modal_billing.csv`](modal_billing.csv) (23 แถว)
+- เวลาเป็น UTC ตามช่วงชั่วโมงที่ Modal คิดเงิน
 
-| App / Container ID | ป้ายเครื่อง | รุ่น GPU | เริ่ม (UTC) | จบ (UTC) | ระยะเวลา | สถานะ | ยอดรวม (USD) |
-|---|---|---|---|---|---:|---|---:|
-| `ap-H6oTYBRdkcHMBACeEF8ifM` (`train`) | `hw-15a-c3bv3n` | 2× NVIDIA L4 | `2026-12-18 02:49Z` | `2026-12-18 02:57Z` | ~8 min | stopped | `<ตรวจจาก Modal Billing>` |
-| `ap-PcngbQTNabsCy1RCa5ryBg` / `ta-01MA3HHTX12D4QC4D2NSFQ4G2R` (`serve`) | `hw-15a-c3bv3n` | 2× NVIDIA L4 | `2026-12-18 03:00Z` | `2026-12-18 03:23Z` | ~23 min | stopped | `<ตรวจจาก Modal Billing>` |
+| App ID | ชั่วโมงที่คิดเงิน (UTC) | A10G | CPU | Memory | Network | รวม (USD) | ใช้ทำอะไร |
+|---|---|---:|---:|---:|---:|---:|---|
+| `ap-BaQZzNwgzPRJMgIOQHePxT` | 2026-12-18 17:00 | 0.0000 | 0.0044 | 0.0001 | 0.0001 | 0.0046 | งานสั้นใช้ CPU เท่านั้น ไม่ใช้ GPU |
+| `ap-9Oq7cxMDzPFPpKIp1nCvOJ` | 2026-12-18 18:00 – 19:59 | 0.4631 | 0.1775 | 0.0599 | 0.0000 | 0.7005 | รอบทดลองหรือรอบที่ล้ม |
+| `ap-ATSv0qAhrEirvuUuFHOtN0` | 2026-12-18 18:00 | 1.4498 | 0.5542 | 0.1874 | 0.0002 | 2.1916 | รอบเต็มก่อนหน้า บน A10G (ผลไม่ได้ใช้) |
+| `ap-aRBt1Qx68f7WYMCDSsIk2T` | 2026-12-18 19:00 | 1.3942 | 0.5332 | 0.1803 | 0.0002 | 2.1079 | รอบเต็มก่อนหน้า บน A10G (ผลไม่ได้ใช้) |
+| `ap-DPK5vCTejOT6KAbX0x7GKF` | 2026-12-18 20:00 | 1.6071 | 0.6144 | 0.2078 | 0.0002 | 2.4295 | **รอบที่ส่ง (a6)** · train · eval · serve · load · failover |
+| **รวม** | | | | | | **7.4341** | |
+
+- **ค่าใช้จ่ายของรอบที่ส่ง:** 2.4295 USD
+- **ค่าใช้จ่ายรวมทุกรอบของข้อนี้ใน workspace นี้:** 7.4341 USD (เท่ากับผลรวมของ `modal_billing.csv`)
+- **ที่ไม่รวมในตาราง:** รอบ L4 ช่วงแรก (18 ธ.ค.) รันใน workspace เดิมก่อนเปลี่ยน API key รายงานบิลของ workspace นี้จึงไม่เห็น · ถ้าต้องการให้ครบต้อง export จากหน้า Billing ของ workspace เดิม
+- **ปิดเครื่อง:** ทุก app ของข้อนี้อยู่ในสถานะ `stopped` และไม่มี task ค้าง (ตรวจด้วย `modal app list`)

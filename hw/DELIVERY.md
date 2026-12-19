@@ -12,6 +12,8 @@
 |---|---|---|
 | ทดสอบเว็บ | Test Case ผ่าน **40/40** · เว็บผิด 0 ข้อ | [`test/TEST-REPORT.md`](test/TEST-REPORT.md) |
 | จับ bug ที่ฝังไว้ | จับได้ **3/3** | [`test/BUG-HUNT.md`](test/BUG-HUNT.md) |
+| ตรวจไขว้ Test Plan | Gemini (Google `agy`) · ข้อรุนแรงสูง 0 ข้อ | [`test/PLAN-REVIEW.md`](test/PLAN-REVIEW.md) |
+| ค่าใช้จ่าย GPU | รอบที่ส่ง 2.4295 USD · ทุกรอบใน workspace นี้ 7.4341 USD | [`results/cost.md`](results/cost.md) |
 | คุณภาพโมเดลบน validation | `f1_no_hardhat` **0.833 → 0.932** (+0.099) · เกณฑ์บนชุดลับคือ ≥ 0.800 และดีกว่า Baseline ≥ 0.050 | [`results/train/COMPARE.md`](results/train/COMPARE.md) |
 | ชุดวัดผลลับ | ส่งครบ 82/82 รายการทั้ง Baseline และโมเดลที่เทรน · ค่าจริงรอ `hw_checker` | [`results/quality/`](results/quality/) |
 | Serving | ความจุ c1 = 32 · c2 = 48 · c3 = **192** ผู้ใช้พร้อมกัน (SLO p95 ≤ 500 ms) | [`results/serving/SERVING.md`](results/serving/SERVING.md) |
@@ -65,9 +67,7 @@ US-17 (SLO และ Failover) ทดสอบบนเว็บโหมดจ�
 
 | เรื่อง | สถานะ | ผลกระทบ |
 |---|---|---|
-| `test/PLAN-REVIEW.md` (D3) | ยังไม่มี · ต้องให้ CLI ของผู้ให้บริการ AI เจ้าอื่นรีวิว | D3 |
-| `results/cost.md` (E1a) | ยังเป็นข้อมูลรอบเก่า (L4) · ต้องกรอกยอดจริงจาก Modal Billing | E1a |
-| `evidence/PRECHECK.txt` (E2) | ยังไม่ได้รัน `hw_checker precheck` | E2 |
+| `results/cost.md` (E1a) | ใช้รายงานบิลของ Modal แทน `vast_billing.csv` · ไม่รวมรอบ L4 ช่วงแรกที่รันใน workspace เดิม | E1a |
 | ไฟล์ Vast.ai ใน `evidence-live` | ใช้ Modal จึงไม่มี `vast_instance_*.json` · `vast_billing.csv` · `vast_backcheck.mp4` | E1b · E1c |
 | ชุดวัดผลลับ | `hidden_eval` ที่แจกมี 82 ภาพ ส่วนโจทย์เขียนว่า 150 ภาพ · ส่งครบตามที่แจก | แจ้งผู้สอน |
 | Release `hw-final` | ยังไม่สร้าง · ต้องแนบ `best.pt` และ `baseline.pt` | — |
@@ -77,7 +77,7 @@ US-17 (SLO และ Failover) ทดสอบบนเว็บโหมดจ�
 | Exit Criteria | ผล | ผ่าน |
 |---|---|---|
 | 1. เว็บผิด = 0 ข้อ | 0 ข้อ | ✅ |
-| 2. Test Case ของ R1–R4 (TC-02..TC-18, TC-31) ผ่าน 100 % | 18/18 | ✅ |
+| 2. Test Case ของ R1–R4 และ TC-MOCK-1 (TC-02..TC-18, TC-31, TC-32) ผ่าน 100 % | 19/19 | ✅ |
 | 3. Test Case ทั้งหมดผ่าน ≥ 95 % (≥ 38/40) | 40/40 | ✅ |
 | 4. ข้อที่ไม่ผ่านถูกจัดสาเหตุครบ | ไม่มีข้อที่ไม่ผ่านในรอบสุดท้าย · รอบแรก TC-27 จัดเป็น "แผนผิด" แล้วแก้แผน | ✅ |
 
