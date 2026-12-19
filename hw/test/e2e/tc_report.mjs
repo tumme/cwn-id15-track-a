@@ -21,22 +21,25 @@ const ONLY = process.env.ONLY ? process.env.ONLY.split(",") : null;
 const PASS = "Hw-test-pass";
 const MiB = 1024 * 1024;
 
-// Real site photos from the problem's dataset (see e2e/fixtures/README.md); mock AI answers from the file name, not the pixels.
+// Real site photos from the problem's dataset (see e2e/fixtures/README.md). Mock AI takes the counts from the
+// file name and draws the photo's labelled boxes, so each name gets a photo with at least P labelled people.
 const FIX_DIR = path.join(SCRIPT_DIR, "fixtures");
-const JPGS = fs.readdirSync(FIX_DIR).filter((f) => f.endsWith(".jpg")).sort().map((f) => fs.readFileSync(path.join(FIX_DIR, f)));
-const PNGS = fs.readdirSync(FIX_DIR).filter((f) => f.endsWith(".jpg")).sort().map((f) => {
-  const out = path.join(os.tmpdir(), `tc_report_${f}.png`);
-  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", path.join(FIX_DIR, f), "-frames:v", "1", out]);
-  return fs.readFileSync(out);
-});
-assert.ok(JPGS.length > 0, `no fixture photos in ${FIX_DIR}`);
-// same name -> same photo, different names spread over the photos
-const pick = (list, name) => list[[...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % list.length];
-const PNG = PNGS[0];
-// PNG padded after IEND to an exact byte size (G2 boundary)
+const FIX = JSON.parse(fs.readFileSync(path.join(FIX_DIR, "index.json"), "utf8"));
+const load = (n, ext) => fs.readFileSync(path.join(FIX_DIR, `${n}.${ext}`));
+const pick = (name) => {
+  const m = name.match(/p(\d+)_nh(\d+)_nm(\d+)_nv(\d+)/i) || [0, 3, 0, 0, 0];
+  const [P, NH, NM, NV] = m.slice(1).map(Number);
+  const fits = FIX.filter((f) => f.person >= P);
+  const exact = fits.filter((f) => f.no_hardhat >= NH && f.no_mask >= NM && f.no_vest >= NV);
+  const pool = (exact.length ? exact : fits.length ? fits : FIX).filter((f) => P > 6 || f.person <= 6 || FIX.every((g) => g.person > 6));
+  const list = pool.length ? pool : FIX;
+  return list[[...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % list.length].name;
+};
+const PNG = load(FIX[0].name, "png");
+// PNG padded after IEND to an exact byte size (G2 boundary); the mock still recognises the photo
 const pngOfSize = (n) => Buffer.concat([PNG, Buffer.alloc(n - PNG.length)]);
 const file = (name, buffer) => ({ name, mimeType: name.endsWith(".jpg") ? "image/jpeg" : "image/png",
-  buffer: buffer || pick(name.endsWith(".jpg") ? JPGS : PNGS, name) });
+  buffer: buffer || load(pick(name), name.endsWith(".jpg") ? "jpg" : "png") });
 const many = (n, tag) => Array.from({ length: n }, (_, i) => file(`p3_nh0_nm0_nv0_${tag}${i}.png`));
 
 async function api(p, { method = "GET", cookie, json, headers = {} } = {}) {
@@ -260,6 +263,8 @@ const CASES = [
       await login(page, "staff1");
       assert.strictEqual(await submit(page, [file(name)]), 201);
       const row = (await rowsDone(page, 1)).first();
+      // FAILED between retries also counts as "done" for rowsDone: wait for the 3rd attempt to settle
+      for (let i = 0; i < 60 && !((await row.getAttribute("data-attempts")) === "3" && ["OK", "ERROR"].includes(await row.getAttribute("data-status"))); i++) await page.waitForTimeout(500);
       await page.waitForTimeout(1200);
       return `${await row.getAttribute("data-status")}/${await row.getAttribute("data-attempts")}`;
     }]),

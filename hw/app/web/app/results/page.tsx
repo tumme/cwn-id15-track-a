@@ -145,9 +145,12 @@ function withShortKeys(a: any) {
 const BOX_COLORS: Record<string, any> = {
   car: "#1a73e8", bus: "#f9ab00", truck: "#d93025",
   RBC: "#d93025", WBC: "#1a73e8", Platelets: "#f9ab00", rbc: "#d93025", wbc: "#1a73e8", plt: "#f9ab00",
-  person: "#1a73e8", Person: "#1a73e8", no_hardhat: "#d93025", "NO-Hardhat": "#d93025", no_mask: "#f9ab00", "NO-Mask": "#f9ab00", no_vest: "#d93025", "NO-Safety Vest": "#d93025",
+  person: "#34a853", Person: "#34a853", no_hardhat: "#d93025", "NO-Hardhat": "#d93025", no_mask: "#f9ab00", "NO-Mask": "#f9ab00", no_vest: "#e8710a", "NO-Safety Vest": "#e8710a",
   cola: "#d93025", fanta: "#f9ab00", sprite: "#1a73e8",
 };
+
+// box tags use the legend's names
+const TAG_NAME: Record<string, string> = { no_hardhat: "NO-Hardhat", no_mask: "NO-Mask", no_vest: "NO-Vest", "NO-Safety Vest": "NO-Vest", Person: "person" };
 
 function viewOf(it) {
   const a = withShortKeys(it.answer_json || {});
@@ -182,14 +185,22 @@ function AnnotatedImage({ item, maxWidth = 52, showLabels = false, scanning = fa
           {visibleBoxes.map((b, idx) => {
             const [x1, y1, x2, y2] = b.xyxy || [0, 0, 0, 0];
             const color = BOX_COLORS[b.cls] || "#d93025";
+            // detector-style tag "person: 0.91" above the box; sized in screen px, so convert to viewBox units
+            const tagged = showLabels || maxWidth >= 200;
+            const u = w / Math.max(1, maxWidth);
+            const fs = (showLabels ? 12 : 9) * u;
+            const text = `${TAG_NAME[b.cls] || b.cls}${b.conf != null ? `: ${b.conf.toFixed(2)}` : ""}`;
+            const tw = Math.min(w - x1, text.length * fs * 0.62 + fs * 0.6);
+            const th = fs * 1.35;
+            const ty = y1 - th >= 0 ? y1 - th : y1;
             return (
               <g key={idx} className="mk" style={{ animationDelay: `${Math.min(idx, 12) * 50}ms` }}>
-                <rect x={x1} y={y1} width={Math.max(1, x2 - x1)} height={Math.max(1, y2 - y1)} rx="3" fill={color} fillOpacity="0.1" stroke={color} strokeWidth={showLabels ? 2.5 : maxWidth <= 80 ? 1.5 : 2} vectorEffect="non-scaling-stroke" />
-                {showLabels && (
+                <rect x={x1} y={y1} width={Math.max(1, x2 - x1)} height={Math.max(1, y2 - y1)} fill={color} fillOpacity="0.32" stroke="#202124" strokeOpacity="0.85" strokeWidth={maxWidth <= 80 ? 1 : 1.25} vectorEffect="non-scaling-stroke" />
+                {tagged && (
                   <>
-                    <rect x={x1} y={Math.max(0, y1 - 18)} width={Math.min(w - x1, 90)} height={18} fill={color} fillOpacity="0.9" />
-                    <text x={x1 + 4} y={Math.max(13, y1 - 4)} fill="#fff" fontSize="12" fontWeight="600" fontFamily="Roboto, sans-serif">
-                      {b.cls} {b.conf != null ? b.conf.toFixed(2) : ""}
+                    <rect x={x1} y={ty} width={Math.max(0, tw)} height={th} fill="#fff" fillOpacity="0.92" stroke="#202124" strokeOpacity="0.6" strokeWidth="0.75" vectorEffect="non-scaling-stroke" />
+                    <text x={x1 + fs * 0.3} y={ty + th * 0.78} fill="#202124" fontSize={fs} fontFamily="'Roboto Mono', ui-monospace, monospace">
+                      {text}
                     </text>
                   </>
                 )}
@@ -320,7 +331,7 @@ const clip = (s, max) => {
 const PORTRAIT_PIDS = new Set([3, 4, 8]);
 const LEGEND_BY_PID = {
   1: [["car", "#1a73e8"], ["bus", "#f9ab00"], ["truck", "#d93025"]],
-  7: [["person", "#1a73e8"], ["NO-Hardhat", "#d93025"], ["NO-Mask", "#f9ab00"], ["NO-Vest", "#d93025"]],
+  7: [["person", "#34a853"], ["NO-Hardhat", "#d93025"], ["NO-Mask", "#f9ab00"], ["NO-Vest", "#e8710a"]],
   9: [["RBC", "#d93025"], ["WBC", "#1a73e8"], ["Platelets", "#f9ab00"]],
   10: [["cola", "#d93025"], ["fanta", "#f9ab00"], ["sprite", "#1a73e8"]],
 };
