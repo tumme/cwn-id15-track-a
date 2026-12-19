@@ -9,7 +9,6 @@ import assert from "assert";
 import fs from "fs";
 import os from "os";
 import path from "path";
-import zlib from "zlib";
 import { execFileSync } from "child_process";
 import { fileURLToPath } from "url";
 
@@ -22,28 +21,22 @@ const ONLY = process.env.ONLY ? process.env.ONLY.split(",") : null;
 const PASS = "Hw-test-pass";
 const MiB = 1024 * 1024;
 
-function png(width = 320, height = 320) {
-  const crc = (buf) => { let c = 0xffffffff; for (const b of buf) { c ^= b; for (let i = 0; i < 8; i++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1)); } return (c ^ 0xffffffff) >>> 0; };
-  const chunk = (tag, data) => {
-    const len = Buffer.alloc(4); len.writeUInt32BE(data.length, 0);
-    const body = Buffer.concat([Buffer.from(tag), data]);
-    const c = Buffer.alloc(4); c.writeUInt32BE(crc(body), 0);
-    return Buffer.concat([len, body, c]);
-  };
-  const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(width, 0); ihdr.writeUInt32BE(height, 4); ihdr[8] = 8; ihdr[9] = 2;
-  const row = Buffer.concat([Buffer.from([0]), Buffer.alloc(width * 3, 120)]);
-  return Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk("IHDR", ihdr),
-    chunk("IDAT", zlib.deflateSync(Buffer.concat(Array(height).fill(row)))), chunk("IEND", Buffer.alloc(0))]);
-}
-const PNG = png();
+// Real site photos from the problem's dataset (see e2e/fixtures/README.md); mock AI answers from the file name, not the pixels.
+const FIX_DIR = path.join(SCRIPT_DIR, "fixtures");
+const JPGS = fs.readdirSync(FIX_DIR).filter((f) => f.endsWith(".jpg")).sort().map((f) => fs.readFileSync(path.join(FIX_DIR, f)));
+const PNGS = fs.readdirSync(FIX_DIR).filter((f) => f.endsWith(".jpg")).sort().map((f) => {
+  const out = path.join(os.tmpdir(), `tc_report_${f}.png`);
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", path.join(FIX_DIR, f), "-frames:v", "1", out]);
+  return fs.readFileSync(out);
+});
+assert.ok(JPGS.length > 0, `no fixture photos in ${FIX_DIR}`);
+// same name -> same photo, different names spread over the photos
+const pick = (list, name) => list[[...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % list.length];
+const PNG = PNGS[0];
 // PNG padded after IEND to an exact byte size (G2 boundary)
 const pngOfSize = (n) => Buffer.concat([PNG, Buffer.alloc(n - PNG.length)]);
-const JPG = (() => {
-  const f = path.join(os.tmpdir(), "tc_report_640.jpg");
-  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=gray:s=640x640", "-frames:v", "1", f]);
-  return fs.readFileSync(f);
-})();
-const file = (name, buffer = PNG) => ({ name, mimeType: name.endsWith(".jpg") ? "image/jpeg" : "image/png", buffer });
+const file = (name, buffer) => ({ name, mimeType: name.endsWith(".jpg") ? "image/jpeg" : "image/png",
+  buffer: buffer || pick(name.endsWith(".jpg") ? JPGS : PNGS, name) });
 const many = (n, tag) => Array.from({ length: n }, (_, i) => file(`p3_nh0_nm0_nv0_${tag}${i}.png`));
 
 async function api(p, { method = "GET", cookie, json, headers = {} } = {}) {
@@ -123,7 +116,7 @@ const status1 = (name, buf) => async (page) => {
   return page.waitForTimeout(300).then(() => statusOf(page, name));
 };
 const CASES = [
-  ["TC-01", "v1-login-submit-ok", "V1", "OK", status1("p3_nh0_nm0_nv0.jpg", JPG)],
+  ["TC-01", "v1-login-submit-ok", "V1", "OK", status1("p3_nh0_nm0_nv0.jpg")],
   ["TC-02", "r1-nh0", "R1", "OK", status1("p3_nh0_nm0_nv0.png")],
   ["TC-03", "r1-nh1", "R1", "ALERT", status1("p3_nh1_nm0_nv0.png")],
   ["TC-04", "r1-nh2", "R1", "ALERT", status1("p3_nh2_nm0_nv0.png")],
@@ -261,7 +254,7 @@ const CASES = [
     return ok ? "200/403" : `codes=${codes} staffUrl=${staffUrl} counts=${counts}`;
   }],
   ["TC-31", "r4-p2", "R4", "OK", status1("p2_nh0_nm0_nv0.png")],
-  ["TC-32", "mock-default-name", "FR-12", "OK", status1("gate.jpg", JPG)],
+  ["TC-32", "mock-default-name", "FR-12", "OK", status1("gate.jpg")],
   ...[["TC-33", "g5-fail2-retry", "fail2_p3_nh0_nm0_nv0.png", "OK/3"], ["TC-34", "g5-poison-error", "poison_p3_nh0_nm0_nv0.png", "ERROR/3"]].map(([id, slug, name, exp]) =>
     [id, slug, "G5", exp, async (page) => {
       await login(page, "staff1");
