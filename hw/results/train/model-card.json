@@ -1,18 +1,18 @@
 {
   "tag": "hw-15a-c3bv3n",
   "base_model": "yolo11s.pt",
-  "train_seconds": 454.7,
+  "train_seconds": 260.5,
   "best_epoch": 30,
   "files": [
     {
       "name": "best.pt",
-      "sha256": "3c65f776cf33dfc0823e00d14596775c650cf32e68221c0e5d2e49a361a88a0e",
+      "sha256": "9195251f671bc6485a257bb15f949b2b368476da38e724c0bd40b950e3d1ff08",
       "bytes": 19181850
     },
     {
       "name": "baseline.pt",
-      "sha256": "5f8622bf9c952f8303d5002bd29764deaf4c65e08ab4fe81c8356acb94d6c897",
-      "bytes": 94886051
+      "sha256": "698ae9b21a788498385597379e7b07cb32e0e66ae925e9aae35c6b2731c02d62",
+      "bytes": 94885987
     }
   ]
 }

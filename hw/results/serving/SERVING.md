@@ -1,38 +1,51 @@
-# Serving & Failover Report — Track A · ข้อ 7 SiteGate (`hw-15a-c3bv3n`)
+# SERVING — Track A · ข้อ 7 SiteGate (`hw-15a-c3bv3n`)
 
-## 1. ค่าที่ตั้งจริง (Configuration)
-- **แพลตฟอร์ม:** Modal (`2× NVIDIA L4`, container `ta-01MA3HHTX12D4QC4D2NSFQ4G2R`)
-- **Mode ที่วัด:** `c3` และ `failover` *(หมายเหตุ: ยังไม่ได้รัน `c1` และ `c2`)*
-- **Workers:** 8 FastAPI processes (`127.0.0.1:8101–8104` บน GPU 0, `127.0.0.1:8201–8204` บน GPU 1)
-- **Micro-batching:** `MAX_BATCH=32`
-- **NGINX:** `least_conn`, `client_max_body_size 32m`, `max_fails=1`, `fail_timeout=30s`, `Authorization: Bearer`
-- **SLO:** `p95 ≤ 500.0 ms`, `error_rate < 1.0%`
+เครื่อง: Modal `A10G:2` (NVIDIA A10 24 GB × 2) instance `ta-01MA5C2HSFBCTX4856WSZNMK2R` · โมเดล `best.pt` (YOLO11s fine-tune) · ตัวเลขทั้งหมดมาจาก [`summary.json`](summary.json) และ `heartbeat.jsonl` ของ branch `evidence-live`
 
-## 2. ผล Load Test (`c3`) — ความจุ `N = 128`
+SLO ของข้อ 7: p95 ของ `latency_ms` ≤ **500 ms** และ error rate < **1%** · loadgen ยิงที่ `http://127.0.0.1:8080` (NGINX) บนเครื่องเดียวกัน ขั้นละ warm-up 10 วินาที + วัด 60 วินาที
 
-| N | Requests | Error Rate | p95 (ms) | Throughput (rps) | Status |
-|---:|---:|---:|---:|---:|---|
-| `1` | `2121` | `0.0%` | `31.92` | `35.35` | `PASS` |
-| `2` | `4181` | `0.0%` | `34.05` | `69.683` | `PASS` |
-| `4` | `7485` | `0.0%` | `40.18` | `124.75` | `PASS` |
-| `8` | `13587` | `0.0%` | `49.61` | `226.45` | `PASS` |
-| `16` | `17879` | `0.0%` | `75.05` | `297.983` | `PASS` |
-| `32` | `23431` | `0.0%` | `115.19` | `390.517` | `PASS` |
-| `48` | `25643` | `0.0%` | `151.6` | `427.383` | `PASS` |
-| `64` | `24099` | `0.0%` | `254.37` | `401.65` | `PASS` |
-| `96` | `25366` | `0.0%` | `334.73` | `422.767` | `PASS` |
-| `128` | `24788` | `0.0%` | `453.32` | `413.133` | `PASS` |
-| `192` | `23045` | `0.0%` | `711.53` | `384.083` | `FAIL` |
-| `256` | `23452` | `0.0%` | `940.96` | `390.867` | `FAIL` |
+## ความจุ 3 แบบ
 
-- **Peak throughput:** `427.383 rps` ที่ `N = 48` (`p95 = 151.6 ms`)
-- **ความจุสูงสุดที่ผ่าน SLO (`c3`):** **`N = 128`** (`p95 = 453.32 ms`, `413.133 rps`, `0.0% error`)
+| แบบ | การตั้งค่า | ความจุ (N สูงสุดที่ผ่าน SLO) | p95 ที่ความจุ | throughput ที่ความจุ | ขั้นแรกที่ไม่ผ่าน |
+|---|---|---:|---:|---:|---|
+| `c1` | 1 process บน GPU 0 · `MAX_BATCH=1` | **32** | 363.21 ms | 93.617 req/s | N=48: p95 528.29 ms |
+| `c2` | 1 process บน GPU 0 · micro-batching `MAX_BATCH=32` · รอ 5 ms | **48** | 496.03 ms | 141.15 req/s | N=64: p95 585.57 ms |
+| `c3` | 8 process (GPU 0: 8101–8104 · GPU 1: 8201–8204) · `MAX_BATCH=32` · รอ 5 ms · NGINX `least_conn` | **192** | 460.79 ms | 547.317 req/s | N=256: p95 610.37 ms |
 
-## 3. ผล Failover (`N = 8`, 90s, หยุด GPU 1 `8201–8204` ที่ `t = 30s`)
-- `[0, 30)`: `0` errors
-- `[30, 40)`: `0` errors
-- `[40, 90)`: `0` errors
-- **ผลลัพธ์:** **`PASS`**
+- อัตราส่วน `c2 ÷ c1` = 48 ÷ 32 = **1.50**
+- อัตราส่วน `c3 ÷ c2` = 192 ÷ 48 = **4.00**
+- ทุกขั้นที่รันมี error rate 0.0%
 
-## 4. การระบุคอขวด
-Throughput อิ่มตัวแถว `~400–427 rps` ตั้งแต่ `N = 48` (`427.383 rps`) ถึง `N = 128` (`413.133 rps`) และเมื่อเพิ่มผู้ใช้เป็น `N = 192` throughput ลดเล็กน้อย (`384.083 rps`) ขณะที่ `p95` พุ่งจาก `453.32 ms` เป็น `711.53 ms` (เกิน SLO 500 ms) แสดงว่าคอขวดอยู่ที่กำลังประมวลผล GPU + การรอคิว micro-batch และ JSON/base64 decode ที่ CPU/NGINX buffer
+## ค่าที่ตั้งจริง
+
+| ค่า | ใช้จริง | ที่มา |
+|---|---|---|
+| จำนวน process | c1 = 1 · c2 = 1 · c3 = 4 ต่อ GPU (รวม 8) | `app/ai/serve/launch_2gpu.sh` |
+| `MAX_BATCH` | c1 = 1 · c2/c3 = 32 | `launch_2gpu.sh` |
+| เวลารอรวม batch | 5 ms (`BATCH_WAIT_MS`) | `app/ai/serve/server.py` |
+| `conf_threshold` | 0.25 (ส่ง `raw` ทุกกรอบที่ conf ≥ 0.10) | `server.py` · `train-config.json` |
+| `max_fails` · `fail_timeout` | `max_fails=1 fail_timeout=30s` ทุก server | [`nginx.conf`](nginx.conf) · [`nginx_c1.conf`](nginx_c1.conf) · [`nginx_c2.conf`](nginx_c2.conf) |
+| retry ของ NGINX | `proxy_next_upstream error timeout non_idempotent` · `proxy_next_upstream_tries 0` (ลองได้ทุก server) | `nginx.conf` |
+| สถานะ upstream ร่วมกันทุก worker | `zone track_a_c3 256k` | `nginx.conf` |
+
+ไฟล์ `nginx*.conf` ใน repo ใส่ `YOUR_API_KEY` แทนค่าจริง
+
+## คอขวด
+
+1. **c1 ติดที่การทำทีละรูปใน process เดียว:** throughput คงที่ราว 93–100 req/s ตั้งแต่ N=2 ถึง N=48 (99.333 → 99.6 req/s) แต่ p95 โตตาม N (24.66 ms ที่ N=2 → 363.21 ms ที่ N=32 → 528.29 ms ที่ N=48) แปลว่าคำขอแค่ต่อคิวรอ · GPU 0 ใช้เฉลี่ยเพียง 32.1% (สูงสุด 41%) ช่วง c1 จาก heartbeat จึงไม่ใช่ GPU ที่เต็ม
+2. **c2 ช่วยได้จาก batching แต่ยังติดที่ process เดียว:** throughput ขึ้นเป็นราว 141 req/s ตั้งแต่ N=8 (142.017) แล้วไม่ขึ้นอีก (N=96 ได้ 140.817) ขณะที่ GPU 0 เฉลี่ย 33.1% (สูงสุด 88%) · ส่วนที่ทำบน CPU ใน process เดียว (ถอดรหัสภาพ เตรียมภาพ HTTP) เป็นตัวจำกัด
+3. **c3 กระจาย 8 process บน 2 GPU:** throughput ขึ้นถึง 547.317 req/s ที่ N=192 (3.9 เท่าของ c2) · GPU 0 และ GPU 1 ใช้เฉลี่ย 64.5% และ 65.0% (สูงสุด 100% ทั้งคู่) · จาก N=192 ไป N=256 throughput เพิ่มแค่ 1% (547.317 → 552.617) แต่ p95 ขึ้นจาก 460.79 เป็น 610.37 ms จึงอิ่มตัวแล้ว
+4. ข้อเสนอถ้าต้องการความจุเพิ่ม: เพิ่ม process ต่อ GPU หรือย้ายการถอดรหัสภาพไป GPU เพราะ GPU ยังไม่เต็มตลอดเวลาในทุกแบบ
+
+## Failover
+
+| เรื่อง | ค่า |
+|---|---|
+| ผู้ใช้พร้อมกัน N_f | max(1, ⌊192 × 0.5⌋) = **96** |
+| เวลาเริ่ม | 2026-12-18T20:51:05.397Z |
+| หยุดกลุ่ม GPU 1 (8201–8204) | 2026-12-18T20:51:35.398Z (วินาทีที่ 30) |
+| error ช่วง [0, 30) · [30, 40) · [40, 90) | 0 · 0 · **0** → ผ่าน |
+| `nginx_error.log` | `connect() failed (111: Connection refused) while connecting to upstream` เวลา 2026/12/18 20:51:35 (ภายใน 1 วินาทีหลังหยุด) |
+| heartbeat | หน่วยความจำ GPU 1 จาก 5603 MB เหลือ 4 MB ในรอบ heartbeat ถัดไป (4.5 วินาทีหลังหยุด) |
+
+ภาพหน้าเว็บระหว่างโหลดและ failover: [`evidence/gif/gpu-load.gif`](../../evidence/gif/gpu-load.gif) · [`evidence/gif/gpu-failover.gif`](../../evidence/gif/gpu-failover.gif)

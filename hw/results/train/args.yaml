@@ -12,8 +12,8 @@ save_period: 3
 cache: false
 device: "0,1"
 workers: 8
-project: /results/track_a_train
-name: sitegate_t0
+project: /root/runs
+name: sitegate
 exist_ok: true
 pretrained: true
 cls_remap: true
@@ -113,4 +113,4 @@ auto_augment: randaugment
 erasing: 0.4
 cfg: null
 tracker: ultralytics-tracker.yaml
-save_dir: /__modal/volumes/vo-OPjxdTbMB4dteOBgsIHowH/track_a_train/sitegate_t0
+save_dir: /root/runs/sitegate
