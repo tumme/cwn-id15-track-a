@@ -15,8 +15,8 @@ const post = async (filename, buf) => (await (await fetch(`http://127.0.0.1:${PO
 const counts = (bx) => ["person", "no_hardhat", "no_mask", "no_vest"].map((c) => bx.filter((b) => b.cls === c).length).join();
 const SYNTH0 = [0, 0, 60, 80];
 try {
-  for (const [name, fix] of [["p3_nh1_nm0_nv0.png", "site1.png"], ["p4_nh0_nm0_nv3.png", "site5.png"], ["p17_nh0_nm0_nv0.png", "site7.png"],
-    ["p0_nh0_nm0_nv0.jpg", "site2.jpg"], ["p3_nh1_nm1_nv0.jpg", "site4.jpg"], ["p25_nh2_nm1_nv1.png", "site2.png"], ["p3_nh2_nm0_nv0.png", null]]) {
+  for (const [name, fix] of [["p3_nh1_nm0_nv0.png", "site4.png"], ["p4_nh0_nm0_nv3.png", "site8.png"], ["p17_nh0_nm0_nv0.png", "site11.png"],
+    ["p0_nh0_nm0_nv0.jpg", "site1.jpg"], ["p3_nh1_nm1_nv0.jpg", "site5.jpg"], ["p25_nh2_nm1_nv1.png", "site10.png"], ["p3_nh2_nm0_nv0.png", null]]) {
     const bx = await post(name, fix && fs.readFileSync(path.join(F, fix)));
     assert.strictEqual(counts(bx), name.match(/p(\d+)_nh(\d+)_nm(\d+)_nv(\d+)/).slice(1).join(), name);
     if (fix && bx.length) assert.notDeepStrictEqual(bx[0].xyxy, SYNTH0, `${name}: expected real box`);

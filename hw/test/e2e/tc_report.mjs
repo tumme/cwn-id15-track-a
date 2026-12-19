@@ -22,20 +22,23 @@ const PASS = "Hw-test-pass";
 const MiB = 1024 * 1024;
 
 // Real site photos from the problem's dataset (see e2e/fixtures/README.md). Mock AI takes the counts from the
-// file name and draws the photo's labelled boxes, so each name gets a photo with at least P labelled people.
+// file name and draws the photo's labelled boxes, so each name gets a photo with exactly P labelled people (P = 0–4, 15–17).
 const FIX_DIR = path.join(SCRIPT_DIR, "fixtures");
 const FIX = JSON.parse(fs.readFileSync(path.join(FIX_DIR, "index.json"), "utf8"));
 const load = (n, ext) => fs.readFileSync(path.join(FIX_DIR, `${n}.${ext}`));
+const PREFER = { "p3_nh0_nm2_nv0.png": "site4" }; // TC-07: clearer workers than the label-exact photo
 const pick = (name) => {
+  if (PREFER[name]) return PREFER[name];
   const m = name.match(/p(\d+)_nh(\d+)_nm(\d+)_nv(\d+)/i) || [0, 3, 0, 0, 0];
   const [P, NH, NM, NV] = m.slice(1).map(Number);
-  const fits = FIX.filter((f) => f.person >= P);
+  // exact person count first, so every person in the photo gets a box
+  const same = FIX.filter((f) => f.person === P);
+  const fits = same.length ? same : FIX.filter((f) => f.person >= P);
   const exact = fits.filter((f) => f.no_hardhat >= NH && f.no_mask >= NM && f.no_vest >= NV);
-  const pool = (exact.length ? exact : fits.length ? fits : FIX).filter((f) => P > 6 || f.person <= 6 || FIX.every((g) => g.person > 6));
-  const list = pool.length ? pool : FIX;
+  const list = exact.length ? exact : fits.length ? fits : FIX;
   return list[[...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % list.length].name;
 };
-const PNG = load(FIX[0].name, "png");
+const PNG = load(pick("p3_nh0_nm0_nv0.png"), "png");
 // PNG padded after IEND to an exact byte size (G2 boundary); the mock still recognises the photo
 const pngOfSize = (n) => Buffer.concat([PNG, Buffer.alloc(n - PNG.length)]);
 const file = (name, buffer) => ({ name, mimeType: name.endsWith(".jpg") ? "image/jpeg" : "image/png",

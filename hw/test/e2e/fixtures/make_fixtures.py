@@ -7,15 +7,18 @@ import hashlib, json, os, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MOCK = os.path.join(HERE, "../../../app/mock-ai/fixture_boxes.json")
-SRC = {  # fixture -> (split, dataset image stem)
-    "site1": ("valid", "-1079-_png_jpg.rf.19092a3937930012f9fd9c1ce57f5a7b"),
-    "site2": ("valid", "-1429-_png_jpg.rf.78a7894e86c79d018d80fa86f4d000f8"),
-    "site3": ("valid", "-1989-_png_jpg.rf.8cb3d6087bb86d08e693b4250fbf96e3"),
-    "site4": ("valid", "00596_jpg.rf.d030c5d98b937d080d75db1c1b269a84"),
-    "site5": ("valid", "4_jpg.rf.a937c41e1fc4d92e9e1f8c2d9efeb87d"),
-    "site6": ("valid", "ppe_0355_jpg.rf.508753d5b708536eca53de192b927c61"),
-    "site7": ("train", "construction-268-_jpg.rf.7f61f198051a137993ee8c2936c75ecb"),
-    "site8": ("valid", "-3766-_png_jpg.rf.81ead992d4b8047ec7beb28b7532cf0a"),
+SRC = {  # fixture -> (split, dataset image stem); person counts match the test names exactly (0,1,2,3,3,3,4,4,15,16,17)
+    "site1": ("valid", "construction-1114-_jpg.rf.69b25d38992eb6da67701a614f0a3f97"),
+    "site2": ("valid", "005559_jpg.rf.5a5ab91289de227b286efca4418ff73d"),
+    "site3": ("valid", "youtube-455_jpg.rf.35acd2e91608806a26f3ac4e784ea512"),
+    "site4": ("valid", "-1429-_png_jpg.rf.78a7894e86c79d018d80fa86f4d000f8"),
+    "site5": ("valid", "youtube-277_jpg.rf.1bda1581c28b4f6cccd5eda6b23b94ee"),
+    "site6": ("valid", "youtube-342_jpg.rf.d7e55a17800f8d87313d7b6f33256ea9"),
+    "site7": ("valid", "ppe_0355_jpg.rf.508753d5b708536eca53de192b927c61"),
+    "site8": ("valid", "airport_inside_0090_jpg.rf.663e21100a3c4bc66a41cceba5403e51"),
+    "site9": ("train", "IMG_5851_jpg.rf.dd0dba7394062139823bef376062dd24"),
+    "site10": ("train", "class2_093_jpg.rf.4c9e0190598044e61fc3f2eaab39796e"),
+    "site11": ("train", "IMG_5850_jpg.rf.b2f0b8486ed051e5d870f74d9100edbb"),
 }
 CLS = {5: "person", 2: "no_hardhat", 3: "no_mask", 4: "no_vest"}  # dataset data.yaml ids
 SIZE = 640
