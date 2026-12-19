@@ -1,0 +1,70 @@
+| TC | Pri | Title | Result | Checks | Run s | GIF (KB · frames · GIF s · real s · speed-up) | Class | First failed check |
+|---|---|---|---|---:|---:|---|---|---|
+| TC-BOOT-01 | P0 | compose down/up --build: 5 services up, /api/health 200 within 600 s | PASS | 8/8 | 18.2 | [TC-BOOT-01.gif](../evidence/gif/TC-BOOT-01.gif) · 620 · 163 · 16.3 · 16.3 · x1 |  |  |
+| TC-AUTH-01 | P0 | login staff1: redirect, HttpOnly session, build-stamp | PASS | 7/7 | 2.1 | [TC-AUTH-01.gif](../evidence/gif/TC-AUTH-01.gif) · 166 · 18 · 1.8 · 1.8 · x1 |  |  |
+| TC-AUTH-02 | P1 | wrong password: login-error, no session | PASS | 4/4 | 2 | [TC-AUTH-02.gif](../evidence/gif/TC-AUTH-02.gif) · 108 · 18 · 1.8 · 1.7 · x1 |  |  |
+| TC-AUTH-03 | P0 | role matrix pages and APIs; staff2 cannot see U1 | PASS | 17/17 | 4 | [TC-AUTH-03.gif](../evidence/gif/TC-AUTH-03.gif) · 520 · 33 · 3.3 · 3.2 · x1 |  |  |
+| TC-G1-01 | P0 | normal batch of 0, 1, 2 photos | PASS | 7/7 | 5 | [TC-G1-01.gif](../evidence/gif/TC-G1-01.gif) · 631 · 42 · 4.2 · 4.1 · x1 |  |  |
+| TC-G1-02 | P0 | normal batch of 29, 30, 31 photos (30 final within 60 s) | PASS | 8/8 | 10.3 | [TC-G1-02.gif](../evidence/gif/TC-G1-02.gif) · 922 · 88 · 8.8 · 8.8 · x1 |  |  |
+| TC-G2-01 | P0 | size boundary 5,242,879 / 5,242,880 / 5,242,881 bytes | PASS | 7/7 | 6.1 | [TC-G2-01.gif](../evidence/gif/TC-G2-01.gif) · 611 · 52 · 5.2 · 5.1 · x1 |  |  |
+| TC-G2-02 | P0 | real PNG and real JPEG are accepted | PASS | 6/6 | 3.2 | [TC-G2-02.gif](../evidence/gif/TC-G2-02.gif) · 504 · 26 · 2.6 · 2.6 · x1 |  |  |
+| TC-G2-03 | P0 | bad member rejects the whole batch (text .jpg, JPEG bytes .gif, real GIF) | PASS | 9/9 | 5.7 | [TC-G2-03.gif](../evidence/gif/TC-G2-03.gif) · 371 · 49 · 4.9 · 4.8 · x1 |  |  |
+| TC-G3-01 | P0 | urgent batch of 4, 5, 6 photos | PASS | 7/7 | 5.4 | [TC-G3-01.gif](../evidence/gif/TC-G3-01.gif) · 721 · 45 · 4.5 · 4.4 · x1 |  |  |
+| TC-G4-01 | P0 | urgent streak <= 4 while normal waits (10 normal, 5 + 5 urgent) | PASS | 8/8 | 8 | [TC-G4-01.gif](../evidence/gif/TC-G4-01.gif) · 765 · 69 · 6.9 · 6.8 · x1 |  |  |
+| TC-G4-02 | P1 | only urgent waiting: urgent runs back to back, FIFO | PASS | 3/3 | 5.1 | [TC-G4-02.gif](../evidence/gif/TC-G4-02.gif) · 306 · 45 · 4.5 · 4.5 · x1 |  |  |
+| TC-G5-01 | P0 | ok / fail2 / poison: attempts 1 / 3 / 3, no 4th request | PASS | 8/8 | 8.4 | [TC-G5-01.gif](../evidence/gif/TC-G5-01.gif) · 811 · 72 · 7.2 · 7.2 · x1 |  |  |
+| TC-G5-02 | P0 | resubmitted poison is a new item with its own attempts | PASS | 6/6 | 9.6 | [TC-G5-02.gif](../evidence/gif/TC-G5-02.gif) · 602 · 84 · 8.4 · 8.4 · x1 |  |  |
+| TC-G5-03 | P1 | upstream timeout, bad answer, refused connection count as failures | PASS | 7/7 | 14.3 | [TC-G5-03.gif](../evidence/gif/TC-G5-03.gif) · 515 · 128 · 12.8 · 12.8 · x1 |  |  |
+| TC-G6-01 | P0 | pending 199 + 1 = 200 is accepted | PASS | 4/4 | 6.2 | [TC-G6-01.gif](../evidence/gif/TC-G6-01.gif) · 329 · 54 · 5.4 · 5.4 · x1 |  |  |
+| TC-G6-02 | P0 | P=200: n=1,8,9,17 -> 429 with Retry-After 60,60,120,180 | PASS | 6/6 | 4.2 | [TC-G6-02.gif](../evidence/gif/TC-G6-02.gif) · 272 · 37 · 3.7 · 3.6 · x1 |  |  |
+| TC-G6-03 | P0 | P=200: urgent batch of 5 is still accepted | PASS | 3/3 | 4.8 | [TC-G6-03.gif](../evidence/gif/TC-G6-03.gif) · 300 · 42 · 4.2 · 4.1 · x1 |  |  |
+| TC-R1-1 | P0 | R1 NH=0 (below line) -> OK | PASS | 4/4 | 3 | [TC-R1-1.gif](../evidence/gif/TC-R1-1.gif) · 368 · 25 · 2.5 · 2.5 · x1 |  |  |
+| TC-R1-2 | P0 | R1 NH=1 (on line) -> ALERT | PASS | 4/4 | 3 | [TC-R1-2.gif](../evidence/gif/TC-R1-2.gif) · 374 · 25 · 2.5 · 2.5 · x1 |  |  |
+| TC-R1-3 | P0 | R1 NH=2 (above line) -> ALERT | PASS | 4/4 | 3 | [TC-R1-3.gif](../evidence/gif/TC-R1-3.gif) · 375 · 25 · 2.5 · 2.5 · x1 |  |  |
+| TC-R2-1 | P0 | R2 NM=0 -> OK | PASS | 4/4 | 3 | [TC-R2-1.gif](../evidence/gif/TC-R2-1.gif) · 367 · 25 · 2.5 · 2.5 · x1 |  |  |
+| TC-R2-2 | P0 | R2 NM=1 -> WARN | PASS | 4/4 | 4.5 | [TC-R2-2.gif](../evidence/gif/TC-R2-2.gif) · 404 · 38 · 3.8 · 3.8 · x1 |  |  |
+| TC-R2-3 | P0 | R2 NM=2 -> ALERT | PASS | 4/4 | 3 | [TC-R2-3.gif](../evidence/gif/TC-R2-3.gif) · 339 · 25 · 2.5 · 2.5 · x1 |  |  |
+| TC-R2-4 | P0 | R2 NM=3 -> ALERT | PASS | 4/4 | 4.3 | [TC-R2-4.gif](../evidence/gif/TC-R2-4.gif) · 364 · 38 · 3.8 · 3.7 · x1 |  |  |
+| TC-R3-1 | P0 | R3 P=4 NV=1 (25%) -> WARN | PASS | 4/4 | 3 | [TC-R3-1.gif](../evidence/gif/TC-R3-1.gif) · 318 · 25 · 2.5 · 2.5 · x1 |  |  |
+| TC-R3-2 | P0 | R3 P=4 NV=2 (50%, on line) -> WARN | PASS | 4/4 | 3 | [TC-R3-2.gif](../evidence/gif/TC-R3-2.gif) · 290 · 25 · 2.5 · 2.5 · x1 |  |  |
+| TC-R3-3 | P0 | R3 P=4 NV=3 (75%) -> ALERT | PASS | 4/4 | 3.2 | [TC-R3-3.gif](../evidence/gif/TC-R3-3.gif) · 401 · 26 · 2.6 · 2.5 · x1 |  |  |
+| TC-R4-1 | P0 | R4 P=0 -> INVALID | PASS | 4/4 | 4.5 | [TC-R4-1.gif](../evidence/gif/TC-R4-1.gif) · 434 · 38 · 3.8 · 3.8 · x1 |  |  |
+| TC-R4-2 | P0 | R4 P=1 -> OK | PASS | 4/4 | 2.9 | [TC-R4-2.gif](../evidence/gif/TC-R4-2.gif) · 286 · 25 · 2.5 · 2.5 · x1 |  |  |
+| TC-R4-3 | P0 | R4 P=2 -> OK | PASS | 4/4 | 4.3 | [TC-R4-3.gif](../evidence/gif/TC-R4-3.gif) · 375 · 38 · 3.8 · 3.8 · x1 |  |  |
+| TC-R4-4 | P0 | R4 P=15 -> OK | PASS | 4/4 | 4.4 | [TC-R4-4.gif](../evidence/gif/TC-R4-4.gif) · 422 · 38 · 3.8 · 3.8 · x1 |  |  |
+| TC-R4-5 | P0 | R4 P=16 (upper line) -> INVALID | PASS | 4/4 | 4.3 | [TC-R4-5.gif](../evidence/gif/TC-R4-5.gif) · 414 · 38 · 3.8 · 3.8 · x1 |  |  |
+| TC-R4-6 | P0 | R4 P=17 -> INVALID | PASS | 4/4 | 2.9 | [TC-R4-6.gif](../evidence/gif/TC-R4-6.gif) · 315 · 25 · 2.5 · 2.5 · x1 |  |  |
+| TC-PRI-1 | P0 | G7 R4 INVALID beats R1 ALERT | PASS | 4/4 | 4.3 | [TC-PRI-1.gif](../evidence/gif/TC-PRI-1.gif) · 407 · 38 · 3.8 · 3.7 · x1 |  |  |
+| TC-MOCK-1 | P0 | name outside pattern -> default p3 -> OK | PASS | 4/4 | 4.3 | [TC-MOCK-1.gif](../evidence/gif/TC-MOCK-1.gif) · 376 · 38 · 3.8 · 3.8 · x1 |  |  |
+| TC-G7-02 | P1 | G7 R2 WARN + R3 ALERT -> ALERT; R2 WARN + R3 WARN -> WARN | PASS | 5/5 | 4.8 | [TC-G7-02.gif](../evidence/gif/TC-G7-02.gif) · 506 · 40 · 4 · 4 · x1 |  |  |
+| TC-G7-03 | P1 | G7 R4 + R1 + R2 + R3 -> INVALID; R1 + R2 -> ALERT | PASS | 5/5 | 4.7 | [TC-G7-03.gif](../evidence/gif/TC-G7-03.gif) · 527 · 40 · 4 · 3.9 · x1 |  |  |
+| TC-FR06-01 | P0 | reviewer sees 300 rows on one page, newest first, all row attributes | PASS | 6/6 | 23.2 | [TC-FR06-01.gif](../evidence/gif/TC-FR06-01.gif) · 1473 · 195 · 19.5 · 20.5 · x1.05 |  |  |
+| TC-FR06-02 | P1 | status filter, photo and box overlay, P/NH/NM/NV tiles | PASS | 12/12 | 10.5 | [TC-FR06-02.gif](../evidence/gif/TC-FR06-02.gif) · 1229 · 87 · 8.7 · 8.6 · x1 |  |  |
+| TC-G8-01 | P0 | override reasons of 9 and 4 code points are rejected | PASS | 5/5 | 7.9 | [TC-G8-01.gif](../evidence/gif/TC-G8-01.gif) · 899 · 67 · 6.7 · 6.6 · x1 |  |  |
+| TC-G8-02 | P0 | reasons of 10 / 11 / padded 10 accepted, padded 9 rejected; original kept; audit | PASS | 8/8 | 12.1 | [TC-G8-02.gif](../evidence/gif/TC-G8-02.gif) · 1696 · 100 · 10 · 9.9 · x1 |  |  |
+| TC-G8-03 | P0 | staff1 / admin1 cannot override (403, no button, no audit) | PASS | 6/6 | 3.8 | [TC-G8-03.gif](../evidence/gif/TC-G8-03.gif) · 388 · 32 · 3.2 · 3.1 · x1 |  |  |
+| TC-G9-01 | P0 | U1 7 OK 2 WARN 1 ALERT 2 INVALID 1 ERROR -> total 13, 70.0, red | PASS | 3/3 | 5.2 | [TC-G9-01.gif](../evidence/gif/TC-G9-01.gif) · 187 · 47 · 4.7 · 4.7 · x1 |  |  |
+| TC-G9-02 | P1 | override WARN -> OK changes 70.0 to 80.0, total stays 13 | PASS | 3/3 | 7.8 | [TC-G9-02.gif](../evidence/gif/TC-G9-02.gif) · 622 · 70 · 7 · 6.9 · x1 |  |  |
+| TC-G9-03 | P1 | U2 D=0 -> NA none; D=1 (1 OK) -> 100.0; D=2 (1 OK 1 WARN) -> 50.0 | PASS | 3/3 | 7.5 | [TC-G9-03.gif](../evidence/gif/TC-G9-03.gif) · 250 · 67 · 6.7 · 6.6 · x1 |  |  |
+| TC-G9-04 | P1 | half-up rounding: 1/16 -> 6.3, 62/69 -> 89.9 | PASS | 2/2 | 9.7 | [TC-G9-04.gif](../evidence/gif/TC-G9-04.gif) · 266 · 88 · 8.8 · 8.8 · x1 |  |  |
+| TC-G9-05 | P1 | 188/209 -> 90.0 none; report day = Bangkok date of receipt | PASS | 4/4 | 16.2 | [TC-G9-05.gif](../evidence/gif/TC-G9-05.gif) · 377 · 149 · 14.9 · 14.9 · x1 |  |  |
+| TC-G10-01 | P0 | red boundary on rounded rate: 89.9 red, 90.0 none, 90.1 none | PASS | 3/3 | 14.7 | [TC-G10-01.gif](../evidence/gif/TC-G10-01.gif) · 376 · 134 · 13.4 · 13.3 · x1 |  |  |
+| TC-G11-01 | P0 | CSV export: header, U1 row equals report-row, follows override | PASS | 4/4 | 8 | [TC-G11-01.gif](../evidence/gif/TC-G11-01.gif) · 704 · 70 · 7 · 7 · x1 |  |  |
+| TC-G12-01 | P0 | staff2 sees only U2; reviewer sees U1 and U2 | PASS | 3/3 | 4.5 | [TC-G12-01.gif](../evidence/gif/TC-G12-01.gif) · 305 · 38 · 3.8 · 3.8 · x1 |  |  |
+| TC-G12-02 | P0 | admin1 cannot submit / see results / report; staff1 cannot open telemetry / report | PASS | 10/10 | 5 | [TC-G12-02.gif](../evidence/gif/TC-G12-02.gif) · 230 · 45 · 4.5 · 4.4 · x1 |  |  |
+| TC-G12-03 | P0 | reviewer1: results and report allowed, telemetry denied | PASS | 5/5 | 3.8 | [TC-G12-03.gif](../evidence/gif/TC-G12-03.gif) · 237 · 33 · 3.3 · 3.3 · x1 |  |  |
+| TC-FR11-01 | P1 | health schema and build-stamp on every role page | PASS | 7/7 | 6 | [TC-FR11-01.gif](../evidence/gif/TC-FR11-01.gif) · 431 · 52 · 5.2 · 5.2 · x1 |  |  |
+| TC-FR13-01 | P0 | Test API: key required, feature flag, reset reliable | PASS | 12/12 | 17.7 | [TC-FR13-01.gif](../evidence/gif/TC-FR13-01.gif) · 398 · 161 · 16.1 · 16 · x1 |  |  |
+| TC-FR14-01 | P1 | BUG_MODE 0 vs 1 on R3 50 %, R4 P=16, urgent 5; no hint on the page | PASS | 8/8 | 11.4 | [TC-FR14-01.gif](../evidence/gif/TC-FR14-01.gif) · 1517 · 95 · 9.5 · 9.4 · x1 |  |  |
+| TC-FR12-01 | P0 | mock contract: name parsing, suffix, fallback, poison, fail2, delay | PASS | 7/7 | 5.3 | [TC-FR12-01.gif](../evidence/gif/TC-FR12-01.gif) · 207 · 47 · 4.7 · 4.7 · x1 |  |  |
+| TC-FR16-01 | P0 | NGINX: Bearer key checked, 401s never reach an upstream, ids returned | PASS | 7/7 | 3.3 | [TC-FR16-01.gif](../evidence/gif/TC-FR16-01.gif) · 129 · 29 · 2.9 · 2.9 · x1 |  |  |
+| TC-LB-01 | P1 | 30 photos use both mock upstreams (telemetry + access log) | PASS | 7/7 | 7.5 | [TC-LB-01.gif](../evidence/gif/TC-LB-01.gif) · 524 · 66 · 6.6 · 6.6 · x1 |  |  |
+| TC-FO-01 | P0 | stop mock-ai-1, wait 10 s, 20 photos all final non-ERROR, telemetry down | PASS | 6/6 | 21.2 | [TC-FO-01.gif](../evidence/gif/TC-FO-01.gif) · 446 · 193 · 19.3 · 19.2 · x1 |  |  |
+| TC-FR04-01 | P0 | dispatcher: pause/resume, one request per attempt, seq on first pick, proxy headers stored | PASS | 6/6 | 11.9 | [TC-FR04-01.gif](../evidence/gif/TC-FR04-01.gif) · 812 · 104 · 10.4 · 10.4 · x1 |  |  |
+| TC-FR15-01 | P1 | training audit: seed, split, epochs, baseline after epoch 3, no Test set | BLOCKED | 3/3 | 2.6 | [TC-FR15-01.gif](../evidence/gif/TC-FR15-01.gif) · 203 · 22 · 2.2 · 2.1 · x1 | gpu-run | needs results of the real Modal GPU run; missing: results/train/split.json, results/train/train-config.json, results/train/train-log.csv, results/train/val-log.csv, results/train/model-card.json, results/train/data.yaml |
+| TC-FR17-01 | P1 | eval / loadgen audit: ORDER, concurrency 4, N levels, warm-up 10 s, measure 60 s, failover 90 s | BLOCKED | 4/4 | 2.6 | [TC-FR17-01.gif](../evidence/gif/TC-FR17-01.gif) · 192 · 22 · 2.2 · 2.1 · x1 | gpu-run | needs results of the real Modal GPU run; missing: results/quality/predictions.jsonl, results/quality/baseline_predictions.jsonl, results/serving/loadgen_raw.jsonl, results/serving/summary.json, results/serving/failover_timeline.json |
+| TC-NFR01-01 | P1 | serving SLO: p95 latency <= 500 ms and error rate < 1 % per passed level | BLOCKED | 0/0 | 2.4 | [TC-NFR01-01.gif](../evidence/gif/TC-NFR01-01.gif) · 91 · 22 · 2.2 · 2.1 · x1 | gpu-run | needs results of the real Modal GPU run; missing: results/serving/summary.json |
+| TC-NFR02-01 | P1 | quality: trained f1_no_hardhat >= 0.800 and >= baseline + 0.050 | BLOCKED | 0/0 | 2.5 | [TC-NFR02-01.gif](../evidence/gif/TC-NFR02-01.gif) · 111 · 22 · 2.2 · 2.1 · x1 | gpu-run | needs results of the real Modal GPU run; missing: results/quality/predictions.jsonl, results/quality/baseline_predictions.jsonl |
+| TC-NFR06-01 | P0 | concurrent batches at the cap, web restart mid-run, repeated override | PASS | 12/12 | 100.8 | [TC-NFR06-01.gif](../evidence/gif/TC-NFR06-01.gif) · 724 · 195 · 19.5 · 97.3 · x4.99 |  |  |
+| TC-NFR08-01 | P1 | data-testid / data-* contract on every page; rules unit tests without DB | PASS | 14/14 | 4.8 | [TC-NFR08-01.gif](../evidence/gif/TC-NFR08-01.gif) · 573 · 41 · 4.1 · 4 · x1 |  |  |
+| TC-NFR10-01 | P1 | env switches tag, AI_MODE, base URL, key, port without code edits; Bangkok report date | PASS | 6/6 | 5.2 | [TC-NFR10-01.gif](../evidence/gif/TC-NFR10-01.gif) · 291 · 46 · 4.6 · 4.6 · x1 |  |  |

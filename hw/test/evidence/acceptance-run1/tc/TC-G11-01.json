@@ -1,0 +1,75 @@
+{
+ "id": "TC-G11-01",
+ "title": "CSV export: header, U1 row equals report-row, follows override",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 8.4,
+ "finished_utc": "2026-12-19T12:54:42.674Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "CSV header",
+   "actual": "date,unit,total,ok,warn,alert,invalid,error,ok_rate",
+   "expected": "date,unit,total,ok,warn,alert,invalid,error,ok_rate"
+  },
+  {
+   "ok": true,
+   "label": "CSV U1 row",
+   "actual": "2026-12-19,U1,13,7,2,1,2,1,70.0",
+   "expected": "2026-12-19,U1,13,7,2,1,2,1,70.0"
+  },
+  {
+   "ok": true,
+   "label": "CSV U1 = report-row attributes",
+   "actual": [
+    "13",
+    "7",
+    "2",
+    "1",
+    "2",
+    "1",
+    "70.0"
+   ],
+   "expected": [
+    "13",
+    "7",
+    "2",
+    "1",
+    "2",
+    "1",
+    "70.0"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "CSV U1 row after override",
+   "actual": "2026-12-19,U1,13,8,1,1,2,1,80.0",
+   "expected": "2026-12-19,U1,13,8,1,1,2,1,80.0"
+  }
+ ],
+ "notes": {
+  "csv_before": [
+   "date,unit,total,ok,warn,alert,invalid,error,ok_rate",
+   "2026-12-19,U1,13,7,2,1,2,1,70.0",
+   "2026-12-19,U2,0,0,0,0,0,0,NA"
+  ],
+  "csv_after": [
+   "date,unit,total,ok,warn,alert,invalid,error,ok_rate",
+   "2026-12-19,U1,13,8,1,1,2,1,80.0",
+   "2026-12-19,U2,0,0,0,0,0,0,NA"
+  ]
+ },
+ "gif": {
+  "file": "evidence/gif/TC-G11-01.gif",
+  "bytes": 834672,
+  "frames": 74,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 7.4,
+  "real_seconds": 7.3,
+  "speedup": 1,
+  "colors": 256
+ }
+}

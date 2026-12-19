@@ -1,0 +1,66 @@
+{
+ "id": "TC-G1-01",
+ "title": "normal batch of 0, 1, 2 photos",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 5,
+ "finished_utc": "2026-12-19T12:50:51.621Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "0 photos -> submit-error",
+   "actual": "กรุณาเลือกภาพอย่างน้อย 1 ภาพ",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "rows after 0-photo batch",
+   "actual": 0,
+   "expected": 0
+  },
+  {
+   "ok": true,
+   "label": "1 photo accepted",
+   "actual": "",
+   "expected": ""
+  },
+  {
+   "ok": true,
+   "label": "rows after 1",
+   "actual": 1,
+   "expected": 1
+  },
+  {
+   "ok": true,
+   "label": "2 photos accepted",
+   "actual": "",
+   "expected": ""
+  },
+  {
+   "ok": true,
+   "label": "rows after 2",
+   "actual": 3,
+   "expected": 3
+  },
+  {
+   "ok": true,
+   "label": "result-row count on /results",
+   "actual": 3,
+   "expected": 3
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "file": "evidence/gif/TC-G1-01.gif",
+  "bytes": 650898,
+  "frames": 42,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 4.2,
+  "real_seconds": 4.1,
+  "speedup": 1,
+  "colors": 256
+ }
+}

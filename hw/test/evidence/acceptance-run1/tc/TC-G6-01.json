@@ -1,0 +1,48 @@
+{
+ "id": "TC-G6-01",
+ "title": "pending 199 + 1 = 200 is accepted",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 6.2,
+ "finished_utc": "2026-12-19T12:52:15.389Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "telemetry-pending = 199",
+   "actual": 199,
+   "expected": 199
+  },
+  {
+   "ok": true,
+   "label": "n=1 at P=199 accepted (P+n=200)",
+   "actual": "",
+   "expected": ""
+  },
+  {
+   "ok": true,
+   "label": "telemetry-pending = 200",
+   "actual": 200,
+   "expected": 200
+  },
+  {
+   "ok": true,
+   "label": "API pending_normal",
+   "actual": 200,
+   "expected": 200
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "file": "evidence/gif/TC-G6-01.gif",
+  "bytes": 344931,
+  "frames": 54,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 5.4,
+  "real_seconds": 5.4,
+  "speedup": 1,
+  "colors": 256
+ }
+}

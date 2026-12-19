@@ -1,0 +1,114 @@
+{
+ "id": "TC-G8-02",
+ "title": "reasons of 10 / 11 / padded 10 accepted, padded 9 rejected; original kept; audit",
+ "mode": "bughunt",
+ "status": "passed",
+ "error": null,
+ "duration_s": 9.9,
+ "finished_utc": "2026-12-19T13:06:24.774Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "\"เงาบังหมวก\" (10) accepted",
+   "actual": "",
+   "expected": ""
+  },
+  {
+   "ok": true,
+   "label": "\"คนยืนไกลมาก\" (11) accepted",
+   "actual": "",
+   "expected": ""
+  },
+  {
+   "ok": true,
+   "label": "\" เงาบังหัว \" (9 after trim) rejected",
+   "actual": "กรุณาระบุเหตุผลอย่างน้อย 10 ตัวอักษร",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "\"  เงาบังหมวก  \" (10 after trim) accepted",
+   "actual": "",
+   "expected": ""
+  },
+  {
+   "ok": true,
+   "label": "status / original-status",
+   "actual": [
+    [
+     "OK",
+     "WARN"
+    ],
+    [
+     "ALERT",
+     "WARN"
+    ],
+    [
+     "OK",
+     "WARN"
+    ]
+   ],
+   "expected": [
+    [
+     "OK",
+     "WARN"
+    ],
+    [
+     "ALERT",
+     "WARN"
+    ],
+    [
+     "OK",
+     "WARN"
+    ]
+   ]
+  },
+  {
+   "ok": true,
+   "label": "audit entry (before/after/user/reason trimmed)",
+   "actual": [
+    [
+     "WARN",
+     "OK",
+     "reviewer1",
+     "เงาบังหมวก"
+    ]
+   ],
+   "expected": [
+    [
+     "WARN",
+     "OK",
+     "reviewer1",
+     "เงาบังหมวก"
+    ]
+   ]
+  },
+  {
+   "ok": true,
+   "label": "audit has edit time",
+   "actual": "2026-12-19T13:06:20.386Z",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "audit rows total",
+   "actual": 3,
+   "expected": 3
+  }
+ ],
+ "notes": {
+  "audit_g8c": [
+   {
+    "id": "20",
+    "status_before": "WARN",
+    "status_after": "OK",
+    "reason": "เงาบังหมวก",
+    "edited_at": "2026-12-19T13:06:20.386Z",
+    "edited_by": "reviewer1"
+   }
+  ]
+ },
+ "gif": {
+  "error": "not kept (bug-hunt run, test passed)"
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "id": "TC-NFR01-01",
+ "title": "serving SLO: p95 latency <= 500 ms and error rate < 1 % per passed level",
+ "mode": "bughunt",
+ "status": "failed",
+ "error": "Error: serving/summary.json present\n\nexpect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 3\n\n- Array []\n+ Array [\n+   \"serving/summary.json\",\n+ ]",
+ "duration_s": 2.5,
+ "finished_utc": "2026-12-19T13:10:46.960Z",
+ "checks": [
+  {
+   "ok": false,
+   "label": "serving/summary.json present",
+   "actual": [
+    "serving/summary.json"
+   ],
+   "expected": []
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "file": "test/evidence/bughunt/gif/TC-NFR01-01.gif",
+  "bytes": 99825,
+  "frames": 22,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 2.2,
+  "real_seconds": 2.1,
+  "speedup": 1,
+  "colors": 256
+ }
+}

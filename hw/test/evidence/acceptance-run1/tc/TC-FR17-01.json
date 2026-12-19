@@ -1,0 +1,60 @@
+{
+ "id": "TC-FR17-01",
+ "title": "eval / loadgen audit: ORDER, concurrency 4, N levels, warm-up 10 s, measure 60 s, failover 90 s",
+ "mode": "acceptance",
+ "status": "failed",
+ "error": "Error: eval / loadgen artifacts present\n\nexpect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 7\n\n- Array []\n+ Array [\n+   \"quality/predictions.jsonl\",\n+   \"quality/baseline_predictions.jsonl\",\n+   \"serving/loadgen_raw.jsonl\",\n+   \"serving/summary.json\",\n+   \"serving/failover_timeline.json\",\n+ ]",
+ "duration_s": 2.6,
+ "finished_utc": "2026-12-19T12:58:22.471Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "code: eval default workers = 4",
+   "actual": "evaluate.py --workers",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "code: levels 1..256 as published",
+   "actual": "loadgen.py",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "code: warm-up 10 s, measure 60 s",
+   "actual": "loadgen.py",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "code: failover window 90 s",
+   "actual": "loadgen.py",
+   "expected": true
+  },
+  {
+   "ok": false,
+   "label": "eval / loadgen artifacts present",
+   "actual": [
+    "quality/predictions.jsonl",
+    "quality/baseline_predictions.jsonl",
+    "serving/loadgen_raw.jsonl",
+    "serving/summary.json",
+    "serving/failover_timeline.json"
+   ],
+   "expected": []
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "file": "evidence/gif/TC-FR17-01.gif",
+  "bytes": 174493,
+  "frames": 22,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 2.2,
+  "real_seconds": 2.2,
+  "speedup": 1,
+  "colors": 256
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "id": "TC-G12-01",
+ "title": "staff2 sees only U2; reviewer sees U1 and U2",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 4.4,
+ "finished_utc": "2026-12-19T12:54:47.172Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "staff2 rows",
+   "actual": [
+    "U2",
+    "U2"
+   ],
+   "expected": [
+    "U2",
+    "U2"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "staff2 API: no U1 items",
+   "actual": false,
+   "expected": false
+  },
+  {
+   "ok": true,
+   "label": "reviewer rows per unit",
+   "actual": [
+    3,
+    2
+   ],
+   "expected": [
+    3,
+    2
+   ]
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "file": "evidence/gif/TC-G12-01.gif",
+  "bytes": 306578,
+  "frames": 39,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 3.9,
+  "real_seconds": 3.8,
+  "speedup": 1,
+  "colors": 256
+ }
+}

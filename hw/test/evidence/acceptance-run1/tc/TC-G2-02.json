@@ -1,0 +1,66 @@
+{
+ "id": "TC-G2-02",
+ "title": "real PNG and real JPEG are accepted",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 3.2,
+ "finished_utc": "2026-12-19T12:51:11.539Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "PNG magic bytes",
+   "actual": "89504e47",
+   "expected": "89504e47"
+  },
+  {
+   "ok": true,
+   "label": "JPEG magic bytes",
+   "actual": "ffd8ff",
+   "expected": "ffd8ff"
+  },
+  {
+   "ok": true,
+   "label": "PNG + JPG batch accepted",
+   "actual": "",
+   "expected": ""
+  },
+  {
+   "ok": true,
+   "label": "PNG final",
+   "actual": "OK",
+   "expected": "OK"
+  },
+  {
+   "ok": true,
+   "label": "JPG final",
+   "actual": "OK",
+   "expected": "OK"
+  },
+  {
+   "ok": true,
+   "label": "stored mime types",
+   "actual": [
+    "image/jpeg",
+    "image/png"
+   ],
+   "expected": [
+    "image/jpeg",
+    "image/png"
+   ]
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "file": "evidence/gif/TC-G2-02.gif",
+  "bytes": 514080,
+  "frames": 26,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 2.6,
+  "real_seconds": 2.6,
+  "speedup": 1,
+  "colors": 256
+ }
+}

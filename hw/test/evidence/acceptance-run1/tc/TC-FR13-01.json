@@ -1,0 +1,80 @@
+{
+ "id": "TC-FR13-01",
+ "title": "Test API: key required, feature flag, reset reliable",
+ "mode": "acceptance",
+ "status": "failed",
+ "error": "Error: 40/40 resets answer 200\n\nexpect(received).toEqual(expected) // deep equality\n\nExpected: 0\nReceived: 1",
+ "duration_s": 29.4,
+ "finished_utc": "2026-12-19T12:55:33.079Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "reset without key",
+   "actual": 403,
+   "expected": 403
+  },
+  {
+   "ok": true,
+   "label": "reset with wrong key",
+   "actual": 403,
+   "expected": 403
+  },
+  {
+   "ok": true,
+   "label": "dispatcher without key",
+   "actual": 403,
+   "expected": 403
+  },
+  {
+   "ok": true,
+   "label": "dispatcher with key",
+   "actual": 200,
+   "expected": 200
+  },
+  {
+   "ok": true,
+   "label": "dispatcher bad body",
+   "actual": 400,
+   "expected": 400
+  },
+  {
+   "ok": true,
+   "label": "dispatcher resume",
+   "actual": 200,
+   "expected": 200
+  },
+  {
+   "ok": true,
+   "label": "flag off: reset with key -> 404",
+   "actual": 404,
+   "expected": 404
+  },
+  {
+   "ok": true,
+   "label": "flag off: dispatcher with key -> 404",
+   "actual": 404,
+   "expected": 404
+  },
+  {
+   "ok": false,
+   "label": "40/40 resets answer 200",
+   "actual": 1,
+   "expected": 0
+  }
+ ],
+ "notes": {
+  "reset_codes": "200,200,200,200,503,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200"
+ },
+ "gif": {
+  "file": "evidence/gif/TC-FR13-01.gif",
+  "bytes": 446293,
+  "frames": 195,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 19.5,
+  "real_seconds": 26.9,
+  "speedup": 1.38,
+  "colors": 256
+ }
+}

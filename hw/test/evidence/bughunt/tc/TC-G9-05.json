@@ -1,0 +1,71 @@
+{
+ "id": "TC-G9-05",
+ "title": "188/209 -> 90.0 none; report day = Bangkok date of receipt",
+ "mode": "bughunt",
+ "status": "passed",
+ "error": null,
+ "duration_s": 14.8,
+ "finished_utc": "2026-12-19T13:18:26.312Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "188 OK / 209: total/rate/alert",
+   "actual": [
+    "209",
+    "90.0",
+    "none"
+   ],
+   "expected": [
+    "209",
+    "90.0",
+    "none"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "stored submit_date = Bangkok date of received_at",
+   "actual": [
+    [
+     "2026-12-19",
+     "2026-12-19"
+    ]
+   ],
+   "expected": [
+    [
+     "2026-12-19",
+     "2026-12-19"
+    ]
+   ]
+  },
+  {
+   "ok": true,
+   "label": "23:59:59 / 00:00:00 Bangkok -> day (same expression as the insert)",
+   "actual": [
+    "2026-12-19",
+    "2026-12-20"
+   ],
+   "expected": [
+    "2026-12-19",
+    "2026-12-20"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "U1 on 2026-12-20: total/rate/alert (one row per unit, empty day)",
+   "actual": [
+    "0",
+    "NA",
+    "none"
+   ],
+   "expected": [
+    "0",
+    "NA",
+    "none"
+   ]
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "error": "not kept (bug-hunt run, test passed)"
+ }
+}

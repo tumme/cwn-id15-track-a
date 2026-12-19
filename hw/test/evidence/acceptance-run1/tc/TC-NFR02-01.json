@@ -1,0 +1,33 @@
+{
+ "id": "TC-NFR02-01",
+ "title": "quality: trained f1_no_hardhat >= 0.800 and >= baseline + 0.050",
+ "mode": "acceptance",
+ "status": "failed",
+ "error": "Error: quality predictions present\n\nexpect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 4\n\n- Array []\n+ Array [\n+   \"quality/predictions.jsonl\",\n+   \"quality/baseline_predictions.jsonl\",\n+ ]",
+ "duration_s": 2.6,
+ "finished_utc": "2026-12-19T12:58:28.104Z",
+ "checks": [
+  {
+   "ok": false,
+   "label": "quality predictions present",
+   "actual": [
+    "quality/predictions.jsonl",
+    "quality/baseline_predictions.jsonl"
+   ],
+   "expected": []
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "file": "evidence/gif/TC-NFR02-01.gif",
+  "bytes": 114349,
+  "frames": 22,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 2.2,
+  "real_seconds": 2.2,
+  "speedup": 1,
+  "colors": 256
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "id": "TC-PRI-1",
+ "title": "G7 R4 INVALID beats R1 ALERT",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 2.9,
+ "finished_utc": "2026-12-19T12:50:32.161Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "photo labels = name (P16 NH1 NM0 NV0)",
+   "actual": [
+    16,
+    1,
+    0,
+    0
+   ],
+   "expected": [
+    16,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "ok": true,
+   "label": "batch accepted",
+   "actual": "",
+   "expected": ""
+  },
+  {
+   "ok": true,
+   "label": "p16_nh1_nm0_nv0_pri1.jpg data-status",
+   "actual": "INVALID",
+   "expected": "INVALID"
+  },
+  {
+   "ok": true,
+   "label": "data-attempts",
+   "actual": "1",
+   "expected": "1"
+  }
+ ],
+ "notes": {
+  "upload": "p16_nh1_nm0_nv0_pri1.jpg",
+  "photo_labels": {
+   "P": 16,
+   "NH": 1,
+   "NM": 0,
+   "NV": 0,
+   "mosaic": true,
+   "tiles": 9,
+   "sources": [
+    "youtube-60_jpg.rf.187d266bb3e340c211ffb97287f9fb59.jpg",
+    "youtube-60_jpg.rf.187d266bb3e340c211ffb97287f9fb59.jpg",
+    "youtube-60_jpg.rf.187d266bb3e340c211ffb97287f9fb59.jpg",
+    "youtube-60_jpg.rf.187d266bb3e340c211ffb97287f9fb59.jpg",
+    "youtube-60_jpg.rf.187d266bb3e340c211ffb97287f9fb59.jpg",
+    "youtube-60_jpg.rf.187d266bb3e340c211ffb97287f9fb59.jpg",
+    "youtube-60_jpg.rf.187d266bb3e340c211ffb97287f9fb59.jpg",
+    "youtube-60_jpg.rf.187d266bb3e340c211ffb97287f9fb59.jpg",
+    "IMG_3102_mp4-29_jpg.rf.bf034bb07368829f2c576a601bf9595a.jpg"
+   ]
+  },
+  "row": {
+   "data-status": "INVALID",
+   "data-attempts": "1",
+   "data-unit": "U1",
+   "data-urgent": "false"
+  }
+ },
+ "gif": {
+  "file": "evidence/gif/TC-PRI-1.gif",
+  "bytes": 392234,
+  "frames": 25,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 2.5,
+  "real_seconds": 2.5,
+  "speedup": 1,
+  "colors": 256
+ }
+}

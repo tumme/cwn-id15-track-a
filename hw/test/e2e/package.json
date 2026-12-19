@@ -1,0 +1,20 @@
+{
+  "name": "sitegate-e2e",
+  "private": true,
+  "version": "1.0.0",
+  "description": "SiteGate Playwright E2E suite (phase D4/D5) with one GIF per Test Case",
+  "scripts": {
+    "fixtures": ".venv/bin/python -I tools/build_fixtures.py",
+    "test": "playwright test",
+    "test:bughunt": "BUG_HUNT=1 playwright test",
+    "summary": "python3 tools/summarize.py acceptance",
+    "summary:bughunt": "python3 tools/summarize.py bughunt",
+    "gifs": ".venv/bin/python -I tools/check_gifs.py"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0-alpha-2026-11-18",
+    "gifenc": "1.0.3",
+    "pngjs": "7.0.0",
+    "jpeg-js": "0.4.4"
+  }
+}

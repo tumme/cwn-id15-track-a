@@ -1,0 +1,60 @@
+{
+ "id": "TC-G8-01",
+ "title": "override reasons of 9 and 4 code points are rejected",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 7.9,
+ "finished_utc": "2026-12-19T14:06:48.446Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "item is WARN",
+   "actual": "WARN",
+   "expected": "WARN"
+  },
+  {
+   "ok": true,
+   "label": "\"เงาบังหัว\" (9) -> override-error",
+   "actual": "กรุณาระบุเหตุผลอย่างน้อย 10 ตัวอักษร",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "\"ผ่าน\" (4) -> override-error",
+   "actual": "กรุณาระบุเหตุผลอย่างน้อย 10 ตัวอักษร",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "status unchanged",
+   "actual": [
+    "WARN",
+    "WARN"
+   ],
+   "expected": [
+    "WARN",
+    "WARN"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "audit rows",
+   "actual": 0,
+   "expected": 0
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "file": "evidence/gif/TC-G8-01.gif",
+  "bytes": 920955,
+  "frames": 67,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 6.7,
+  "real_seconds": 6.6,
+  "speedup": 1,
+  "colors": 256
+ }
+}

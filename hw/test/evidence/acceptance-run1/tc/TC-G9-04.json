@@ -1,0 +1,52 @@
+{
+ "id": "TC-G9-04",
+ "title": "half-up rounding: 1/16 -> 6.3, 62/69 -> 89.9",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 9.7,
+ "finished_utc": "2026-12-19T12:54:02.925Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "1 OK / 16: rate/alert",
+   "actual": [
+    "16",
+    "6.3",
+    "red"
+   ],
+   "expected": [
+    "16",
+    "6.3",
+    "red"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "62 OK / 69: rate/alert",
+   "actual": [
+    "69",
+    "89.9",
+    "red"
+   ],
+   "expected": [
+    "69",
+    "89.9",
+    "red"
+   ]
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "file": "evidence/gif/TC-G9-04.gif",
+  "bytes": 275964,
+  "frames": 88,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 8.8,
+  "real_seconds": 8.7,
+  "speedup": 1,
+  "colors": 256
+ }
+}

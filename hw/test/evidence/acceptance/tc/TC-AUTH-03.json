@@ -1,0 +1,141 @@
+{
+ "id": "TC-AUTH-03",
+ "title": "role matrix pages and APIs; staff2 cannot see U1",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 4,
+ "finished_utc": "2026-12-19T14:03:02.148Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "staff1 /submit allowed",
+   "actual": "/submit HTTP 200",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "staff1 /results allowed",
+   "actual": "/results HTTP 200",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "staff1 /report denied",
+   "actual": "/login HTTP 200",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "staff1 /telemetry denied",
+   "actual": "/login HTTP 200",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "reviewer1 /results allowed",
+   "actual": "/results HTTP 200",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "reviewer1 /report allowed",
+   "actual": "/report HTTP 200",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "reviewer1 /submit denied",
+   "actual": "/login HTTP 200",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "reviewer1 /telemetry denied",
+   "actual": "/login HTTP 200",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "admin1 /telemetry allowed",
+   "actual": "/telemetry HTTP 200",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "admin1 /submit denied",
+   "actual": "/login HTTP 200",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "admin1 /results denied",
+   "actual": "/login HTTP 200",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "admin1 /report denied",
+   "actual": "/login HTTP 200",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "staff2 result-row with data-unit=U1",
+   "actual": 0,
+   "expected": 0
+  },
+  {
+   "ok": true,
+   "label": "staff2 API items of U1",
+   "actual": 0,
+   "expected": 0
+  },
+  {
+   "ok": true,
+   "label": "anonymous GET /api/items -> 401/403",
+   "actual": true,
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "admin1 POST /api/batches status",
+   "actual": 403,
+   "expected": 403
+  },
+  {
+   "ok": true,
+   "label": "items after denied calls (no side effect)",
+   "actual": 2,
+   "expected": 2
+  }
+ ],
+ "notes": {
+  "matrix": [
+   "staff1 /submit -> /submit 200",
+   "staff1 /results -> /results 200",
+   "staff1 /report -> /login 200",
+   "staff1 /telemetry -> /login 200",
+   "reviewer1 /results -> /results 200",
+   "reviewer1 /report -> /report 200",
+   "reviewer1 /submit -> /login 200",
+   "reviewer1 /telemetry -> /login 200",
+   "admin1 /telemetry -> /telemetry 200",
+   "admin1 /submit -> /login 200",
+   "admin1 /results -> /login 200",
+   "admin1 /report -> /login 200"
+  ]
+ },
+ "gif": {
+  "file": "evidence/gif/TC-AUTH-03.gif",
+  "bytes": 532691,
+  "frames": 33,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 3.3,
+  "real_seconds": 3.2,
+  "speedup": 1,
+  "colors": 256
+ }
+}

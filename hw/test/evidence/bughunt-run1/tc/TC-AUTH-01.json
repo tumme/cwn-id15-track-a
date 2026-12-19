@@ -1,0 +1,62 @@
+{
+ "id": "TC-AUTH-01",
+ "title": "login staff1: redirect, HttpOnly session, build-stamp",
+ "mode": "bughunt",
+ "status": "passed",
+ "error": null,
+ "duration_s": 1.8,
+ "finished_utc": "2026-12-19T13:00:48.272Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "anonymous / redirects to /login",
+   "actual": "/login",
+   "expected": "/login"
+  },
+  {
+   "ok": true,
+   "label": "staff1 lands on /submit",
+   "actual": "/submit",
+   "expected": "/submit"
+  },
+  {
+   "ok": true,
+   "label": "session cookie is HttpOnly",
+   "actual": {
+    "httpOnly": true,
+    "sameSite": "Lax"
+   },
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "build-stamp = tag · mode · commit · UTC",
+   "actual": "hw-15a-c3bv3n · mock · nogit · 2026-12-19T13:00:46Z",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "STUDENT_TAG",
+   "actual": "hw-15a-c3bv3n",
+   "expected": "hw-15a-c3bv3n"
+  },
+  {
+   "ok": true,
+   "label": "AI_MODE",
+   "actual": "mock",
+   "expected": "mock"
+  },
+  {
+   "ok": true,
+   "label": "stamp UTC within 120 s of now",
+   "actual": "1 s",
+   "expected": true
+  }
+ ],
+ "notes": {
+  "build_stamp": "hw-15a-c3bv3n · mock · nogit · 2026-12-19T13:00:46Z"
+ },
+ "gif": {
+  "error": "not kept (bug-hunt run, test passed)"
+ }
+}

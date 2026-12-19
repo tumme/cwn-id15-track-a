@@ -1,0 +1,762 @@
+{
+ "run_id": "p07-sitegate-20261219-144350",
+ "mode": "run",
+ "goal": "Build the whole homework for Track A (problem 07 SiteGate, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/a/PLATFORM.md. Problem: /workspace/inputs/a/PROBLEM.md.",
+ "created": "2026-12-19T14:43:50+07:00",
+ "done": true,
+ "options": {
+  "per_account": 3,
+  "max_total": 8,
+  "timeout": 900,
+  "threshold": 101,
+  "gate_timeout": 1800,
+  "worker_budget": {},
+  "simulate_limit": []
+ },
+ "nodes": {
+  "B01": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B01",
+    "depends_on": [],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/p07-sitegate/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: Build the whole homework for Track A (problem 07 SiteGate, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/a/PLATFORM.md. Problem: /workspace/inputs/a/PROBLEM.md.\nคุณรับผิดชอบบล็อก B01 (1 ใน 14 บล็อก): Project skeleton hw/\nรายละเอียดงาน: Create the folder tree of section 'โครงของ repository ที่ส่ง' in HOMEWORK-README.md. README.md must have the student's examinee number and problem. Add PROMPTS.md (start a log of prompts used) and results/answers/.\nไฟล์ผลที่ต้องเขียน: /workspace/plans/p07-sitegate/app/README.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/p07-sitegate/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): README.md names examinee 15, problem 07, repo, tag; folders docs/ app/ plan/ results/ test/ evidence/ exist with .gitkeep; .gitignore ignores .env, node_modules, weights\nเขียนไฟล์ทุกไฟล์ที่บล็อกนี้ต้องใช้ให้ครบ (ไฟล์หลักคือ README.md) แต่ห้ามแก้หรือลบไฟล์ที่บล็อกอื่นเป็นเจ้าของ · รันและทดสอบของจริงใน container นี้ก่อนตอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "yolo2",
+   "started": "2026-12-19T14:43:57+07:00",
+   "account": "yolo2",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียน `README.md`, `PROMPTS.md`, `.gitignore` และโครงโฟลเดอร์พร้อม `.gitkeep` ใน `/workspace/plans/p07-sitegate/app/` แล้ว **ผ่านเกณฑ์เสร็จ** แต่ชื่อ-นามสกุล, รหัสพนักงาน และข้อแทร็ก B ยังเป็น placeholder ต้องกรอกก่อนส่ง",
+   "error": "",
+   "out": "/workspace/.agent-team/p07-sitegate-20261219-144350/out/B01.md",
+   "ended": "2026-12-19T14:44:31+07:00",
+   "duration_s": 33.5,
+   "review": null
+  },
+  "B02": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B02",
+    "depends_on": [
+     "B01"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/p07-sitegate/app",
+    "timeout": 3600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: Build the whole homework for Track A (problem 07 SiteGate, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/a/PLATFORM.md. Problem: /workspace/inputs/a/PROBLEM.md.\nคุณรับผิดชอบบล็อก B02 (1 ใน 14 บล็อก): User Stories, Requirements, Test Data (A1 A2 A4a)\nรายละเอียดงาน: Steps A1, A2 and the test-data half of A4 in HOMEWORK-README.md. Read the customer interview in PROBLEM.md section 1.1 and the rules tables. Also write docs/USER-STORIES.md and docs/TEST-DATA.md.\nไฟล์ผลที่ต้องเขียน: /workspace/plans/p07-sitegate/app/docs/REQUIREMENTS.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/p07-sitegate/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): docs/USER-STORIES.md has >=15 stories with Must/Should/Could and interview quotes; docs/REQUIREMENTS.md has FR, BR G1-G12 and R1-R4 with 3 boundary points each, >=6 NFR with SLO, story->requirement table; docs/TEST-DATA.md has data for every boundary\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/p07-sitegate/app/README.md (ผลของ B01: Project skeleton hw/)\nเขียนไฟล์ทุกไฟล์ที่บล็อกนี้ต้องใช้ให้ครบ (ไฟล์หลักคือ docs/REQUIREMENTS.md) แต่ห้ามแก้หรือลบไฟล์ที่บล็อกอื่นเป็นเจ้าของ · รันและทดสอบของจริงใน container นี้ก่อนตอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-19T14:44:31+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "I wrote all four files and every completion criterion is met. `python3 docs/tools/verify_test_data.py` passes all 265 checks.\n\n- **`docs/USER-STORIES.md`**: 26 stories (19 Must, 4 Should, 3 Could). Each story names one of the 3 roles and quotes the interview with its line number.\n- **`docs/REQUIREMENTS.md`** (the main file):\n  - FR-01 to FR-17.\n  - G1–G12 and R1–R4, each rule with numbers given 3 boundary points that match the problem table.\n  - 10 NFRs with the problem's figures: p95 ≤ 500 ms, error rate < 1%, F1 ≥ 0.800, at least 0.050 above the baseline, and 0 errors in the 40–90 s failover window.\n  - A story → requirement table where every Must story has at least one FR.\n- **`docs/TEST-DATA.md`**: data for every boundary point. It covers the 18 required test cases plus extra cases for R3 and the status priority rule, and for G1–G12, load balancing, failover and the GPU phases.\n- **`docs/tools/verify_test_data.py`**: checks the three docs against a reference copy of the rules. With `--make-fixtures` it also writes 653 test images, including files of exactly 5,242,879, 5,242,880 and 5,242,881 bytes. Pillow decodes them as valid JPG/PNG/GIF. I also changed a few expected values on purpose and the checker caught them.",
+   "error": "",
+   "out": "/workspace/.agent-team/p07-sitegate-20261219-144350/out/B02.md",
+   "ended": "2026-12-19T14:53:33+07:00",
+   "duration_s": 542.1,
+   "review": null
+  },
+  "B03": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "review",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B03",
+    "depends_on": [
+     "B02"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/p07-sitegate/app",
+    "timeout": 3600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: Build the whole homework for Track A (problem 07 SiteGate, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/a/PLATFORM.md. Problem: /workspace/inputs/a/PROBLEM.md.\nคุณรับผิดชอบบล็อก B03 (1 ใน 14 บล็อก): System design (A3)\nรายละเอียดงาน: Step A3. Read docs/REQUIREMENTS.md. The reviewer checks it against HOMEWORK-README.md sections A3 and 'ข้อกำหนดของเว็บเพื่อการตรวจ'.\nไฟล์ผลที่ต้องเขียน: /workspace/plans/p07-sitegate/app/docs/DESIGN.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/p07-sitegate/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): 4 Mermaid diagrams (architecture, ER, sequence, state); Dispatcher<->NGINX API contract; outbox + dispatcher design for G3-G6; every data-testid of 'ข้อกำหนดของเว็บเพื่อการตรวจ'\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/p07-sitegate/app/docs/REQUIREMENTS.md (ผลของ B02: User Stories, Requirements, Test Data (A1 A2 A4a))\nเขียนไฟล์ทุกไฟล์ที่บล็อกนี้ต้องใช้ให้ครบ (ไฟล์หลักคือ docs/DESIGN.md) แต่ห้ามแก้หรือลบไฟล์ที่บล็อกอื่นเป็นเจ้าของ · รันและทดสอบของจริงใน container นี้ก่อนตอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "type": "review",
+    "worker": "yolo",
+    "reviewer": "gyolo",
+    "criteria": "4 Mermaid diagrams (architecture, ER, sequence, state); Dispatcher<->NGINX API contract; outbox + dispatcher design for G3-G6; every data-testid of 'ข้อกำหนดของเว็บเพื่อการตรวจ' · ไฟล์ /workspace/plans/p07-sitegate/app/docs/DESIGN.md มีอยู่จริงและตรงโจทย์ (เปิดไฟล์ตรวจเอง)",
+    "max_rounds": 2,
+    "review_difficulty": 3,
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [
+    "B02"
+   ],
+   "started": "2026-12-19T15:11:50+07:00",
+   "account": "gyolo1",
+   "model": "gemini-4-hydrogen-medium",
+   "effort": "medium",
+   "value": "I updated `/workspace/plans/p07-sitegate/app/docs/DESIGN.md` and added a checker at `docs/tools/check_design.py`. All 4 done criteria pass: the checker passes, and all 4 Mermaid diagrams (architecture, ER, sequence, state) render in Chromium with Mermaid 11.\n\nThe earlier B03 run (yolo2) had already written a complete DESIGN.md. It has the Dispatcher↔NGINX API contract with the nginx config, a design section for each of G3–G6, and all 5 parts of the web spec with every `data-testid`. I checked it against HOMEWORK-README, PROBLEM and REQUIREMENTS and fixed or noted 4 things:\n- **Test reset bug:** wiping the tables with `RESTART IDENTITY` lets item ids be reused, so a worker still sending an old item could write its result onto a new item with the same id. The reset now keeps ids counting up, and a worker drops the result of an item that no longer exists.\n- **NGINX restart:** NGINX looks up `mock-ai-0` / `mock-ai-1` only when it starts, so it won't start again while a mock is stopped. Stopping `mock-ai-1` while it runs (test V16) still fails over correctly.\n- **`build-stamp`:** the layout must be rendered on every request, so the server time and `AI_MODE` aren't fixed at build time.\n- **Training on 2 GPUs:** the design still follows B08's plan, with a risk note added.\n\nThe checker reads the `data-testid` and `data-*` names straight from the README section. I also fed it a copy with one testid and the G6 heading removed, and it reported both as missing.",
+   "error": "",
+   "out": "/workspace/.agent-team/p07-sitegate-20261219-144350/out/B03.md",
+   "ended": "2026-12-19T15:15:58+07:00",
+   "duration_s": 247.8,
+   "review": "APPROVED รอบ 1 โดย gyolo1",
+   "rounds": 1
+  },
+  "B08": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "debate",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B08",
+    "depends_on": [
+     "B02"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/p07-sitegate/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: Build the whole homework for Track A (problem 07 SiteGate, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/a/PLATFORM.md. Problem: /workspace/inputs/a/PROBLEM.md.\nคุณรับผิดชอบบล็อก B08 (1 ใน 14 บล็อก): Training recipe decision\nรายละเอียดงาน: Base model and metric are fixed by PROBLEM.md. Seed formula: HOMEWORK-README.md 'ค่าที่ได้จาก nonce'.\nผลของบล็อกนี้คือเนื้อหาของไฟล์ /workspace/plans/p07-sitegate/app/app/ai/train/RECIPE.md — ตอบเป็นเนื้อหาไฟล์ฉบับเต็มในคำตอบ ไม่ต้องเขียนไฟล์เอง (ระบบบันทึกคำตอบที่ถูกลงไฟล์นี้ให้)\nเกณฑ์เสร็จ (ต้องตรวจได้): one recipe (base model, epochs, imgsz, batch, DDP on 2 GPUs, seed from the nonce formula, checkpoint selection on validation only) that fits the 60-minute train limit on 2 x A10G, with 2 reasons\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/p07-sitegate/app/docs/REQUIREMENTS.md (ผลของ B02: User Stories, Requirements, Test Data (A1 A2 A4a))\nห้ามแก้หรือลบไฟล์ใด ๆ ใน app/\nตอบเนื้อหาไฟล์ฉบับเต็มเท่านั้น",
+    "type": "debate",
+    "accounts": [
+     "yolo",
+     "gyolo"
+    ],
+    "judge": "yolo",
+    "judge_difficulty": 3,
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [
+    "B02"
+   ],
+   "started": "2026-12-19T14:53:34+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "judge": {
+    "account": "yolo1",
+    "verdict": {
+     "winner": "A",
+     "answer": "# RECIPE · การเทรนโมเดล SiteGate (แทร็ก A ข้อ 7 · ผู้สอบ 15)\n\nไฟล์นี้กำหนดวิธีเทรนไว้ **1 แบบ** ให้บล็อกที่เขียนโค้ดใน `app/ai/train/` และ `modal_run.py` ทำตาม\nค่าที่ใช้ทั้งหมดมาจาก `inputs/a/PROBLEM.md` หัวข้อ 2–3, `HOMEWORK-README.md` (หัวข้อ \"ค่าที่ได้จาก nonce\", \"รูปแบบของไฟล์ผล\", ระยะ M) และ `docs/REQUIREMENTS.md` (FR-15, NFR-02, NFR-07)\nพฤติกรรมของ Ultralytics ที่อ้างในไฟล์นี้ ตรวจจากซอร์สของ `ultralytics==8.3.253` แล้ว (`engine/trainer.py`, `utils/dist.py`, `data/build.py`, `models/yolo/detect/train.py`)\n\n---\n\n## 1. สรุปสูตร (ค่าที่ใช้จริง)\n\n| เรื่อง | ค่า | ที่มาหรือเหตุผลสั้น ๆ |\n|---|---|---|\n| โมเดลตั้งต้น | `yolo11s.pt` ของ Ultralytics (เทรนด้วย COCO) | โจทย์กำหนดไว้ · ห้ามใช้ `best.pt` ของบทเรียน |\n| วิธีเทรน | `finetune` ครบ 10 คลาสตาม `data.yaml` | โจทย์หัวข้อ 3 |\n| ข้อมูล | train 2,605 ภาพ · valid 114 ภาพ · **ไม่มี test** | โจทย์หัวข้อ 2 · ลบคีย์ `test:` ออกจาก `data.yaml` ที่ใช้เทรน |\n| GPU | **DDP บน 2 × A10G** (`device=\"0,1\"`) ใน Modal container `A10G:2` ตัวเดียวที่ใช้ทั้งงาน | PLATFORM.md · `gpus = 2` · FR-15 ใน REQUIREMENTS.md เขียนว่า \"บน GPU 1 ใบ\" ซึ่งเป็นแค่ขั้นต่ำ README อนุญาต `gpus` 1 หรือ 2 สูตรนี้ใช้ 2 ใบ (ใช้ 1 ใบเฉพาะแผนสำรองหัวข้อ 4.8) |\n| epochs | **80** (ค่าคงที่ ไม่ใช้ `time=`) | ≥ 10 ตามโจทย์ · พอดีกับเวลา 60 นาที (หัวข้อ 3) |\n| imgsz | **640** | ภาพใน dataset และชุดวัดผลลับเป็น 640 × 640 ทั้งหมด |\n| batch | **64 รวม = 32 ต่อ GPU** | `nbs = 64` ทำให้ `accumulate = 1` คือ 1 iteration = 1 optimizer step |\n| optimizer | `SGD` · `lr0 = 0.01` · `lrf = 0.01` (ลดแบบเส้นตรง) · `momentum = 0.937` · `weight_decay = 0.0005` | ระบุเองแทน `auto` (ดูหัวข้อ 4.4) |\n| warmup | `warmup_epochs = 3` (ค่าตั้งต้น) | ค่าตั้งต้นของ Ultralytics ไม่ได้ปรับ |\n| augmentation | ค่าตั้งต้นของ Ultralytics · `close_mosaic = 10` (ปิด mosaic ใน 10 epoch สุดท้าย คือ epoch 71–80) | ภาพ valid และชุดวัดผลลับเป็นภาพเดี่ยว ไม่ได้ต่อแบบ mosaic |\n| AMP | `amp = True` | A10G มี tensor core สำหรับ FP16 |\n| ความทำซ้ำได้ | `seed = SEED` · `deterministic = True` · seed ของ sampler และ worker มาจาก SEED (หัวข้อ 4.3) | README \"ค่าที่ได้จาก nonce\" |\n| early stop | ไม่มี (`patience = 80`) | ให้ LR ลดจนจบตาราง |\n| cache | `cache = False` · คัดลอก dataset ไปดิสก์ภายใน container ก่อน | ไม่มีคำเตือนเรื่องผลไม่ deterministic แบบ `cache='ram'` · เขียน `labels.cache` ได้ |\n| workers | `workers = 6` ต่อ rank · Modal `cpu = 16` · `memory = 65536` | mosaic ใช้ CPU มาก |\n| plots | `plots = False` | ไม่ต้องดาวน์โหลดฟอนต์ระหว่างเทรน · `curves.png` สร้างจาก CSV ของเราเอง |\n| Baseline | `baseline.pt` = checkpoint ตอน **จบ epoch ที่ 3** ของการเทรนครั้งนี้ | โจทย์หัวข้อ 3 (ดูหัวข้อ 4.5) |\n| การเลือก checkpoint และ `conf_threshold` | ใช้ **Validation Set 114 ภาพเท่านั้น** · ผู้สมัคร 2 ตัว (`best.pt` และ `last.pt`) × threshold 15 ค่า (0.10–0.80) · เลือกค่า `f1_no_hardhat` รายภาพที่สูงสุด | โจทย์หัวข้อ 2 · README `selected_checkpoint` |\n| ตัวคุมเวลา | หยุดเทรนเมื่อ `เวลาที่ใช้ไปในช่วง train + 1.5 × เวลาของ epoch ล่าสุด > 52 นาที` | ทำให้ช่วง `train` จบใน 60 นาทีแน่นอน |\n| เวอร์ชัน | `ultralytics==8.3.253` (pin ไว้แค่เวอร์ชันนี้) · `torch` ตาม image ของ Modal | พฤติกรรมในหัวข้อ 4 ตรวจกับเวอร์ชันนี้ |\n\n### SEED\n\n```python\nimport hashlib\nNONCE = \"c3bv3nk7zkzm\"\nSEED = int(hashlib.sha256(NONCE.encode()).hexdigest()[:8], 16)   # = 2404432068 (คำนวณซ้ำแล้ว)\n```\n\nต้องคำนวณ SEED จาก nonce ในโค้ดทุกครั้ง ห้ามพิมพ์ตัวเลขลงไปตรง ๆ แล้วตรวจด้วย `assert SEED == 2404432068` ก่อนเริ่มเทรน\n\n---\n\n## 2. ขั้นตอนในช่วง `train` (เขียน `train` ลง `~/hw/PHASE` ก่อนเริ่มขั้นที่ 1)\n\n1. **เตรียม dataset (ทำในช่วง `setup` ก่อนหน้า)**: คัดลอก `/data/sitegate/{train,valid}` จาก volume `hw-data` ไปที่ `/root/data/sitegate/` แล้วเขียน `data.yaml` ใหม่โดย\n   - `path: /root/data/sitegate` · `train: train/images` · `val: valid/images`\n   - **ไม่มีคีย์ `test`**\n   - `names` คัดลอกจากต้นฉบับตามลำดับเดิม แล้วตรวจด้วยชื่อคลาสว่า `NO-Hardhat`, `NO-Mask`, `NO-Safety Vest`, `Person` มีครบ\n   - ตรวจจำนวนให้ได้ train = 2,605 และ valid = 114 ถ้าไม่ตรงให้หยุดทันที\n   - คัดลอก `data.yaml` ต้นฉบับไปที่ `results/train/data.yaml`\n2. ตั้งค่า seed ของ process หลัก: `random.seed(SEED)` · `np.random.seed(SEED)` · `torch.manual_seed(SEED)` · `torch.cuda.manual_seed_all(SEED)` · `os.environ[\"PYTHONHASHSEED\"] = str(SEED)`\n3. เรียกเทรน:\n\n```python\nfrom ultralytics import YOLO\nfrom sitegate_trainer import SiteGateTrainer   # อยู่ใน app/ai/train/ และต้องอยู่ใน PYTHONPATH\n\nYOLO(\"/opt/weights/yolo11s.pt\").train(\n    trainer=SiteGateTrainer,\n    data=\"/root/data/sitegate/data.yaml\",\n    epochs=80, imgsz=640, batch=64, device=\"0,1\",\n    optimizer=\"SGD\", lr0=0.01, lrf=0.01, momentum=0.937, weight_decay=0.0005,\n    warmup_epochs=3, cos_lr=False, close_mosaic=10, patience=80,\n    seed=SEED, deterministic=True, amp=True,\n    workers=6, cache=False, plots=False, val=True, save=True, save_period=-1,\n    project=\"/root/runs\", name=\"sitegate\", exist_ok=True,\n)\n```\n\n4. ระหว่างเทรน `SiteGateTrainer` ทำงานบน rank 0 เท่านั้น ดังนี้\n   - เขียน `train-log.csv` 1 บรรทัดต่อ 1 optimizer step: `tag,ts_utc,step,epoch,train_loss,lr,gpu_mem_mb`\n   - เขียน `val-log.csv` 1 บรรทัดต่อ 1 epoch: `tag,ts_utc,epoch,step,val_loss,val_metric` โดย `val_loss` = ผลรวมของ `val/box_loss`, `val/cls_loss` และ `val/dfl_loss` ส่วน `val_metric` = `metrics/mAP50(B)` (README อนุญาตให้ใช้ mAP50 ระหว่างเทรนสำหรับแทร็ก A)\n   - คัดลอก `last.pt` เป็น `baseline.pt` เมื่อจบ epoch ที่ 3\n   - ตรวจตัวคุมเวลา\n   - ทั้ง 2 ไฟล์ CSV เขียนลง `~/hw/results/train/` และ flush ทุกบรรทัด\n5. **เลือก checkpoint และ `conf_threshold` จาก validation** (หัวข้อ 5) ยังอยู่ในช่วง `train`\n6. คัดลอก `best.pt` ฉบับที่จะปล่อย (ไบต์เดียวกับผู้สมัครที่ได้รับเลือก) และ `baseline.pt` ไปที่ `~/hw/results/train/weights/` ซึ่ง recorder เฝ้าอยู่ เพื่อให้ sha256 ไปอยู่ใน heartbeat ระหว่างช่วง `train` (K5) และสำรองไว้ที่ `/vol/run15a/train/` ด้วย\n   - เขียน `train-config.json` และ `model-card.json`\n   - ใส่ `*.pt` ใน `.gitignore` เพราะ weights ส่งผ่าน Release ไม่ commit\n7. เปลี่ยน `PHASE` เป็น `eval`\n\n---\n\n## 3. เวลา: สูตรนี้อยู่ใน 60 นาทีบน 2 × A10G\n\nค่าที่ทราบแน่นอน:\n- DistributedSampler แบ่ง 2,605 ภาพเป็นข้างละ ⌈2,605 / 2⌉ = 1,303 ภาพ\n- batch 32 ต่อ GPU ได้ ⌈1,303 / 32⌉ = **41 step ต่อ epoch**\n- 80 epoch = **3,280 optimizer step** (= จำนวนบรรทัดของ `train-log.csv` ไม่รวมหัวตาราง)\n- warmup = max(round(3 × 41), 100) = 123 step = epoch 1–3 พอดี\n\nค่าประมาณ (ยังไม่ได้วัดบน A10G จริง จึงใช้ค่ากรณีแย่ที่สุดในการวางแผน):\n\n| รายการในช่วง `train` | คาดว่า | กรณีแย่ที่สุด |\n|---|---|---|\n| โหลดโมเดล · spawn DDP 2 process · สแกน label · AMP check | 1 นาที | 2 นาที |\n| เทรน 80 epoch: YOLO11s ที่ 640 กับ AMP ประมาณ 60–90 ภาพ/วินาทีต่อ GPU → 15–22 วินาทีต่อ epoch · val 114 ภาพ ≈ 3–5 วินาที · บันทึก checkpoint ≈ 0.5 วินาที | 80 × 25 วินาที ≈ 33 นาที | 80 × 35 วินาที ≈ 47 นาที |\n| `final_eval` ของ Ultralytics (validate `best.pt` บน valid) | 0.3 นาที | 0.5 นาที |\n| เลือก checkpoint และ `conf_threshold` (2 ผู้สมัคร × 114 ภาพ predict ครั้งเดียวต่อผู้สมัคร แล้ว sweep threshold ใน Python) | 0.5 นาที | 1 นาที |\n| คัดลอก weights · sha256 · เขียน JSON | 0.2 นาที | 0.5 นาที |\n| **รวม** | **≈ 35 นาที** | **≈ 51 นาที** |\n\n**ตัวคุมเวลา (กันกรณีเครื่องช้ากว่าที่ประมาณ):**\n- จับเวลาเริ่มตั้งแต่เขียน `train` ลง `PHASE`\n- ที่ `on_fit_epoch_end` บน rank 0 ถ้า `elapsed + 1.5 × epoch_time > 52 นาที` ให้ตั้ง `trainer.stop = True`\n- Ultralytics broadcast ค่า `stop` จาก rank 0 ไปทุก rank ตอนจบ epoch อยู่แล้ว (`trainer.py` บรรทัด 509–513) ทั้ง 2 rank จึงหยุดพร้อมกัน\n- เทรนจึงจบไม่เกินนาทีที่ 52 และงานหลังเทรนใช้ไม่เกิน 3 นาที **ช่วง `train` จึงจบภายใน 55 นาทีเสมอ**\n- ถ้าตัวคุมเวลาหยุดก่อนครบ ให้บันทึก `epochs` = จำนวน epoch ที่ทำจริง (= จำนวนบรรทัดของ `val-log.csv`) และ `epochs_planned = 80`\n- ตัวคุมเวลาจะไม่หยุดก่อน epoch 10: จะหยุดก่อน epoch 10 ได้ก็ต่อเมื่อ epoch ละเกิน 3.5 นาที ซึ่งช้ากว่าที่ประมาณประมาณ 6 เท่า ถ้าเกิดขึ้นจริงให้ถือว่าเครื่องผิดปกติ ไม่ใช่ปัญหาของสูตร\n\n---\n\n## 4. ข้อกำหนดของโค้ด (กับดักที่ตรวจในซอร์สแล้ว)\n\n### 4.1 ต้องเขียน logic เป็น Trainer subclass ใน module ที่ import ได้\n\nเมื่อ `device=\"0,1\"` Ultralytics จะสร้างไฟล์ชั่วคราวแล้วรัน `torch.distributed.run` เป็น process ใหม่ (`utils/dist.py: generate_ddp_file`)\n- ไฟล์ชั่วคราวนั้นทำแค่ `from <module> import <TrainerClass>`\n- **callback ที่เพิ่มด้วย `model.add_callback(...)` จึงหายไปใน process ลูก**\n- ถ้าประกาศ class ไว้ในสคริปต์ที่รันเป็น `__main__` การ import จะพัง\n\nสิ่งที่ต้องทำ:\n- สร้าง `app/ai/train/sitegate_trainer.py` ที่มี `class SiteGateTrainer(DetectionTrainer)` แล้วเพิ่ม callback ใน `__init__` ด้วย `self.add_callback(\"on_train_batch_end\", ...)`, `self.add_callback(\"on_fit_epoch_end\", ...)` และ `self.add_callback(\"on_model_save\", ...)`\n- ตั้ง `PYTHONPATH=/root/hw/app/ai/train` ใน env ของ container\n- process ลูกอ่านค่าอื่น (`tag`, path ของ CSV, เวลาเริ่มช่วง train) จาก env ได้แก่ `HW_TAG`, `HW_RESULTS`, `HW_TRAIN_T0`\n\n### 4.2 ห้ามใช้ `time=` กับ DDP\n\nใน `_do_train` การคำนวณ `self.epochs` ใหม่และ `_setup_scheduler()` ตอนใช้ `time=` อยู่**นอก**เงื่อนไข `RANK in {-1, 0}` (บรรทัด 499–504)\n- แต่ละ rank จึงคำนวณจากนาฬิกาของตัวเอง ถ้า `ceil` ออกมาไม่เท่ากัน LR ของ 2 rank จะต่างกัน และ weights จะค่อย ๆ ต่างกัน\n- ค่า `epochs` ล่วงหน้าที่ต้องบันทึกใน `train-config.json` ก็ไม่แน่นอนด้วย\n\nจึงใช้ epochs คงที่ 80 คู่กับตัวคุมเวลาในหัวข้อ 3 แทน\n\n### 4.3 seed ต้องครอบคลุม sampler และ dataloader worker\n\n`init_seeds(seed + 1 + RANK)` ของ Ultralytics seed เฉพาะ `random`/`numpy`/`torch` ของแต่ละ rank (rank 0 ได้ SEED + 1 และ rank 1 ได้ SEED + 2 ซึ่งยังมาจาก SEED และน้อยกว่า 2³² ห้ามไปแก้) แต่ `data/build.py` ยังมี 2 จุดที่ใช้ค่าคงที่:\n- `DistributedSampler(dataset, shuffle=True)` ใช้ `seed = 0` เป็นค่าตั้งต้น\n- `generator.manual_seed(6148914691236517205 + RANK)` คุม base seed ของ worker ซึ่งเป็นตัวกำหนด mosaic และ augmentation\n\nREADME บอกว่า \"ใช้เป็น seed ของทุกไลบรารีที่ใช้เทรน\" ดังนั้นใน `SiteGateTrainer` ให้ override `get_dataloader` โดยคัดลอกจาก `DetectionTrainer.get_dataloader` แล้วเรียก `build_dataloader` ฉบับของเรา ซึ่งต่างจากต้นฉบับแค่ 2 บรรทัด:\n- `DistributedSampler(dataset, shuffle=shuffle, seed=SEED)`\n- `generator.manual_seed(SEED + RANK)`\n\n### 4.4 ระบุ optimizer เอง ห้ามใช้ `auto`\n\n`optimizer=\"auto\"` จะคำนวณ `iterations = ⌈2,605 / 64⌉ × 80 = 3,280 < 10,000` แล้วเลือก `AdamW` กับ `lr = 0.002 × 5 / (4 + 10) ≈ 0.000714` เอง\nค่า `learning_rate` ใน `train-config.json` จะไม่ตรงกับค่าที่ส่งเข้าไป จึงระบุ `SGD lr0=0.01` เอง ซึ่งเป็นค่าที่ตัวอย่างของผู้สอน (A_sitefleet, `yolo11s.pt`) ใช้แล้วได้ผล\n\n### 4.5 Baseline: ห้ามใช้ `save_period`\n\n`trainer.epoch` นับจาก 0 และ `save_model` ตั้งชื่อไฟล์ว่า `epoch{self.epoch}.pt`\n- `epoch3.pt` คือ checkpoint ตอนจบ **epoch ที่ 4** ไม่ใช่ epoch ที่ 3\n- `save_period=3` จะได้ `epoch0.pt` และ `epoch3.pt` ซึ่งผิดทั้งคู่\n\nให้ใช้ callback `on_model_save` บน rank 0: เมื่อ `trainer.epoch == 2` (คือจบ epoch ที่ 3 เมื่อนับ epoch แรกเป็น 1) คัดลอก `trainer.last` ไปเป็น `baseline.pt`\n- checkpoint นี้เก็บ EMA weights แบบ FP16 เหมือน `best.pt` ทุกประการ\n- เขียน `\"baseline_epoch\": 3` ลง `train-config.json`\n\n### 4.6 `train-log.csv` 1 บรรทัดต่อ 1 optimizer step\n\nbatch รวม 64 = `nbs` จึงได้ `accumulate = max(round(64 / 64), 1) = 1` ตลอดการเทรน รวมช่วง warmup ด้วย เพราะค่าที่ interpolate ระหว่าง 1 ถึง nbs/batch = 1 ก็ยังเป็น 1\nดังนั้น `on_train_batch_end` 1 ครั้ง = 1 optimizer step ข้อมูลแต่ละช่อง:\n- `step` = เลขนับต่อเนื่องเริ่มที่ 1\n- `epoch` = `trainer.epoch + 1`\n- `train_loss` = `trainer.tloss.sum()` ของ rank 0 (ค่าเฉลี่ยสะสมใน epoch ของ box + cls + dfl ไม่ได้ all-reduce ให้ระบุไว้ใน `COMPARE.md`)\n- `lr` = `optimizer.param_groups[0][\"lr\"]`\n- `gpu_mem_mb` = `torch.cuda.memory_reserved(0) / 2**20`\n\nถ้าต้องเปลี่ยน batch ให้นับ step ที่ override `optimizer_step` แทน\n\n### 4.7 ของที่ต้องใส่ไว้ใน Modal image ตอน build\n\n- `yolo11s.pt` (โมเดลตั้งต้น)\n- `yolo11n.pt` (`check_amp` โหลดโมเดลนี้มาทดสอบ AMP)\n\nทั้ง 2 ไฟล์ใส่ไว้ที่ `/opt/weights/` และ cwd ตอนเทรน เพื่อไม่ให้ดาวน์โหลดระหว่างช่วง `train`\nบันทึก sha256 ของ `yolo11s.pt` ลง `train-config.json` (`base_model_sha256`)\n\n### 4.8 แผนสำรองเมื่อ DDP เปิดไม่ขึ้น (container เดิม ไม่รีสตาร์ท)\n\nถ้า `subprocess` ของ DDP ล้มเหลว**ก่อนจบ epoch 1** (เช่น NCCL init) ให้รันใหม่ใน process เดิมด้วย:\n- `device=0` · `batch=32` · `epochs=40` (ค่าอื่นเหมือนเดิม)\n- `accumulate` จะเป็น 2 จึงต้องนับ step ใน `optimizer_step`\n- บันทึก `gpus = 1` และ `\"fallback\": \"ddp_failed: <ข้อความ error>\"`\n\nตัวคุมเวลายังจับจากจุดเริ่มช่วง `train` เดิม เวลาที่เสียไปจึงถูกนับรวมอยู่แล้ว ถ้า DDP ล้มหลังจบ epoch 1 ไปแล้ว ห้ามเริ่มใหม่ ให้ใช้ checkpoint ที่มีอยู่\n\n---\n\n## 5. การเลือก checkpoint และ `conf_threshold` (validation เท่านั้น)\n\n1. **ผู้สมัคร**: `weights/best.pt` (fitness ของ Ultralytics = 0.1 × mAP50 + 0.9 × mAP50-95 บน valid) และ `weights/last.pt` (จบตาราง LR และผ่าน 10 epoch ที่ปิด mosaic แล้ว) ทั้งคู่มาจากการเทรนครั้งนี้\n2. predict ภาพ valid 114 ภาพ 1 ครั้งต่อผู้สมัคร: `imgsz=640`, `conf=0.10`, `iou=0.7`, `max_det=300`, `device=0` แล้วเก็บกรอบของคลาส `NO-Hardhat` พร้อม `conf`\n3. **ตัวชี้วัด** = `f1_no_hardhat` รายภาพตามโจทย์หัวข้อ 4\n   - ภาพบวกจริง = เฉลยมีกรอบ `NO-Hardhat` อย่างน้อย 1 กรอบ\n   - ทายบวก = มีกรอบ `NO-Hardhat` ที่ `conf ≥ t` อย่างน้อย 1 กรอบ (ตรงกับ `answer.NH ≥ 1`)\n   - F1 = 2TP / (2TP + FP + FN) ปัดทศนิยม 3 ตำแหน่ง\n4. **ค่า threshold ที่ลอง** `t ∈ {0.10, 0.15, …, 0.80}` (15 ค่า) รวมเป็น 30 คู่ · เริ่มที่ 0.10 เพราะ serving ส่ง `raw.boxes` เฉพาะกรอบที่ `conf ≥ 0.10` (FR-16) ถ้าเลือกค่าต่ำกว่า 0.10 จะนับ `answer` ซ้ำจาก `raw` ไม่ได้\n5. **กติกาเลือก** (ทำซ้ำได้ ไม่มีวิจารณญาณ):\n   1. F1 สูงสุด\n   2. ถ้าเท่ากัน เลือก recall สูงกว่า (คุณเอกกังวลเรื่องคนไม่ใส่หมวกที่ระบบมองข้าม)\n   3. ถ้ายังเท่ากัน เลือก `last.pt` ก่อน `best.pt`\n   4. ถ้ายังเท่ากัน เลือก `t` ที่ต่ำกว่า\n6. ใช้ `conf_threshold` ที่เลือก **1 ค่าตลอดงาน**: นับ `answer` ตอน serving, วัด `baseline_predictions.jsonl` และ `predictions.jsonl` และเขียน `val_predictions.jsonl` · Baseline ใช้ `imgsz` และ `conf_threshold` เดียวกัน แต่**ไม่ได้ผ่านการเลือก** เพราะโจทย์กำหนดไว้ตายตัวที่ epoch 3\n7. คัดลอกผู้สมัครที่ได้รับเลือกเป็น asset ชื่อ `best.pt` ไบต์เดียวกันทุกไบต์ แล้วเขียน `\"selected_checkpoint\": \"best.pt\"` คู่กับ `\"selected_from\": \"last.pt\"` หรือ `\"best.pt\"` แบบเดียวกับตัวอย่าง A_sitefleet\n8. บันทึกผล sweep ทั้ง 30 แถว พร้อมจำนวนภาพบวกจริงใน valid (`n_pos_val`) ลง `train-config.json → val_selection` เพื่อให้ `COMPARE.md` อ้างได้ (โจทย์หัวข้อ 7 ให้บอกความน่าเชื่อถือของตัวเลขจากภาพบวกจำนวนนี้)\n9. **ห้ามแตะ**:\n   - Test Set 82 ภาพ (ไม่มีใน volume และไม่มีใน `data.yaml`)\n   - ชุดวัดผลลับ 150 ภาพ (แตกไฟล์เฉพาะในช่วง `eval` **หลัง**เขียน `train-config.json` เสร็จแล้ว)\n   - ห้ามใช้ทั้ง 2 ชุดเลือก checkpoint, threshold หรือ epoch\n\nใช้ผู้สมัครแค่ 2 ตัว ไม่ใช่ทุก epoch เพราะ valid มีเพียง 114 ภาพ ซึ่งมีภาพบวก NO-Hardhat แค่ส่วนหนึ่ง ถ้าเลือกจากหลายสิบ checkpoint จะเป็นการ overfit กับ validation ทำให้ค่าบน valid สูงเกินจริงเมื่อเทียบกับชุดลับ\n\n---\n\n## 6. `results/train/train-config.json` (รูปแบบที่ต้องเขียน)\n\n```json\n{\n  \"tag\": \"hw-15a-c3bv3n\",\n  \"base_model\": \"yolo11s.pt\",\n  \"base_model_sha256\": \"<sha256 ของ yolo11s.pt ใน image>\",\n  \"method\": \"finetune\",\n  \"seed\": 2404432068,\n  \"seed_formula\": \"int(sha256('c3bv3nk7zkzm')[:8], 16)\",\n  \"epochs\": 80,\n  \"epochs_planned\": 80,\n  \"batch_size\": 64,\n  \"batch_per_gpu\": 32,\n  \"learning_rate\": 0.01,\n  \"optimizer\": \"SGD\",\n  \"lr_schedule\": \"linear, lrf=0.01, warmup_epochs=3\",\n  \"image_size\": 640,\n  \"gpus\": 2,\n  \"ddp\": true,\n  \"device\": \"2 x NVIDIA A10G 24GB (Modal A10G:2)\",\n  \"conf_threshold\": \"<ค่าจาก val sweep เช่น 0.35>\",\n  \"selected_checkpoint\": \"best.pt\",\n  \"selected_from\": \"<last.pt | best.pt> ของการเทรนครั้งนี้ (เลือกจาก validation เท่านั้น)\",\n  \"baseline_checkpoint\": \"baseline.pt (end of epoch 3)\",\n  \"baseline_epoch\": 3,\n  \"close_mosaic\": 10,\n  \"deterministic\": true,\n  \"time_guard_min\": 52,\n  \"train_seconds\": \"<วัดจริง>\",\n  \"total_optimizer_steps\": 3280,\n  \"ultralytics_version\": \"8.3.253\",\n  \"splits_used\": {\"train\": \"train (2,605)\", \"val\": \"valid (114)\", \"test\": \"not used\"},\n  \"val_selection\": {\"metric\": \"f1_no_hardhat (image level) on validation\", \"n_val\": 114, \"n_pos_val\": \"<นับจริง>\", \"candidates\": [\"best.pt\", \"last.pt\"], \"grid\": \"0.10..0.80 step 0.05\", \"sweep\": [\"<30 แถว>\"]}\n}\n```\n\n`epochs` และ `total_optimizer_steps` ต้องตรงกับจำนวนบรรทัดของ `val-log.csv` และ `train-log.csv` จริง ถ้าตัวคุมเวลาหยุดก่อนให้เขียนค่าจริง\n\n---\n\n## 7. เหตุผลที่เลือกสูตรนี้ (2 ข้อ)\n\n**เหตุผลที่ 1 · จบใน 60 นาทีพร้อมช่องว่างที่วัดได้ และ DDP 2 GPU คือสิ่งที่ทำให้ได้ 80 epoch**\n- เวลาเทรนแปรตามจำนวน step: 41 step/epoch × 80 = 3,280 step\n- ประมาณกรณีแย่ที่สุด 35 วินาทีต่อ epoch ช่วง `train` รวมได้ราว 51 นาที กรณีปกติราว 35 นาที\n- ตัวคุมเวลาที่ 52 นาทีกันไม่ให้เกิน 55 นาทีแม้เครื่องช้ากว่าที่ประมาณ จึงไม่เสี่ยงคะแนน M2a (K5 · 3 คะแนน)\n- ถ้าเทรนบน GPU ใบเดียว เวลาต่อ epoch จะเกือบ 2 เท่า 80 epoch จะไม่พอดีกับ 60 นาที ต้องลดเหลือราว 40 epoch\n- ใช้ epochs คงที่แทน `time=` เพราะ `time=` ใน DDP ให้แต่ละ rank คำนวณตาราง LR เอง (หัวข้อ 4.2) และค่า `epochs` ใน `train-config.json` จะไม่แน่นอน\n\n**เหตุผลที่ 2 · ค่าที่เลือกตรงกับข้อมูลและการใช้งานจริง จึงมีโอกาสผ่าน `f1_no_hardhat ≥ 0.800` และ Baseline + 0.050 โดยไม่รั่ว**\n- `imgsz = 640` เท่ากับขนาดภาพจริงของ dataset และชุดวัดผลลับ จึงไม่มีการย่อขยาย และใช้ขนาดเดียวกันตอน serving ได้ภายใน p95 ≤ 500 ms\n- 80 epoch กับ LR ที่ลดเป็นเส้นตรงจนถึง 1% และ 10 epoch สุดท้ายที่ปิด mosaic ให้โมเดลได้เรียนจากภาพเดี่ยวแบบเดียวกับ valid และชุดลับ หลังจาก Baseline (epoch 3 ซึ่งเพิ่งจบ warmup) อีก 77 epoch\n- batch 64 = `nbs` ทำให้ loss normalization เป็นไปตามที่ Ultralytics ออกแบบ และ 1 บรรทัดของ log = 1 optimizer step ตรงกับรูปแบบไฟล์ของ README\n- การเลือก checkpoint และ threshold ใช้ตัวชี้วัดของโจทย์บน valid เท่านั้น และมีผู้สมัครเพียง 2 × 15 คู่ ตัวเลขใน `COMPARE.md` จึงคำนวณซ้ำได้และไม่สูงเกินจริงเพราะการเลือก\n\n---\n\n## 8. ความเสี่ยงที่เหลือ\n\n| ความเสี่ยง | ผลกระทบ | การรับมือ |\n|---|---|---|\n| ความเร็วจริงของ A10G บน Modal (CPU ที่ได้จริงและ dataloader) ยังไม่ได้วัด | epoch ช้ากว่า 35 วินาที | ตัวคุมเวลาหยุดที่ 52 นาที · LR ไม่ลดจนจบตาราง แต่ยังเลือกจาก valid ได้ · บันทึกใน `COMPARE.md` |\n| `f1_no_hardhat` บนชุดลับต่ำกว่า 0.800 | เสีย C2c 1 คะแนน | สูตรนี้ไม่ใช้ชุดลับปรับอะไรทั้งสิ้น (ห้ามตามกติกา) · รายงานตามจริง |\n| NCCL หรือ DDP เปิดไม่ขึ้น | เทรนไม่ได้ | แผนสำรอง 1 GPU ในหัวข้อ 4.8 |\n| ลำดับคลาสใน `data.yaml` ต่างจากตารางโจทย์ | นับ NH ผิดคลาส | หาเลขคลาสจาก**ชื่อ** `NO-Hardhat` ทุกที่ ไม่พิมพ์เลข 2 ลงไปตรง ๆ |\n",
+     "reason": "A is correct and meets every completion criterion. It has one recipe: yolo11s.pt finetune, 80 fixed epochs, imgsz 640, batch 64 total (32 per GPU), DDP device=0,1 on A10G:2. I recomputed SEED=int(sha256(\"c3bv3nk7zkzm\")[:8],16) and got 2404432068, which matches. Checkpoint and conf_threshold are chosen from validation only (best/last x threshold grid, f1_no_hardhat). The time plan is about 35 min, worst case about 51 min, and a 52-minute guard keeps the train phase under 60 min. There are 2 reasons. The Ultralytics details also check out: 41 steps/epoch, accumulate=1, epochN.pt is 0-indexed so save_period cannot be used for the baseline, callbacks are lost under DDP so a Trainer subclass is needed, auto optimizer would pick AdamW lr~0.000714, and the sampler/worker seeds are hard-coded. Changes I made: (1) removed the chat line at the top of the file; (2) the threshold grid now starts at 0.10 instead of 0.05 (15 values / 30 pairs) because FR-16 sends raw.boxes only for conf>=0.10, so a threshold below 0.10 could not be recomputed from raw; (3) added a note that FR-15 says GPU 1 ใบ, but the task and PLATFORM require DDP on 2 GPUs. BOARD: REQUIREMENTS.md FR-15 says train on 1 GPU, but RECIPE (B08) uses DDP on 2 x A10G (gpus=2), with 1 GPU only as the fallback. The conf_threshold grid starts at 0.10 to match raw.boxes conf>=0.10 (FR-16). baseline.pt must come from an on_model_save callback at trainer.epoch==2, not save_period."
+    }
+   },
+   "value": "# RECIPE · การเทรนโมเดล SiteGate (แทร็ก A ข้อ 7 · ผู้สอบ 15)\n\nไฟล์นี้กำหนดวิธีเทรนไว้ **1 แบบ** ให้บล็อกที่เขียนโค้ดใน `app/ai/train/` และ `modal_run.py` ทำตาม\nค่าที่ใช้ทั้งหมดมาจาก `inputs/a/PROBLEM.md` หัวข้อ 2–3, `HOMEWORK-README.md` (หัวข้อ \"ค่าที่ได้จาก nonce\", \"รูปแบบของไฟล์ผล\", ระยะ M) และ `docs/REQUIREMENTS.md` (FR-15, NFR-02, NFR-07)\nพฤติกรรมของ Ultralytics ที่อ้างในไฟล์นี้ ตรวจจากซอร์สของ `ultralytics==8.3.253` แล้ว (`engine/trainer.py`, `utils/dist.py`, `data/build.py`, `models/yolo/detect/train.py`)\n\n---\n\n## 1. สรุปสูตร (ค่าที่ใช้จริง)\n\n| เรื่อง | ค่า | ที่มาหรือเหตุผลสั้น ๆ |\n|---|---|---|\n| โมเดลตั้งต้น | `yolo11s.pt` ของ Ultralytics (เทรนด้วย COCO) | โจทย์กำหนดไว้ · ห้ามใช้ `best.pt` ของบทเรียน |\n| วิธีเทรน | `finetune` ครบ 10 คลาสตาม `data.yaml` | โจทย์หัวข้อ 3 |\n| ข้อมูล | train 2,605 ภาพ · valid 114 ภาพ · **ไม่มี test** | โจทย์หัวข้อ 2 · ลบคีย์ `test:` ออกจาก `data.yaml` ที่ใช้เทรน |\n| GPU | **DDP บน 2 × A10G** (`device=\"0,1\"`) ใน Modal container `A10G:2` ตัวเดียวที่ใช้ทั้งงาน | PLATFORM.md · `gpus = 2` · FR-15 ใน REQUIREMENTS.md เขียนว่า \"บน GPU 1 ใบ\" ซึ่งเป็นแค่ขั้นต่ำ README อนุญาต `gpus` 1 หรือ 2 สูตรนี้ใช้ 2 ใบ (ใช้ 1 ใบเฉพาะแผนสำรองหัวข้อ 4.8) |\n| epochs | **80** (ค่าคงที่ ไม่ใช้ `time=`) | ≥ 10 ตามโจทย์ · พอดีกับเวลา 60 นาที (หัวข้อ 3) |\n| imgsz | **640** | ภาพใน dataset และชุดวัดผลลับเป็น 640 × 640 ทั้งหมด |\n| batch | **64 รวม = 32 ต่อ GPU** | `nbs = 64` ทำให้ `accumulate = 1` คือ 1 iteration = 1 optimizer step |\n| optimizer | `SGD` · `lr0 = 0.01` · `lrf = 0.01` (ลดแบบเส้นตรง) · `momentum = 0.937` · `weight_decay = 0.0005` | ระบุเองแทน `auto` (ดูหัวข้อ 4.4) |\n| warmup | `warmup_epochs = 3` (ค่าตั้งต้น) | ค่าตั้งต้นของ Ultralytics ไม่ได้ปรับ |\n| augmentation | ค่าตั้งต้นของ Ultralytics · `close_mosaic = 10` (ปิด mosaic ใน 10 epoch สุดท้าย คือ epoch 71–80) | ภาพ valid และชุดวัดผลลับเป็นภาพเดี่ยว ไม่ได้ต่อแบบ mosaic |\n| AMP | `amp = True` | A10G มี tensor core สำหรับ FP16 |\n| ความทำซ้ำได้ | `seed = SEED` · `deterministic = True` · seed ของ sampler และ worker มาจาก SEED (หัวข้อ 4.3) | README \"ค่าที่ได้จาก nonce\" |\n| early stop | ไม่มี (`patience = 80`) | ให้ LR ลดจนจบตาราง |\n| cache | `cache = False` · คัดลอก dataset ไปดิสก์ภายใน container ก่อน | ไม่มีคำเตือนเรื่องผลไม่ deterministic แบบ `cache='ram'` · เขียน `labels.cache` ได้ |\n| workers | `workers = 6` ต่อ rank · Modal `cpu = 16` · `memory = 65536` | mosaic ใช้ CPU มาก |\n| plots | `plots = False` | ไม่ต้องดาวน์โหลดฟอนต์ระหว่างเทรน · `curves.png` สร้างจาก CSV ของเราเอง |\n| Baseline | `baseline.pt` = checkpoint ตอน **จบ epoch ที่ 3** ของการเทรนครั้งนี้ | โจทย์หัวข้อ 3 (ดูหัวข้อ 4.5) |\n| การเลือก checkpoint และ `conf_threshold` | ใช้ **Validation Set 114 ภาพเท่านั้น** · ผู้สมัคร 2 ตัว (`best.pt` และ `last.pt`) × threshold 15 ค่า (0.10–0.80) · เลือกค่า `f1_no_hardhat` รายภาพที่สูงสุด | โจทย์หัวข้อ 2 · README `selected_checkpoint` |\n| ตัวคุมเวลา | หยุดเทรนเมื่อ `เวลาที่ใช้ไปในช่วง train + 1.5 × เวลาของ epoch ล่าสุด > 52 นาที` | ทำให้ช่วง `train` จบใน 60 นาทีแน่นอน |\n| เวอร์ชัน | `ultralytics==8.3.253` (pin ไว้แค่เวอร์ชันนี้) · `torch` ตาม image ของ Modal | พฤติกรรมในหัวข้อ 4 ตรวจกับเวอร์ชันนี้ |\n\n### SEED\n\n```python\nimport hashlib\nNONCE = \"c3bv3nk7zkzm\"\nSEED = int(hashlib.sha256(NONCE.encode()).hexdigest()[:8], 16)   # = 2404432068 (คำนวณซ้ำแล้ว)\n```\n\nต้องคำนวณ SEED จาก nonce ในโค้ดทุกครั้ง ห้ามพิมพ์ตัวเลขลงไปตรง ๆ แล้วตรวจด้วย `assert SEED == 2404432068` ก่อนเริ่มเทรน\n\n---\n\n## 2. ขั้นตอนในช่วง `train` (เขียน `train` ลง `~/hw/PHASE` ก่อนเริ่มขั้นที่ 1)\n\n1. **เตรียม dataset (ทำในช่วง `setup` ก่อนหน้า)**: คัดลอก `/data/sitegate/{train,valid}` จาก volume `hw-data` ไปที่ `/root/data/sitegate/` แล้วเขียน `data.yaml` ใหม่โดย\n   - `path: /root/data/sitegate` · `train: train/images` · `val: valid/images`\n   - **ไม่มีคีย์ `test`**\n   - `names` คัดลอกจากต้นฉบับตามลำดับเดิม แล้วตรวจด้วยชื่อคลาสว่า `NO-Hardhat`, `NO-Mask`, `NO-Safety Vest`, `Person` มีครบ\n   - ตรวจจำนวนให้ได้ train = 2,605 และ valid = 114 ถ้าไม่ตรงให้หยุดทันที\n   - คัดลอก `data.yaml` ต้นฉบับไปที่ `results/train/data.yaml`\n2. ตั้งค่า seed ของ process หลัก: `random.seed(SEED)` · `np.random.seed(SEED)` · `torch.manual_seed(SEED)` · `torch.cuda.manual_seed_all(SEED)` · `os.environ[\"PYTHONHASHSEED\"] = str(SEED)`\n3. เรียกเทรน:\n\n```python\nfrom ultralytics import YOLO\nfrom sitegate_trainer import SiteGateTrainer   # อยู่ใน app/ai/train/ และต้องอยู่ใน PYTHONPATH\n\nYOLO(\"/opt/weights/yolo11s.pt\").train(\n    trainer=SiteGateTrainer,\n    data=\"/root/data/sitegate/data.yaml\",\n    epochs=80, imgsz=640, batch=64, device=\"0,1\",\n    optimizer=\"SGD\", lr0=0.01, lrf=0.01, momentum=0.937, weight_decay=0.0005,\n    warmup_epochs=3, cos_lr=False, close_mosaic=10, patience=80,\n    seed=SEED, deterministic=True, amp=True,\n    workers=6, cache=False, plots=False, val=True, save=True, save_period=-1,\n    project=\"/root/runs\", name=\"sitegate\", exist_ok=True,\n)\n```\n\n4. ระหว่างเทรน `SiteGateTrainer` ทำงานบน rank 0 เท่านั้น ดังนี้\n   - เขียน `train-log.csv` 1 บรรทัดต่อ 1 optimizer step: `tag,ts_utc,step,epoch,train_loss,lr,gpu_mem_mb`\n   - เขียน `val-log.csv` 1 บรรทัดต่อ 1 epoch: `tag,ts_utc,epoch,step,val_loss,val_metric` โดย `val_loss` = ผลรวมของ `val/box_loss`, `val/cls_loss` และ `val/dfl_loss` ส่วน `val_metric` = `metrics/mAP50(B)` (README อนุญาตให้ใช้ mAP50 ระหว่างเทรนสำหรับแทร็ก A)\n   - คัดลอก `last.pt` เป็น `baseline.pt` เมื่อจบ epoch ที่ 3\n   - ตรวจตัวคุมเวลา\n   - ทั้ง 2 ไฟล์ CSV เขียนลง `~/hw/results/train/` และ flush ทุกบรรทัด\n5. **เลือก checkpoint และ `conf_threshold` จาก validation** (หัวข้อ 5) ยังอยู่ในช่วง `train`\n6. คัดลอก `best.pt` ฉบับที่จะปล่อย (ไบต์เดียวกับผู้สมัครที่ได้รับเลือก) และ `baseline.pt` ไปที่ `~/hw/results/train/weights/` ซึ่ง recorder เฝ้าอยู่ เพื่อให้ sha256 ไปอยู่ใน heartbeat ระหว่างช่วง `train` (K5) และสำรองไว้ที่ `/vol/run15a/train/` ด้วย\n   - เขียน `train-config.json` และ `model-card.json`\n   - ใส่ `*.pt` ใน `.gitignore` เพราะ weights ส่งผ่าน Release ไม่ commit\n7. เปลี่ยน `PHASE` เป็น `eval`\n\n---\n\n## 3. เวลา: สูตรนี้อยู่ใน 60 นาทีบน 2 × A10G\n\nค่าที่ทราบแน่นอน:\n- DistributedSampler แบ่ง 2,605 ภาพเป็นข้างละ ⌈2,605 / 2⌉ = 1,303 ภาพ\n- batch 32 ต่อ GPU ได้ ⌈1,303 / 32⌉ = **41 step ต่อ epoch**\n- 80 epoch = **3,280 optimizer step** (= จำนวนบรรทัดของ `train-log.csv` ไม่รวมหัวตาราง)\n- warmup = max(round(3 × 41), 100) = 123 step = epoch 1–3 พอดี\n\nค่าประมาณ (ยังไม่ได้วัดบน A10G จริง จึงใช้ค่ากรณีแย่ที่สุดในการวางแผน):\n\n| รายการในช่วง `train` | คาดว่า | กรณีแย่ที่สุด |\n|---|---|---|\n| โหลดโมเดล · spawn DDP 2 process · สแกน label · AMP check | 1 นาที | 2 นาที |\n| เทรน 80 epoch: YOLO11s ที่ 640 กับ AMP ประมาณ 60–90 ภาพ/วินาทีต่อ GPU → 15–22 วินาทีต่อ epoch · val 114 ภาพ ≈ 3–5 วินาที · บันทึก checkpoint ≈ 0.5 วินาที | 80 × 25 วินาที ≈ 33 นาที | 80 × 35 วินาที ≈ 47 นาที |\n| `final_eval` ของ Ultralytics (validate `best.pt` บน valid) | 0.3 นาที | 0.5 นาที |\n| เลือก checkpoint และ `conf_threshold` (2 ผู้สมัคร × 114 ภาพ predict ครั้งเดียวต่อผู้สมัคร แล้ว sweep threshold ใน Python) | 0.5 นาที | 1 นาที |\n| คัดลอก weights · sha256 · เขียน JSON | 0.2 นาที | 0.5 นาที |\n| **รวม** | **≈ 35 นาที** | **≈ 51 นาที** |\n\n**ตัวคุมเวลา (กันกรณีเครื่องช้ากว่าที่ประมาณ):**\n- จับเวลาเริ่มตั้งแต่เขียน `train` ลง `PHASE`\n- ที่ `on_fit_epoch_end` บน rank 0 ถ้า `elapsed + 1.5 × epoch_time > 52 นาที` ให้ตั้ง `trainer.stop = True`\n- Ultralytics broadcast ค่า `stop` จาก rank 0 ไปทุก rank ตอนจบ epoch อยู่แล้ว (`trainer.py` บรรทัด 509–513) ทั้ง 2 rank จึงหยุดพร้อมกัน\n- เทรนจึงจบไม่เกินนาทีที่ 52 และงานหลังเทรนใช้ไม่เกิน 3 นาที **ช่วง `train` จึงจบภายใน 55 นาทีเสมอ**\n- ถ้าตัวคุมเวลาหยุดก่อนครบ ให้บันทึก `epochs` = จำนวน epoch ที่ทำจริง (= จำนวนบรรทัดของ `val-log.csv`) และ `epochs_planned = 80`\n- ตัวคุมเวลาจะไม่หยุดก่อน epoch 10: จะหยุดก่อน epoch 10 ได้ก็ต่อเมื่อ epoch ละเกิน 3.5 นาที ซึ่งช้ากว่าที่ประมาณประมาณ 6 เท่า ถ้าเกิดขึ้นจริงให้ถือว่าเครื่องผิดปกติ ไม่ใช่ปัญหาของสูตร\n\n---\n\n## 4. ข้อกำหนดของโค้ด (กับดักที่ตรวจในซอร์สแล้ว)\n\n### 4.1 ต้องเขียน logic เป็น Trainer subclass ใน module ที่ import ได้\n\nเมื่อ `device=\"0,1\"` Ultralytics จะสร้างไฟล์ชั่วคราวแล้วรัน `torch.distributed.run` เป็น process ใหม่ (`utils/dist.py: generate_ddp_file`)\n- ไฟล์ชั่วคราวนั้นทำแค่ `from <module> import <TrainerClass>`\n- **callback ที่เพิ่มด้วย `model.add_callback(...)` จึงหายไปใน process ลูก**\n- ถ้าประกาศ class ไว้ในสคริปต์ที่รันเป็น `__main__` การ import จะพัง\n\nสิ่งที่ต้องทำ:\n- สร้าง `app/ai/train/sitegate_trainer.py` ที่มี `class SiteGateTrainer(DetectionTrainer)` แล้วเพิ่ม callback ใน `__init__` ด้วย `self.add_callback(\"on_train_batch_end\", ...)`, `self.add_callback(\"on_fit_epoch_end\", ...)` และ `self.add_callback(\"on_model_save\", ...)`\n- ตั้ง `PYTHONPATH=/root/hw/app/ai/train` ใน env ของ container\n- process ลูกอ่านค่าอื่น (`tag`, path ของ CSV, เวลาเริ่มช่วง train) จาก env ได้แก่ `HW_TAG`, `HW_RESULTS`, `HW_TRAIN_T0`\n\n### 4.2 ห้ามใช้ `time=` กับ DDP\n\nใน `_do_train` การคำนวณ `self.epochs` ใหม่และ `_setup_scheduler()` ตอนใช้ `time=` อยู่**นอก**เงื่อนไข `RANK in {-1, 0}` (บรรทัด 499–504)\n- แต่ละ rank จึงคำนวณจากนาฬิกาของตัวเอง ถ้า `ceil` ออกมาไม่เท่ากัน LR ของ 2 rank จะต่างกัน และ weights จะค่อย ๆ ต่างกัน\n- ค่า `epochs` ล่วงหน้าที่ต้องบันทึกใน `train-config.json` ก็ไม่แน่นอนด้วย\n\nจึงใช้ epochs คงที่ 80 คู่กับตัวคุมเวลาในหัวข้อ 3 แทน\n\n### 4.3 seed ต้องครอบคลุม sampler และ dataloader worker\n\n`init_seeds(seed + 1 + RANK)` ของ Ultralytics seed เฉพาะ `random`/`numpy`/`torch` ของแต่ละ rank (rank 0 ได้ SEED + 1 และ rank 1 ได้ SEED + 2 ซึ่งยังมาจาก SEED และน้อยกว่า 2³² ห้ามไปแก้) แต่ `data/build.py` ยังมี 2 จุดที่ใช้ค่าคงที่:\n- `DistributedSampler(dataset, shuffle=True)` ใช้ `seed = 0` เป็นค่าตั้งต้น\n- `generator.manual_seed(6148914691236517205 + RANK)` คุม base seed ของ worker ซึ่งเป็นตัวกำหนด mosaic และ augmentation\n\nREADME บอกว่า \"ใช้เป็น seed ของทุกไลบรารีที่ใช้เทรน\" ดังนั้นใน `SiteGateTrainer` ให้ override `get_dataloader` โดยคัดลอกจาก `DetectionTrainer.get_dataloader` แล้วเรียก `build_dataloader` ฉบับของเรา ซึ่งต่างจากต้นฉบับแค่ 2 บรรทัด:\n- `DistributedSampler(dataset, shuffle=shuffle, seed=SEED)`\n- `generator.manual_seed(SEED + RANK)`\n\n### 4.4 ระบุ optimizer เอง ห้ามใช้ `auto`\n\n`optimizer=\"auto\"` จะคำนวณ `iterations = ⌈2,605 / 64⌉ × 80 = 3,280 < 10,000` แล้วเลือก `AdamW` กับ `lr = 0.002 × 5 / (4 + 10) ≈ 0.000714` เอง\nค่า `learning_rate` ใน `train-config.json` จะไม่ตรงกับค่าที่ส่งเข้าไป จึงระบุ `SGD lr0=0.01` เอง ซึ่งเป็นค่าที่ตัวอย่างของผู้สอน (A_sitefleet, `yolo11s.pt`) ใช้แล้วได้ผล\n\n### 4.5 Baseline: ห้ามใช้ `save_period`\n\n`trainer.epoch` นับจาก 0 และ `save_model` ตั้งชื่อไฟล์ว่า `epoch{self.epoch}.pt`\n- `epoch3.pt` คือ checkpoint ตอนจบ **epoch ที่ 4** ไม่ใช่ epoch ที่ 3\n- `save_period=3` จะได้ `epoch0.pt` และ `epoch3.pt` ซึ่งผิดทั้งคู่\n\nให้ใช้ callback `on_model_save` บน rank 0: เมื่อ `trainer.epoch == 2` (คือจบ epoch ที่ 3 เมื่อนับ epoch แรกเป็น 1) คัดลอก `trainer.last` ไปเป็น `baseline.pt`\n- checkpoint นี้เก็บ EMA weights แบบ FP16 เหมือน `best.pt` ทุกประการ\n- เขียน `\"baseline_epoch\": 3` ลง `train-config.json`\n\n### 4.6 `train-log.csv` 1 บรรทัดต่อ 1 optimizer step\n\nbatch รวม 64 = `nbs` จึงได้ `accumulate = max(round(64 / 64), 1) = 1` ตลอดการเทรน รวมช่วง warmup ด้วย เพราะค่าที่ interpolate ระหว่าง 1 ถึง nbs/batch = 1 ก็ยังเป็น 1\nดังนั้น `on_train_batch_end` 1 ครั้ง = 1 optimizer step ข้อมูลแต่ละช่อง:\n- `step` = เลขนับต่อเนื่องเริ่มที่ 1\n- `epoch` = `trainer.epoch + 1`\n- `train_loss` = `trainer.tloss.sum()` ของ rank 0 (ค่าเฉลี่ยสะสมใน epoch ของ box + cls + dfl ไม่ได้ all-reduce ให้ระบุไว้ใน `COMPARE.md`)\n- `lr` = `optimizer.param_groups[0][\"lr\"]`\n- `gpu_mem_mb` = `torch.cuda.memory_reserved(0) / 2**20`\n\nถ้าต้องเปลี่ยน batch ให้นับ step ที่ override `optimizer_step` แทน\n\n### 4.7 ของที่ต้องใส่ไว้ใน Modal image ตอน build\n\n- `yolo11s.pt` (โมเดลตั้งต้น)\n- `yolo11n.pt` (`check_amp` โหลดโมเดลนี้มาทดสอบ AMP)\n\nทั้ง 2 ไฟล์ใส่ไว้ที่ `/opt/weights/` และ cwd ตอนเทรน เพื่อไม่ให้ดาวน์โหลดระหว่างช่วง `train`\nบันทึก sha256 ของ `yolo11s.pt` ลง `train-config.json` (`base_model_sha256`)\n\n### 4.8 แผนสำรองเมื่อ DDP เปิดไม่ขึ้น (container เดิม ไม่รีสตาร์ท)\n\nถ้า `subprocess` ของ DDP ล้มเหลว**ก่อนจบ epoch 1** (เช่น NCCL init) ให้รันใหม่ใน process เดิมด้วย:\n- `device=0` · `batch=32` · `epochs=40` (ค่าอื่นเหมือนเดิม)\n- `accumulate` จะเป็น 2 จึงต้องนับ step ใน `optimizer_step`\n- บันทึก `gpus = 1` และ `\"fallback\": \"ddp_failed: <ข้อความ error>\"`\n\nตัวคุมเวลายังจับจากจุดเริ่มช่วง `train` เดิม เวลาที่เสียไปจึงถูกนับรวมอยู่แล้ว ถ้า DDP ล้มหลังจบ epoch 1 ไปแล้ว ห้ามเริ่มใหม่ ให้ใช้ checkpoint ที่มีอยู่\n\n---\n\n## 5. การเลือก checkpoint และ `conf_threshold` (validation เท่านั้น)\n\n1. **ผู้สมัคร**: `weights/best.pt` (fitness ของ Ultralytics = 0.1 × mAP50 + 0.9 × mAP50-95 บน valid) และ `weights/last.pt` (จบตาราง LR และผ่าน 10 epoch ที่ปิด mosaic แล้ว) ทั้งคู่มาจากการเทรนครั้งนี้\n2. predict ภาพ valid 114 ภาพ 1 ครั้งต่อผู้สมัคร: `imgsz=640`, `conf=0.10`, `iou=0.7`, `max_det=300`, `device=0` แล้วเก็บกรอบของคลาส `NO-Hardhat` พร้อม `conf`\n3. **ตัวชี้วัด** = `f1_no_hardhat` รายภาพตามโจทย์หัวข้อ 4\n   - ภาพบวกจริง = เฉลยมีกรอบ `NO-Hardhat` อย่างน้อย 1 กรอบ\n   - ทายบวก = มีกรอบ `NO-Hardhat` ที่ `conf ≥ t` อย่างน้อย 1 กรอบ (ตรงกับ `answer.NH ≥ 1`)\n   - F1 = 2TP / (2TP + FP + FN) ปัดทศนิยม 3 ตำแหน่ง\n4. **ค่า threshold ที่ลอง** `t ∈ {0.10, 0.15, …, 0.80}` (15 ค่า) รวมเป็น 30 คู่ · เริ่มที่ 0.10 เพราะ serving ส่ง `raw.boxes` เฉพาะกรอบที่ `conf ≥ 0.10` (FR-16) ถ้าเลือกค่าต่ำกว่า 0.10 จะนับ `answer` ซ้ำจาก `raw` ไม่ได้\n5. **กติกาเลือก** (ทำซ้ำได้ ไม่มีวิจารณญาณ):\n   1. F1 สูงสุด\n   2. ถ้าเท่ากัน เลือก recall สูงกว่า (คุณเอกกังวลเรื่องคนไม่ใส่หมวกที่ระบบมองข้าม)\n   3. ถ้ายังเท่ากัน เลือก `last.pt` ก่อน `best.pt`\n   4. ถ้ายังเท่ากัน เลือก `t` ที่ต่ำกว่า\n6. ใช้ `conf_threshold` ที่เลือก **1 ค่าตลอดงาน**: นับ `answer` ตอน serving, วัด `baseline_predictions.jsonl` และ `predictions.jsonl` และเขียน `val_predictions.jsonl` · Baseline ใช้ `imgsz` และ `conf_threshold` เดียวกัน แต่**ไม่ได้ผ่านการเลือก** เพราะโจทย์กำหนดไว้ตายตัวที่ epoch 3\n7. คัดลอกผู้สมัครที่ได้รับเลือกเป็น asset ชื่อ `best.pt` ไบต์เดียวกันทุกไบต์ แล้วเขียน `\"selected_checkpoint\": \"best.pt\"` คู่กับ `\"selected_from\": \"last.pt\"` หรือ `\"best.pt\"` แบบเดียวกับตัวอย่าง A_sitefleet\n8. บันทึกผล sweep ทั้ง 30 แถว พร้อมจำนวนภาพบวกจริงใน valid (`n_pos_val`) ลง `train-config.json → val_selection` เพื่อให้ `COMPARE.md` อ้างได้ (โจทย์หัวข้อ 7 ให้บอกความน่าเชื่อถือของตัวเลขจากภาพบวกจำนวนนี้)\n9. **ห้ามแตะ**:\n   - Test Set 82 ภาพ (ไม่มีใน volume และไม่มีใน `data.yaml`)\n   - ชุดวัดผลลับ 150 ภาพ (แตกไฟล์เฉพาะในช่วง `eval` **หลัง**เขียน `train-config.json` เสร็จแล้ว)\n   - ห้ามใช้ทั้ง 2 ชุดเลือก checkpoint, threshold หรือ epoch\n\nใช้ผู้สมัครแค่ 2 ตัว ไม่ใช่ทุก epoch เพราะ valid มีเพียง 114 ภาพ ซึ่งมีภาพบวก NO-Hardhat แค่ส่วนหนึ่ง ถ้าเลือกจากหลายสิบ checkpoint จะเป็นการ overfit กับ validation ทำให้ค่าบน valid สูงเกินจริงเมื่อเทียบกับชุดลับ\n\n---\n\n## 6. `results/train/train-config.json` (รูปแบบที่ต้องเขียน)\n\n```json\n{\n  \"tag\": \"hw-15a-c3bv3n\",\n  \"base_model\": \"yolo11s.pt\",\n  \"base_model_sha256\": \"<sha256 ของ yolo11s.pt ใน image>\",\n  \"method\": \"finetune\",\n  \"seed\": 2404432068,\n  \"seed_formula\": \"int(sha256('c3bv3nk7zkzm')[:8], 16)\",\n  \"epochs\": 80,\n  \"epochs_planned\": 80,\n  \"batch_size\": 64,\n  \"batch_per_gpu\": 32,\n  \"learning_rate\": 0.01,\n  \"optimizer\": \"SGD\",\n  \"lr_schedule\": \"linear, lrf=0.01, warmup_epochs=3\",\n  \"image_size\": 640,\n  \"gpus\": 2,\n  \"ddp\": true,\n  \"device\": \"2 x NVIDIA A10G 24GB (Modal A10G:2)\",\n  \"conf_threshold\": \"<ค่าจาก val sweep เช่น 0.35>\",\n  \"selected_checkpoint\": \"best.pt\",\n  \"selected_from\": \"<last.pt | best.pt> ของการเทรนครั้งนี้ (เลือกจาก validation เท่านั้น)\",\n  \"baseline_checkpoint\": \"baseline.pt (end of epoch 3)\",\n  \"baseline_epoch\": 3,\n  \"close_mosaic\": 10,\n  \"deterministic\": true,\n  \"time_guard_min\": 52,\n  \"train_seconds\": \"<วัดจริง>\",\n  \"total_optimizer_steps\": 3280,\n  \"ultralytics_version\": \"8.3.253\",\n  \"splits_used\": {\"train\": \"train (2,605)\", \"val\": \"valid (114)\", \"test\": \"not used\"},\n  \"val_selection\": {\"metric\": \"f1_no_hardhat (image level) on validation\", \"n_val\": 114, \"n_pos_val\": \"<นับจริง>\", \"candidates\": [\"best.pt\", \"last.pt\"], \"grid\": \"0.10..0.80 step 0.05\", \"sweep\": [\"<30 แถว>\"]}\n}\n```\n\n`epochs` และ `total_optimizer_steps` ต้องตรงกับจำนวนบรรทัดของ `val-log.csv` และ `train-log.csv` จริง ถ้าตัวคุมเวลาหยุดก่อนให้เขียนค่าจริง\n\n---\n\n## 7. เหตุผลที่เลือกสูตรนี้ (2 ข้อ)\n\n**เหตุผลที่ 1 · จบใน 60 นาทีพร้อมช่องว่างที่วัดได้ และ DDP 2 GPU คือสิ่งที่ทำให้ได้ 80 epoch**\n- เวลาเทรนแปรตามจำนวน step: 41 step/epoch × 80 = 3,280 step\n- ประมาณกรณีแย่ที่สุด 35 วินาทีต่อ epoch ช่วง `train` รวมได้ราว 51 นาที กรณีปกติราว 35 นาที\n- ตัวคุมเวลาที่ 52 นาทีกันไม่ให้เกิน 55 นาทีแม้เครื่องช้ากว่าที่ประมาณ จึงไม่เสี่ยงคะแนน M2a (K5 · 3 คะแนน)\n- ถ้าเทรนบน GPU ใบเดียว เวลาต่อ epoch จะเกือบ 2 เท่า 80 epoch จะไม่พอดีกับ 60 นาที ต้องลดเหลือราว 40 epoch\n- ใช้ epochs คงที่แทน `time=` เพราะ `time=` ใน DDP ให้แต่ละ rank คำนวณตาราง LR เอง (หัวข้อ 4.2) และค่า `epochs` ใน `train-config.json` จะไม่แน่นอน\n\n**เหตุผลที่ 2 · ค่าที่เลือกตรงกับข้อมูลและการใช้งานจริง จึงมีโอกาสผ่าน `f1_no_hardhat ≥ 0.800` และ Baseline + 0.050 โดยไม่รั่ว**\n- `imgsz = 640` เท่ากับขนาดภาพจริงของ dataset และชุดวัดผลลับ จึงไม่มีการย่อขยาย และใช้ขนาดเดียวกันตอน serving ได้ภายใน p95 ≤ 500 ms\n- 80 epoch กับ LR ที่ลดเป็นเส้นตรงจนถึง 1% และ 10 epoch สุดท้ายที่ปิด mosaic ให้โมเดลได้เรียนจากภาพเดี่ยวแบบเดียวกับ valid และชุดลับ หลังจาก Baseline (epoch 3 ซึ่งเพิ่งจบ warmup) อีก 77 epoch\n- batch 64 = `nbs` ทำให้ loss normalization เป็นไปตามที่ Ultralytics ออกแบบ และ 1 บรรทัดของ log = 1 optimizer step ตรงกับรูปแบบไฟล์ของ README\n- การเลือก checkpoint และ threshold ใช้ตัวชี้วัดของโจทย์บน valid เท่านั้น และมีผู้สมัครเพียง 2 × 15 คู่ ตัวเลขใน `COMPARE.md` จึงคำนวณซ้ำได้และไม่สูงเกินจริงเพราะการเลือก\n\n---\n\n## 8. ความเสี่ยงที่เหลือ\n\n| ความเสี่ยง | ผลกระทบ | การรับมือ |\n|---|---|---|\n| ความเร็วจริงของ A10G บน Modal (CPU ที่ได้จริงและ dataloader) ยังไม่ได้วัด | epoch ช้ากว่า 35 วินาที | ตัวคุมเวลาหยุดที่ 52 นาที · LR ไม่ลดจนจบตาราง แต่ยังเลือกจาก valid ได้ · บันทึกใน `COMPARE.md` |\n| `f1_no_hardhat` บนชุดลับต่ำกว่า 0.800 | เสีย C2c 1 คะแนน | สูตรนี้ไม่ใช้ชุดลับปรับอะไรทั้งสิ้น (ห้ามตามกติกา) · รายงานตามจริง |\n| NCCL หรือ DDP เปิดไม่ขึ้น | เทรนไม่ได้ | แผนสำรอง 1 GPU ในหัวข้อ 4.8 |\n| ลำดับคลาสใน `data.yaml` ต่างจากตารางโจทย์ | นับ NH ผิดคลาส | หาเลขคลาสจาก**ชื่อ** `NO-Hardhat` ทุกที่ ไม่พิมพ์เลข 2 ลงไปตรง ๆ |",
+   "error": "",
+   "out": "/workspace/.agent-team/p07-sitegate-20261219-144350/out/B08.md",
+   "ended": "2026-12-19T15:01:44+07:00",
+   "duration_s": 490.2,
+   "review": null
+  },
+  "B04": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "best_of",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B04",
+    "depends_on": [
+     "B02"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/p07-sitegate/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: Build the whole homework for Track A (problem 07 SiteGate, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/a/PLATFORM.md. Problem: /workspace/inputs/a/PROBLEM.md.\nคุณรับผิดชอบบล็อก B04 (1 ใน 14 บล็อก): Secret bugs for BUG_MODE (A4b)\nรายละเอียดงาน: Step A4 (BUGS-SECRET part). Read docs/REQUIREMENTS.md and docs/TEST-DATA.md.\nผลของบล็อกนี้คือเนื้อหาของไฟล์ /workspace/plans/p07-sitegate/app/docs/BUGS-SECRET.md — ตอบเป็นเนื้อหาไฟล์ฉบับเต็มในคำตอบ ไม่ต้องเขียนไฟล์เอง (ระบบบันทึกคำตอบที่ชนะลงไฟล์นี้ให้)\nเกณฑ์เสร็จ (ต้องตรวจได้): exactly 3 bugs chosen from R1-R4 and G3-G6, each wrong only at a boundary value, with the exact code change BUG_MODE=1 makes\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/p07-sitegate/app/docs/REQUIREMENTS.md (ผลของ B02: User Stories, Requirements, Test Data (A1 A2 A4a))\nห้ามแก้หรือลบไฟล์ใด ๆ ใน app/\nตอบเนื้อหาไฟล์ฉบับเต็มเท่านั้น",
+    "type": "best_of",
+    "accounts": [
+     "yolo",
+     "yolo"
+    ],
+    "judge": "gyolo",
+    "criteria": "exactly 3 bugs chosen from R1-R4 and G3-G6, each wrong only at a boundary value, with the exact code change BUG_MODE=1 makes",
+    "judge_difficulty": 2,
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [
+    "B02"
+   ],
+   "started": "2026-12-19T15:11:50+07:00",
+   "account": "gyolo1",
+   "model": "gemini-4-hydrogen-medium",
+   "effort": "medium",
+   "value": "# BUGS-SECRET · SiteGate (แทร็ก A ข้อ 7 · ผู้สอบ 15)\n\n**เอกสารลับ:** ห้ามเปิดก่อนรัน D5 (`test/BUG-HUNT.md`) และห้ามอ้างถึงในหน้าเว็บ (FR-14)\n**ค่าประจำข้อ:** nonce `c3bv3nk7zkzm` · ป้ายเครื่อง `hw-15a-c3bv3n`\n**ที่มา:** [REQUIREMENTS.md](REQUIREMENTS.md) (R1–R4 · G3–G6 · FR-14) · [DESIGN.md](DESIGN.md) หัวข้อ 8 · [TEST-DATA.md](TEST-DATA.md)\n\n---\n\n## 1. สรุป\n\n`BUG_MODE=1` ทำให้กติกาผิด **3 ข้อ** แต่ละข้อผิดที่ **ค่าขอบจุดเดียว** เท่านั้น ค่าอื่นทุกค่าต้องถูกเหมือน `BUG_MODE=0` ทุกประการ\n\n| # | กติกา | ฟังก์ชันใน `web/lib/rules.ts` | ค่าขอบที่ผิด | ถูก (`BUG_MODE=0`) | ผิด (`BUG_MODE=1`) |\n|---|---|---|---|---|---|\n| 1 | **R3** เสื้อสะท้อนแสง | `evaluateStatus` | NV ÷ P = 50% พอดี (`NV × 100 = 50 × P`) | `WARN` | `ALERT` |\n| 2 | **R4** จำนวนคน | `evaluateStatus` | P = 16 | `INVALID` | ไม่ INVALID (คิดสถานะต่อตาม R1–R3 จึงได้ `OK` ถ้าไม่มีอุปกรณ์ขาด) |\n| 3 | **G3** งานด่วน | `validateBatch` | ชุดด่วน 5 ภาพ | รับ | ปฏิเสธทั้งชุด |\n\nทั้ง 3 ข้อเป็นกติกาที่ DESIGN หัวข้อ 8 ระบุว่าห้ามตรวจซ้ำที่อื่น (ไม่มี `CHECK` ในฐานข้อมูล · ไม่จำกัดใน browser · ไม่มีใน mock หรือ GPU server) บั๊กจึงแสดงผลจริง\n\n---\n\n## 2. การเปลี่ยนโค้ดที่ `BUG_MODE=1` ทำ (ที่แน่นอน)\n\nทั้งหมดอยู่ใน `hw/app/web/lib/rules.ts` ไฟล์เดียว อ่านค่าด้วยฟังก์ชันนี้ **ทุกครั้งที่เรียกกติกา** (ห้ามเก็บเป็นค่าคงที่ระดับโมดูล ห้ามใช้ `NEXT_PUBLIC_*`)\n\n```ts\n// lib/rules.ts\nconst bugMode = () => process.env.BUG_MODE === \"1\";\n```\n\n### บั๊ก 1 · R3 · เส้น 50% ใช้ `<` แทน `<=`\n\n```ts\n// ถูก (BUG_MODE=0)\nconst nvWarn = NV >= 1 && NV * 100 <= 50 * P;     // → WARN\nconst nvAlert = NV >= 1 && NV * 100 > 50 * P;     // → ALERT\n\n// BUG_MODE=1 (เปลี่ยนเฉพาะตัวเปรียบเทียบ ≤ เป็น <)\nconst nvWarn = NV >= 1 && (bugMode() ? NV * 100 < 50 * P : NV * 100 <= 50 * P);\nconst nvAlert = NV >= 1 && !nvWarn;\n```\n\n| ข้อมูล | ถูก | ผิดใน `BUG_MODE=1` |\n|---|---|---|\n| `p4_nh0_nm0_nv2` (50%) | `WARN` | **`ALERT`** |\n| `p2_nh0_nm0_nv1` (50%) | `WARN` | **`ALERT`** |\n| `p4_nh0_nm0_nv1` (25%) · `p4_nh0_nm0_nv3` (75%) · `p5_nh0_nm0_nv2` (40%) · `p5_nh0_nm0_nv3` (60%) · `p2_nh0_nm0_nv2` (100%) | ตามปกติ | ตามปกติ (ไม่ผิด) |\n\nผิดเฉพาะกรณีที่ `NV × 100 = 50 × P` พอดี (P เลขคู่และ NV = P/2) · TC ที่จับได้: **TC-R3-2** (`p4_nh0_nm0_nv2_r3b.jpg`) · **TC-R3-6** (`p2_nh0_nm0_nv1_r3f.jpg`)\n\n### บั๊ก 2 · R4 · เส้นบนใช้ `P >= 17` แทน `P >= 16`\n\n```ts\n// ถูก (BUG_MODE=0)\nif (P === 0 || P >= 16) return 'INVALID';\n\n// BUG_MODE=1 (เลื่อนเส้นบนไป 1 · เส้นล่าง P = 0 ยังถูก)\nif (P === 0 || P >= (bugMode() ? 17 : 16)) return 'INVALID';\n```\n\n| ข้อมูล | ถูก | ผิดใน `BUG_MODE=1` |\n|---|---|---|\n| `p16_nh0_nm0_nv0` (P = 16) | `INVALID` | **`OK`** |\n| `p16_nh1_nm0_nv0` (P = 16 + NH = 1) | `INVALID` (G7) | **`ALERT`** |\n| `p15_nh0_nm0_nv0` · `p17_nh0_nm0_nv0` · `p0_nh0_nm0_nv0` · `p1_nh0_nm0_nv0` | `OK` · `INVALID` · `INVALID` · `OK` | เหมือนเดิม (ไม่ผิด) |\n\nผิดเฉพาะ P = 16 พอดี · TC ที่จับได้: ข้อ `p16_nh0_nm0_nv0` ของ R4 (เส้น P = 16) และข้อ G7 `p16_nh1_nm0_nv0` ใน `TEST-DATA.md`\n\n### บั๊ก 3 · G3 · เพดานชุดด่วนเป็น 4 แทน 5\n\n```ts\n// ถูก (BUG_MODE=0)\nexport const MAX_URGENT_BATCH = 5;\nif (urgent && files.length > MAX_URGENT_BATCH) return reject('urgent_too_many');\n\n// BUG_MODE=1 (เฉพาะตอน urgent · ชุดปกติไม่เปลี่ยน)\nconst maxUrgent = bugMode() ? 4 : MAX_URGENT_BATCH;\nif (urgent && files.length > maxUrgent) return reject('urgent_too_many');\n```\n\n| ข้อมูล | ถูก | ผิดใน `BUG_MODE=1` |\n|---|---|---|\n| ชุดด่วน 5 ภาพ (`…_g3b01..05.jpg`) | รับ | **ปฏิเสธทั้งชุด** · แถวเพิ่ม 0 |\n| ชุดด่วน 4 ภาพ · ชุดด่วน 6 ภาพ | รับ · ปฏิเสธ | เหมือนเดิม (ไม่ผิด) |\n| ชุดปกติ 5 · 30 ภาพ | รับ | เหมือนเดิม (ไม่ผิด) |\n\nผิดเฉพาะชุดด่วนขนาด 5 พอดี · TC ที่จับได้: **TC-G3-2**\n\n---\n\n## 3. ข้อบังคับของการใส่บั๊ก\n\n| ข้อ | ข้อกำหนด |\n|---|---|\n| ที่อ่านค่า | `process.env.BUG_MODE === \"1\"` ใน `lib/rules.ts` ไฟล์เดียว · อ่านตอนรันฝั่ง server ทุกครั้งที่เรียก ไม่ฝังตอน `next build` |\n| ค่าอื่น | `BUG_MODE` ว่าง · `0` · ค่าอื่นที่ไม่ใช่ `\"1\"` → ถูกครบทุกข้อ |\n| ไม่รั่ว | ไม่แสดงคำใบ้ในหน้าเว็บ · ไม่มีใน response header/body · ไม่มี log ที่บอกว่าเปิดโหมดนี้ · ข้อความปฏิเสธของ G3 ใช้ข้อความเดียวกับกรณีเกิน 5 ปกติ |\n| ไม่เปลี่ยนที่อื่น | กติกาที่เหลือ (R1 · R2 · G1 · G2 · G4–G12) ไม่อ่าน `BUG_MODE` · mock-ai และ GPU server ไม่อ่าน `BUG_MODE` |\n| การวัดผล | การวัดผลโหมด GPU ใช้ `BUG_MODE=0` เสมอ |\n\n---\n\n## 4. วิธีตรวจว่าใส่บั๊กถูกต้อง\n\n1. unit test (Vitest) เรียกฟังก์ชันตรง ๆ โดยตั้ง `process.env.BUG_MODE = \"1\"` แล้วเทียบตาราง 3 ข้อด้านบน · ตั้ง `\"0\"` แล้วต้องตรงกติกาถูกทุกแถวของ `TEST-DATA.md`\n2. ค่าที่ **ต้องไม่เปลี่ยน** ใน `BUG_MODE=1`: R3 ที่ 25% · 40% · 60% · 75% · 100% และ NV = 0 · R4 ที่ P = 0 · 1 · 2 · 15 · 17 · G3 ที่ 4 · 6 ภาพ และชุดปกติ · กติกา R1 · R2 ทุกแถว\n3. ค่าที่ **ต้องเปลี่ยน** มี 5 จุดเท่านั้น: `p4_nh0_nm0_nv2` · `p2_nh0_nm0_nv1` (R3) · `p16_nh0_nm0_nv0` · `p16_nh1_nm0_nv0` (R4/G7) · ชุดด่วน 5 ภาพ (G3)\n4. เปิดเว็บด้วย `BUG_MODE=1` รันชุดทดสอบของผู้สอน → ไม่ผ่านอย่างน้อย 3 กติกา (R3 · R4 · G3) ตรงเกณฑ์ V17\n\n---\n\n## 5. ใช้ใน D5\n\nผู้ทดสอบรันชุด Playwright กับเว็บ `BUG_MODE=1` **โดยไม่เปิดไฟล์นี้** แล้วนับว่าจับได้กี่ข้อจาก 3 · จุดที่ควรล้มตามค่าขอบ: TC-R3-2 · TC-R3-6 (R3) · TC ของ P = 16 (R4 · G7) · TC-G3-2 (G3) · หลังสรุปแล้วจึงเปิดไฟล์นี้เทียบ",
+   "error": "",
+   "out": "/workspace/.agent-team/p07-sitegate-20261219-144350/out/B04.md",
+   "ended": "2026-12-19T15:12:55+07:00",
+   "duration_s": 64.7,
+   "review": null,
+   "judge": {
+    "account": "gyolo1",
+    "verdict": {
+     "scores": {
+      "A": 9,
+      "B": 10
+     },
+     "best": "B",
+     "reason": "ทั้ง A และ B เลือกบั๊ก 3 ข้อตรงเกณฑ์ครบถ้วน (R3 เส้น 50%, R4 เส้น P=16, G3 ชุดด่วน 5 ภาพ) ผิดเฉพาะจุดขอบ และระบุโค้ด TypeScript ใน hw/app/web/lib/rules.ts พร้อมฟังก์ชันอ่าน process.env.BUG_MODE === \"1\" แบบ runtime ตรงตาม DESIGN.md §8; B ดีกว่าเล็กน้อยตรงที่อ้างอิงรหัส TC จาก TEST-DATA.md ครบถ้วน (TC-R3-2, TC-R3-6, TC-G3-2), สรุปจุดที่ต้องเปลี่ยน 5 จุดเทียบกับจุดที่ต้องไม่เปลี่ยนอย่างชัดเจน และระบุการตรวจด้วย Vitest และ V17"
+    }
+   }
+  },
+  "B09": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 4,
+   "spec_node": {
+    "id": "B09",
+    "depends_on": [
+     "B08"
+    ],
+    "difficulty": 4,
+    "cwd": "/workspace/plans/p07-sitegate/app",
+    "timeout": 5400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: Build the whole homework for Track A (problem 07 SiteGate, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/a/PLATFORM.md. Problem: /workspace/inputs/a/PROBLEM.md.\nคุณรับผิดชอบบล็อก B09 (1 ใน 14 บล็อก): Train / eval / serve code\nรายละเอียดงาน: Follow app/ai/train/RECIPE.md and HOMEWORK-README.md phases M and C2 (schemas, tag column, timelapse). No hidden-eval data in training or checkpoint choice.\nไฟล์ผลที่ต้องเขียน: /workspace/plans/p07-sitegate/app/app/ai/train/train.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/p07-sitegate/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): app/ai/train writes train-log.csv (1 row per step), val-log.csv, train-config.json, curves.png, model-card.json, split.json, DATA-CARD.md; app/ai/eval writes val_predictions.jsonl and quality predictions per README schema; app/ai/serve runs the model behind NGINX with the API contract of docs/DESIGN.md; CPU smoke test passes\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- {{file:B08}} (ผลของ B08: Training recipe decision)\nเขียนไฟล์ทุกไฟล์ที่บล็อกนี้ต้องใช้ให้ครบ (ไฟล์หลักคือ app/ai/train/train.py) แต่ห้ามแก้หรือลบไฟล์ที่บล็อกอื่นเป็นเจ้าของ · รันและทดสอบของจริงใน container นี้ก่อนตอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B08"
+   ],
+   "planned": "cyolo1",
+   "started": "2026-12-19T15:11:50+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "xhigh",
+   "value": "เขียน [train.py](/workspace/plans/p07-sitegate/app/app/ai/train/train.py), โค้ด Trainer, eval, serve/NGINX และ smoke test; CPU smoke, syntax และ pyflakes ผ่าน แต่ยังยืนยันการเทรน GPU และ NGINX จริงไม่ได้ เพราะ dependencies ไม่อยู่ใน container",
+   "error": "",
+   "out": "/workspace/.agent-team/p07-sitegate-20261219-144350/out/B09.md",
+   "ended": "2026-12-19T15:37:17+07:00",
+   "duration_s": 1527.2,
+   "review": null
+  },
+  "B05": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 4,
+   "spec_node": {
+    "id": "B05",
+    "depends_on": [
+     "B03",
+     "B04"
+    ],
+    "difficulty": 4,
+    "cwd": "/workspace/plans/p07-sitegate/app",
+    "timeout": 5400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: Build the whole homework for Track A (problem 07 SiteGate, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/a/PLATFORM.md. Problem: /workspace/inputs/a/PROBLEM.md.\nคุณรับผิดชอบบล็อก B05 (1 ใน 14 บล็อก): Web backend: DB, outbox, rules, dispatcher, APIs\nรายละเอียดงาน: Follow docs/DESIGN.md. The AI call goes through NGINX (mock mode uses mock-ai; gpu mode uses AI_BASE_URL + AI_API_KEY). Log every AI call with request_id so it is findable in nginx_access.log.\nไฟล์ผลที่ต้องเขียน: /workspace/plans/p07-sitegate/app/app/web/lib/rules.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/p07-sitegate/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): Next.js + PostgreSQL backend in app/web: schema/outbox, rules R1-R4 and G1-G12 incl. BUG_MODE from docs/BUGS-SECRET.md, dispatcher with retry/urgent ratio/429, auth for 4 accounts, test reset API; unit tests for rules pass (npm test)\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/p07-sitegate/app/docs/DESIGN.md (ผลของ B03: System design (A3))\n- {{file:B04}} (ผลของ B04: Secret bugs for BUG_MODE (A4b))\nเขียนไฟล์ทุกไฟล์ที่บล็อกนี้ต้องใช้ให้ครบ (ไฟล์หลักคือ app/web/lib/rules.ts) แต่ห้ามแก้หรือลบไฟล์ที่บล็อกอื่นเป็นเจ้าของ · รันและทดสอบของจริงใน container นี้ก่อนตอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B03",
+    "B04"
+   ],
+   "planned": "cyolo1",
+   "error": "",
+   "ended": "2026-12-19T15:36:56+07:00",
+   "value": "เขียน backend ใน [app/web](/workspace/plans/p07-sitegate/app/app/web) ครบตามบล็อก B05; `npm test` (6 tests), build, TypeScript และทดสอบ PostgreSQL รวม G6 กับ retry ผ่าน — เกณฑ์เสร็จผ่าน",
+   "started": "2026-12-19T15:15:58+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "xhigh",
+   "out": "/workspace/.agent-team/p07-sitegate-20261219-144350/out/B05.md",
+   "duration_s": 1258.5,
+   "review": null
+  },
+  "B07": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B07",
+    "depends_on": [
+     "B03"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/p07-sitegate/app",
+    "timeout": 3600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: Build the whole homework for Track A (problem 07 SiteGate, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/a/PLATFORM.md. Problem: /workspace/inputs/a/PROBLEM.md.\nคุณรับผิดชอบบล็อก B07 (1 ใน 14 บล็อก): NGINX + 2 mock AI + docker compose\nรายละเอียดงาน: Mock mode rules are in PROBLEM.md and HOMEWORK-README.md (โหมดจำลอง, รูปแบบล็อก NGINX).\nไฟล์ผลที่ต้องเขียน: /workspace/plans/p07-sitegate/app/app/docker-compose.yml (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/p07-sitegate/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): docker compose (project app, port 3431) starts db, web, nginx, mock-ai-0, mock-ai-1; mock answers counts from the file name p{P}_nh{NH}_nm{NM}_nv{NV} per the problem's mock rules incl. fail2/poison; nginx log in the README pipe format; stopping one mock keeps service up\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/p07-sitegate/app/docs/DESIGN.md (ผลของ B03: System design (A3))\nเขียนไฟล์ทุกไฟล์ที่บล็อกนี้ต้องใช้ให้ครบ (ไฟล์หลักคือ app/docker-compose.yml) แต่ห้ามแก้หรือลบไฟล์ที่บล็อกอื่นเป็นเจ้าของ · รันและทดสอบของจริงใน container นี้ก่อนตอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B03"
+   ],
+   "planned": "cyolo1",
+   "error": "",
+   "ended": "2026-12-19T15:19:52+07:00",
+   "value": "เขียน `app/docker-compose.yml` พร้อม Dockerfile/server ของ mock และ NGINX config; ทดสอบ db, mock สองตัว และ NGINX ผ่านกติกา mock, รูปแบบล็อก และ failover แล้ว แต่ยังไม่ครบเกณฑ์ 5 services เพราะ `app/web/Dockerfile` ยังไม่มี",
+   "started": "2026-12-19T15:15:58+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "high",
+   "out": "/workspace/.agent-team/p07-sitegate-20261219-144350/out/B07.md",
+   "duration_s": 233.9,
+   "review": null
+  },
+  "B06": {
+   "status": "ok",
+   "spec": "gyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 4,
+   "spec_node": {
+    "id": "B06",
+    "depends_on": [
+     "B05"
+    ],
+    "difficulty": 4,
+    "cwd": "/workspace/plans/p07-sitegate/app",
+    "timeout": 5400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: Build the whole homework for Track A (problem 07 SiteGate, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/a/PLATFORM.md. Problem: /workspace/inputs/a/PROBLEM.md.\nคุณรับผิดชอบบล็อก B06 (1 ใน 14 บล็อก): Web UI pages + test ids\nรายละเอียดงาน: Clean, readable UI. Result cards show the image with detector-style boxes and the four counts P/NH/NM/NV.\nไฟล์ผลที่ต้องเขียน: /workspace/plans/p07-sitegate/app/app/web/app/results/page.tsx (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/p07-sitegate/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): pages login, submit, results (boxes drawn on the image), report + CSV, telemetry, compare; every data-testid of 'ข้อกำหนดของเว็บเพื่อการตรวจ'; build-stamp on every page; next build passes\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/p07-sitegate/app/app/web/lib/rules.ts (ผลของ B05: Web backend: DB, outbox, rules, dispatcher, APIs)\nเขียนไฟล์ทุกไฟล์ที่บล็อกนี้ต้องใช้ให้ครบ (ไฟล์หลักคือ app/web/app/results/page.tsx) แต่ห้ามแก้หรือลบไฟล์ที่บล็อกอื่นเป็นเจ้าของ · รันและทดสอบของจริงใน container นี้ก่อนตอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "gyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B05"
+   ],
+   "planned": "gyolo2",
+   "error": "",
+   "ended": "2026-12-19T15:51:27+07:00",
+   "value": "Running `npm test`, `tsc --noEmit`, and `next build` in `app/web`.\nBuilding and starting the `web` container via `docker compose up -d --build web`.\nRebuilding and starting `web` container with updated `Dockerfile` entrypoint (`server.js`).\nResetting the test database and running final `npm test` and `next build`.\nเขียนหน้าเว็บทั้งหมดพร้อม `build-stamp` และ `data-testid` ครบตามข้อกำหนดที่ [results/page.tsx](file:///workspace/plans/p07-sitegate/app/app/web/app/results/page.tsx) (ร่วมกับ [layout.tsx](file:///workspace/plans/p07-sitegate/app/app/web/app/layout.tsx), [login/page.tsx](file:///workspace/plans/p07-sitegate/app/app/web/app/login/page.tsx), [submit/page.tsx](file:///workspace/plans/p07-sitegate/app/app/web/app/submit/page.tsx), [report/page.tsx](file:///workspace/plans/p07-sitegate/app/app/web/app/report/page.tsx), [telemetry/page.tsx](file:///workspace/plans/p07-sitegate/app/app/web/app/telemetry/page.tsx), [compare/page.tsx](file:///workspace/plans/p07-sitegate/app/app/web/app/compare/page.tsx), [middleware.ts](file:///workspace/plans/p07-sitegate/app/app/web/middleware.ts), [Dockerfile](file:///workspace/plans/p07-sitegate/app/app/web/Dockerfile) และ route ภาพ/กรอบ `/api/items/[id]/image`, `/api/results-boxes`)\nผ่านเกณฑ์เสร็จครบถ้วน: `npm test` (6/6) และ `next build` ผ่าน รวมถึงทดสอบรันจริงด้วย Docker Compose (`http://127.0.0.1:3431`) และ Playwright ครบทั้ง login, submit, results พร้อมกรอบบนภาพ, override, report + CSV, telemetry และ compare",
+   "started": "2026-12-19T15:42:39+07:00",
+   "account": "gyolo2",
+   "model": "gemini-4-hydrogen-high",
+   "effort": "high",
+   "out": "/workspace/.agent-team/p07-sitegate-20261219-144350/out/B06.md",
+   "duration_s": 528.4,
+   "review": null
+  },
+  "B10": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": true,
+   "difficulty": 4,
+   "spec_node": {
+    "id": "B10",
+    "depends_on": [
+     "B06",
+     "B07",
+     "B09"
+    ],
+    "difficulty": 4,
+    "cwd": "/workspace/plans/p07-sitegate/app",
+    "timeout": 5400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: Build the whole homework for Track A (problem 07 SiteGate, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/a/PLATFORM.md. Problem: /workspace/inputs/a/PROBLEM.md.\nคุณรับผิดชอบบล็อก B10 (1 ใน 14 บล็อก): Loadgen, failover, Modal pipeline, GPU scenes\nรายละเอียดงาน: Read /workspace/inputs/a/PLATFORM.md carefully (Modal volumes, secrets, hidden eval only inside the container, never printed).\nไฟล์ผลที่ต้องเขียน: /workspace/plans/p07-sitegate/app/app/ai/modal_pipeline.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/p07-sitegate/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): app/ai/loadgen measures c1/c2/c3 and failover exactly per 'การวัด Serving'; app/ai/modal_pipeline.py runs setup->teardown in ONE A10G:2 container with recorder.py first; a local driver switches the web to AI_MODE=gpu and records gpu-e2e/gpu-load/gpu-failover GIFs; a --dry-run mode works without a GPU\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/p07-sitegate/app/app/web/app/results/page.tsx (ผลของ B06: Web UI pages + test ids)\n- /workspace/plans/p07-sitegate/app/app/docker-compose.yml (ผลของ B07: NGINX + 2 mock AI + docker compose)\n- /workspace/plans/p07-sitegate/app/app/ai/train/train.py (ผลของ B09: Train / eval / serve code)\nเขียนไฟล์ทุกไฟล์ที่บล็อกนี้ต้องใช้ให้ครบ (ไฟล์หลักคือ app/ai/modal_pipeline.py) แต่ห้ามแก้หรือลบไฟล์ที่บล็อกอื่นเป็นเจ้าของ · รันและทดสอบของจริงใน container นี้ก่อนตอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่\nรอบแก้ (รอบ 2 ของ B10) — ผลจาก smoke test บน Modal A10G:2 จริง (สำเนาโค้ดที่เทรนแค่ 3 epoch, ยิงโหลด 3 ระดับ, ให้ recorder push ไป git ภายใน container) พบบั๊กที่ทำให้รอบจริงล้มหรือได้ผลที่ใช้ไม่ได้ แก้ทุกข้อในโค้ดจริงที่ต้นเหตุ (แก้ไฟล์ของ B09 ได้เท่าที่จำเป็น) ห้ามเริ่ม GPU run:\n1. app/ai/modal_pipeline.py: Modal image สร้างไม่ได้ — `.run_commands(...)` (ดาวน์โหลด weights) ต้องอยู่ก่อน `.add_local_dir/.add_local_file` ทั้งหมด (Modal บังคับให้ add_local_* อยู่ท้ายสุด)\n2. app/ai/modal_pipeline.py: `PROJECT_ROOT = AI_ROOT.parents[1]` ระดับ module ทำให้ import ล้มใน container (ไฟล์อยู่ที่ /root/modal_pipeline.py, IndexError) — ทำให้ปลอดภัยเมื่อ parents ไม่พอ\n3. app/ai/modal_pipeline.py: `recorder_file` และ dry-run preflight ชี้ `/workspace/inputs/shared/t0_kit/recorder.py` ซึ่งไม่มีบนเครื่องที่สั่ง `modal run` (Mac) — อ่านจาก env `RECORDER_PY` แล้วค่าเริ่มต้นเป็น `/Users/admin/Documents/GitHub/05_Final_Homework_id15/team-workspace/inputs/shared/t0_kit/recorder.py`; ห้ามแก้เนื้อหา recorder.py\n4. app/ai/serve/server.py: `from __future__ import annotations` ทำให้ FastAPI resolve `UploadFile` (import ภายในฟังก์ชัน) ไม่ได้ → POST /v1/detect ตอบ 500 ทุกคำขอ (eval คุณภาพ 82/82 แถวเป็น error, load 211,329 คำขอ error 100%) — ลบบรรทัดนั้นหรือย้าย import ให้ resolve ได้ แล้วเพิ่มเทสต์ที่ยิง /v1/detect จริงผ่าน FastAPI TestClient ด้วยภาพจริง (ไม่ต้องใช้ GPU: ใช้ model stub หรือ yolo11n บน CPU)\n5. app/ai/modal_pipeline.py: pipeline ไม่หยุดเมื่อเซิร์ฟเวอร์ตอบ error ทั้งหมด — หลังเปิด services ก่อน eval ให้ยิงคำขอทดสอบ 1 ภาพผ่าน NGINX ต้องได้ 200 และมีฟิลด์ตามสัญญา API มิฉะนั้น raise ทันที; และหลัง eval ถ้า predictions มี status ≠ 200 เกิน 5% ให้ raise\nหลังแก้: `python3 app/ai/modal_pipeline.py --dry-run` ผ่าน, unit tests ผ่าน, เทสต์ใหม่ข้อ 4 ผ่าน; เขียนสรุปการแก้ต่อท้าย plan/INTEGRATION.md หัวข้อ \"B10 round 2 (smoke-test fixes)\"\n\nรอบแก้ (รอบ 6 ของ B10) — ผู้สอบรัน gpu_scenes.py บน Mac กับ hidden zip จริงและ mock AI: ส่ง 10 รายการแรกของ ORDER ผ่านเว็บสำเร็จ สถานะ OK ครบ 10 บันทึก web_observations.json ได้ แต่ล้มที่ `_save_gif`: \"E2E GIF needs at least ten distinct frames and ten seconds of playback\" ทั้งที่ GIF ที่ได้มี 11 เฟรม 11.9 วินาที (PIL รวมเฟรมซ้ำ → 3 เฟรมสุดท้ายเป็น 2100ms) แต่โค้ดเรียก `min_frames=15`\nแก้ (ห้ามเริ่ม GPU run):\n1. เกณฑ์ที่ตั้งไว้คือ ≥10 เฟรมที่ต่างกันและ ≥10 วินาที — ให้ค่าที่ตรวจตรงกับข้อความ (เช่น min_frames=10) หรือเก็บเฟรมให้ต่างกันจริงมากพอ\n2. ความผิดพลาดของการเก็บหลักฐาน (ความยาว/ขนาด GIF, รายงาน) ต้องไม่ทำให้ไดรเวอร์หยุดกลางทางระหว่าง GPU run จริง: บันทึก warning + เก็บไฟล์ที่ได้ แล้วทำฉากถัดไป (load, failover) และ ack ตามปกติต่อ — หยุดเฉพาะเมื่อ GPU pipeline ล้มจริง\nหลังแก้: unit tests ผ่าน + เทสต์ใหม่ (GIF ที่มีเฟรมซ้ำ 11 เฟรม/11.9s ต้องผ่าน; _save_gif ล้มแล้วฉากถัดไปยังทำงาน); สรุปต่อท้าย plan/INTEGRATION.md หัวข้อ \"B10 round 6 (GIF check + non-fatal evidence errors)\"\n",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B06",
+    "B07",
+    "B09"
+   ],
+   "planned": "cyolo2",
+   "error": "",
+   "ended": "2026-12-20T00:52:47+07:00",
+   "value": "แก้ `app/ai/loadgen/gpu_scenes.py`, เพิ่มเทสต์ใน `app/ai/tests/test_gpu_scenes.py` และสรุปใน `plan/INTEGRATION.md`; unit tests ผ่าน 10/10, dry-run และ py_compile ผ่าน โดยไม่เริ่ม GPU run.",
+   "started": "2026-12-20T00:46:46+07:00",
+   "account": "cyolo2",
+   "model": "gpt-6-luna",
+   "effort": "xhigh",
+   "out": "/workspace/.agent-team/p07-sitegate-20261219-144350/out/B10.md",
+   "duration_s": 361.1,
+   "review": null
+  },
+  "B11": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B11",
+    "depends_on": [
+     "B06",
+     "B07"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/p07-sitegate/app",
+    "timeout": 3600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: Build the whole homework for Track A (problem 07 SiteGate, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/a/PLATFORM.md. Problem: /workspace/inputs/a/PROBLEM.md.\nคุณรับผิดชอบบล็อก B11 (1 ใน 14 บล็อก): Charters, exploration, Test Plan (D1 D2)\nรายละเอียดงาน: Start the stack with docker compose and explore it with Playwright.\nไฟล์ผลที่ต้องเขียน: /workspace/plans/p07-sitegate/app/test/TEST-PLAN.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/p07-sitegate/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): >=4 charters explored on the running mock web (test/CHARTERS.md, test/EXPLORATION.md); TEST-PLAN.md has >=30 TC-… incl. every minimum test case of PROBLEM.md, every FR and BR covered, numeric exit criteria, traceability table\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/p07-sitegate/app/app/web/app/results/page.tsx (ผลของ B06: Web UI pages + test ids)\n- /workspace/plans/p07-sitegate/app/app/docker-compose.yml (ผลของ B07: NGINX + 2 mock AI + docker compose)\nเขียนไฟล์ทุกไฟล์ที่บล็อกนี้ต้องใช้ให้ครบ (ไฟล์หลักคือ test/TEST-PLAN.md) แต่ห้ามแก้หรือลบไฟล์ที่บล็อกอื่นเป็นเจ้าของ · รันและทดสอบของจริงใน container นี้ก่อนตอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B06",
+    "B07"
+   ],
+   "planned": "cyolo1",
+   "error": "",
+   "ended": "2026-12-19T15:57:18+07:00",
+   "value": "เขียน [CHARTERS.md](/workspace/plans/p07-sitegate/app/test/CHARTERS.md), [EXPLORATION.md](/workspace/plans/p07-sitegate/app/test/EXPLORATION.md) และ [TEST-PLAN.md](/workspace/plans/p07-sitegate/app/test/TEST-PLAN.md); สำรวจ 4 charters บน stack จริง และ test plan มี 68 TC IDs, minimum 18/18 พร้อม traceability ครบ 17 FR และ 12 BR — ผ่านเกณฑ์ B11",
+   "started": "2026-12-19T15:51:28+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "high",
+   "out": "/workspace/.agent-team/p07-sitegate-20261219-144350/out/B11.md",
+   "duration_s": 350.2,
+   "review": null
+  },
+  "B12": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "review",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B12",
+    "depends_on": [
+     "B11"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/p07-sitegate/app",
+    "timeout": 3600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: Build the whole homework for Track A (problem 07 SiteGate, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/a/PLATFORM.md. Problem: /workspace/inputs/a/PROBLEM.md.\nคุณรับผิดชอบบล็อก B12 (1 ใน 14 บล็อก): Cross-vendor Test Plan review (D3)\nรายละเอียดงาน: Step D3.\nไฟล์ผลที่ต้องเขียน: /workspace/plans/p07-sitegate/app/test/PLAN-REVIEW.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/p07-sitegate/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): the reviewer is a different vendor than the Test Plan author; every high-severity finding has its fix applied in TEST-PLAN.md and recorded in PLAN-REVIEW.md with account and CLI of both sides\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/p07-sitegate/app/test/TEST-PLAN.md (ผลของ B11: Charters, exploration, Test Plan (D1 D2))\nเขียนไฟล์ทุกไฟล์ที่บล็อกนี้ต้องใช้ให้ครบ (ไฟล์หลักคือ test/PLAN-REVIEW.md) แต่ห้ามแก้หรือลบไฟล์ที่บล็อกอื่นเป็นเจ้าของ · รันและทดสอบของจริงใน container นี้ก่อนตอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "type": "review",
+    "worker": "cyolo1",
+    "reviewer": "gyolo",
+    "criteria": "the reviewer is a different vendor than the Test Plan author; every high-severity finding has its fix applied in TEST-PLAN.md and recorded in PLAN-REVIEW.md with account and CLI of both sides · ไฟล์ /workspace/plans/p07-sitegate/app/test/PLAN-REVIEW.md มีอยู่จริงและตรงโจทย์ (เปิดไฟล์ตรวจเอง)",
+    "max_rounds": 2,
+    "review_difficulty": 3,
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [
+    "B11"
+   ],
+   "error": "",
+   "ended": "2026-12-19T17:00:36+07:00",
+   "value": "เขียน [test/PLAN-REVIEW.md](/workspace/plans/p07-sitegate/app/test/PLAN-REVIEW.md) และยืนยันว่าเกณฑ์ cross-vendor ผ่าน; H1 ถูกแก้ใน `TEST-PLAN.md` แล้ว และ smoke check ผ่าน",
+   "started": "2026-12-19T16:55:34+07:00",
+   "account": "gyolo1",
+   "model": "gemini-4-hydrogen-medium",
+   "effort": "medium",
+   "out": "/workspace/.agent-team/p07-sitegate-20261219-144350/out/B12.md",
+   "duration_s": 302.2,
+   "review": "APPROVED รอบ 2 โดย gyolo1",
+   "rounds": 2
+  },
+  "B13": {
+   "status": "ok",
+   "spec": "gyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 4,
+   "spec_node": {
+    "id": "B13",
+    "depends_on": [
+     "B12"
+    ],
+    "difficulty": 4,
+    "cwd": "/workspace/plans/p07-sitegate/app",
+    "timeout": 5400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: Build the whole homework for Track A (problem 07 SiteGate, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/a/PLATFORM.md. Problem: /workspace/inputs/a/PROBLEM.md.\nคุณรับผิดชอบบล็อก B13 (1 ใน 14 บล็อก): Playwright E2E + GIFs + bug hunt (D4 D5)\nรายละเอียดงาน: Test images: real photos from the dataset (CC BY 4.0) whose labels match the counts in the file name.\nไฟล์ผลที่ต้องเขียน: /workspace/plans/p07-sitegate/app/test/TEST-REPORT.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/p07-sitegate/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): test/e2e runs every TC in mock mode with one GIF each in evidence/gif (10 fps, 960 px, <=3 MB, <=20 s) using real dataset photos; TEST-REPORT.md has per-TC results with failures classified web/plan/script; BUG-HUNT.md from a BUG_MODE=1 run\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/p07-sitegate/app/test/PLAN-REVIEW.md (ผลของ B12: Cross-vendor Test Plan review (D3))\nเขียนไฟล์ทุกไฟล์ที่บล็อกนี้ต้องใช้ให้ครบ (ไฟล์หลักคือ test/TEST-REPORT.md) แต่ห้ามแก้หรือลบไฟล์ที่บล็อกอื่นเป็นเจ้าของ · รันและทดสอบของจริงใน container นี้ก่อนตอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B12"
+   ],
+   "planned": null,
+   "error": "",
+   "ended": "2026-12-19T20:36:40+07:00",
+   "value": "เขียน `test/TEST-REPORT.md`, `test/BUG-HUNT.md`, ชุดทดสอบ `test/e2e/`, หลักฐานใน `test/evidence/` และ GIF 68 ไฟล์ใน `evidence/gif/` แล้ว ครบเกณฑ์ done ทั้ง 3 ข้อ: รัน acceptance (mock) ครบ 68/68 TC ผ่าน 62 ไม่ผ่าน 6 (เว็บผิด 2 · แผนผิด 4 · สคริปต์ผิด 0) GIF ทุกไฟล์ 960 px, 10 fps, ≤2.0 MB, ≤19.5 s และใช้ภาพจริงจากชุดข้อมูล ส่วน BUG_MODE=1 จับบั๊กได้ 3/3\nแต่ตามเกณฑ์ TEST-PLAN §3 งานยัง**ส่งไม่ได้** เพราะ TC-FR13-01 (P0) ไม่ผ่านจาก DEF-01",
+   "started": "2026-12-19T19:15:26+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "xhigh",
+   "out": "/workspace/.agent-team/p07-sitegate-20261219-144350/out/B13.md",
+   "duration_s": 4874.0,
+   "review": null
+  },
+  "B14": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": true,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B14",
+    "depends_on": [
+     "B10",
+     "B13"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/p07-sitegate/app",
+    "timeout": 5400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: Build the whole homework for Track A (problem 07 SiteGate, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/a/PLATFORM.md. Problem: /workspace/inputs/a/PROBLEM.md.\nคุณรับผิดชอบบล็อก B14 (1 ใน 14 บล็อก): Integrate + full test run\nรายละเอียดงาน: You may fix files of other blocks. Do not start any GPU run.\nไฟล์ผลที่ต้องเขียน: /workspace/plans/p07-sitegate/app/plan/INTEGRATION.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/p07-sitegate/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): docker compose up from a clean checkout works, unit tests and the full E2E suite pass, modal_pipeline --dry-run passes; INTEGRATION.md lists what was fixed\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/p07-sitegate/app/app/ai/modal_pipeline.py (ผลของ B10: Loadgen, failover, Modal pipeline, GPU scenes)\n- /workspace/plans/p07-sitegate/app/test/TEST-REPORT.md (ผลของ B13: Playwright E2E + GIFs + bug hunt (D4 D5))\nบล็อกนี้เป็นบล็อกรวมระบบ/ทดสอบสุดท้าย (รันคนเดียว) แก้ไฟล์ของบล็อกอื่นได้เท่าที่จำเป็นเพื่อรวมและทดสอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่\nรอบแก้ (รอบ 2) — รอบแรกของบล็อกนี้ไม่ผ่านเกณฑ์เสร็จตามที่ plan/INTEGRATION.md บันทึกไว้ (E2E 47/68):\n1. พอร์ตไม่ตรงกัน: harness ใช้ BASE_URL หนึ่งค่า แต่ TC-BOOT-01 สั่ง compose restart ด้วย WEB_PORT/NGINX_PORT อีกชุด (test/e2e/lib/env.ts) ให้ทุกส่วนอ่านพอร์ตจากแหล่งเดียวกัน (env) แล้วรัน E2E ทั้งชุดใหม่จริงบนชุดพอร์ตเดียว ถ้าพอร์ตเริ่มต้นถูกใช้อยู่ในเครื่องนี้ ให้ override ผ่าน env ชุดเดียวกันทั้ง harness และ compose\n2. แก้ข้อที่ E2E ล้มจริงหลังพอร์ตตรงกันที่ต้นเหตุ (ยกเว้นบั๊กลับในโหมด BUG_MODE=1 ตาม docs/BUGS-SECRET.md ห้ามเปิดเผยหรือลบ)\n3. ทดสอบซ้ำเรื่อง reset ขณะ worker ทำงาน 40 ครั้งติดกันหลังแก้ลำดับ lock (DEF-01)\n4. อัปเดต test/TEST-REPORT.md และ plan/INTEGRATION.md ด้วยผลจริง (จำนวน PASS/FAIL/BLOCKED) ห้ามอ้างว่าผ่านถ้าไม่ได้รันจริง เทสต์ที่ต้องใช้ผลจาก GPU จริงให้ระบุเป็น BLOCKED พร้อมเหตุผล\n",
+    "account": "yolo2",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B10",
+    "B13"
+   ],
+   "planned": "yolo2",
+   "error": "",
+   "ended": "2026-12-19T21:14:47+07:00",
+   "value": "I wrote `/workspace/plans/p07-sitegate/app/plan/INTEGRATION.md` (what was fixed and the results) and updated `test/TEST-REPORT.md`. All done criteria passed on real runs: final E2E 68/68 run, PASS 64, FAIL 0, BLOCKED 4 (P0 49/49). The 4 BLOCKED tests need `results/` from a real Modal GPU run, which was not started. Unit tests passed 6/6, `modal_pipeline --dry-run` passed, and `docker compose up` from a clean copy with `cp .env.example .env` reached health in 29 s. Reset while workers run passed 40/40.",
+   "started": "2026-12-19T20:47:05+07:00",
+   "account": "yolo2",
+   "model": "opus",
+   "effort": "high",
+   "out": "/workspace/.agent-team/p07-sitegate-20261219-144350/out/B14.md",
+   "duration_s": 1662.6,
+   "review": null
+  }
+ },
+ "accounts": {
+  "gyolo1": {
+   "check": "limit",
+   "check_detail": "Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 19h41m11s.",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "gyolo1",
+    "as_of": "2026-12-19T16:55:28+07:00",
+    "source": "/usage (remaining → used)",
+    "session_pct": 0,
+    "session_resets": "2026-12-19 21:23",
+    "week_pct": 99,
+    "week_resets": "2026-12-20 20:21",
+    "groups": {
+     "Gemini Models": {
+      "week": {
+       "remaining_pct": 1,
+       "used_pct": 99,
+       "resets": "2026-12-20 20:21"
+      },
+      "session": {
+       "remaining_pct": 100,
+       "used_pct": 0,
+       "resets": "2026-12-19 21:23"
+      }
+     },
+     "Claude and GPT models": {
+      "week": {
+       "remaining_pct": 50,
+       "used_pct": 50,
+       "resets": "2026-12-23 22:34"
+      },
+      "session": {
+       "remaining_pct": 100,
+       "used_pct": 0,
+       "resets": "1970-01-01 07:00"
+      }
+     }
+    },
+    "week_other": {
+     "Claude and GPT models": 50
+    }
+   },
+   "stop_reason": null,
+   "unusable": "โควตาหมด"
+  },
+  "yolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 2.1s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo1",
+    "as_of": "2026-12-20T00:46:43+07:00",
+    "source": "/usage",
+    "session_pct": 0,
+    "session_resets": "",
+    "week_pct": 39,
+    "week_resets": ""
+   },
+   "unusable": null,
+   "stop_reason": null
+  },
+  "yolo2": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 2.5s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo2",
+    "as_of": "2026-12-20T00:46:44+07:00",
+    "source": "/usage",
+    "session_pct": 3,
+    "session_resets": "",
+    "week_pct": 24,
+    "week_resets": ""
+   },
+   "stop_reason": null,
+   "unusable": null
+  },
+  "cyolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 3.0s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "cyolo1",
+    "source": "sessions rollout",
+    "as_of": "2026-12-19T16:52:43+07:00",
+    "primary": {
+     "used_percent": 69.0,
+     "window_minutes": 43200,
+     "resets": "2027-01-18 15:01"
+    },
+    "week_pct": 69,
+    "plan": "free"
+   },
+   "unusable": null,
+   "stop_reason": null
+  },
+  "gyolo2": {
+   "check": "limit",
+   "stopped": false,
+   "unusable": "โควตาหมด",
+   "stop_reason": null,
+   "role": "ลูกทีม",
+   "check_detail": "Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 158h43m59s.",
+   "quota": {
+    "account": "gyolo2",
+    "as_of": "2026-12-19T16:55:32+07:00",
+    "source": "/usage (remaining → used)",
+    "week_pct": 100,
+    "week_resets": "2026-12-26 15:24",
+    "groups": {
+     "Gemini Models": {
+      "week": {
+       "remaining_pct": 0,
+       "used_pct": 100,
+       "resets": "2026-12-26 15:24"
+      }
+     }
+    },
+    "week_other": {}
+   }
+  },
+  "cyolo2": {
+   "check": "ready",
+   "stopped": false,
+   "unusable": null,
+   "stop_reason": null,
+   "role": "ลูกทีม",
+   "check_detail": "ตอบ OK ใน 2.7s",
+   "quota": {
+    "account": "cyolo2",
+    "source": "sessions rollout",
+    "as_of": null,
+    "note": "ไม่มีข้อมูล (ยังไม่มี rollout ที่ไม่ใช่ ephemeral) ใช้ quota --refresh"
+   }
+  }
+ },
+ "running": [],
+ "switches": [
+  {
+   "node": "B07",
+   "from": "yolo2",
+   "to": "yolo1",
+   "reason": "บัญชี yolo2 หยุดรับงาน: โควตา 80% ≥ เกณฑ์ 80%",
+   "ts": "2026-12-19T15:02:29+07:00"
+  },
+  {
+   "node": "B12#r1",
+   "from": "gyolo2",
+   "to": "gyolo1",
+   "reason": "gyolo2 ล้มเพราะ limit",
+   "ts": "2026-12-19T16:58:50+07:00"
+  },
+  {
+   "node": "B13",
+   "from": "gyolo1",
+   "to": null,
+   "reason": "gyolo1 ล้มเพราะ limit",
+   "ts": "2026-12-19T17:05:08+07:00"
+  }
+ ],
+ "lead_history": [],
+ "events": [
+  {
+   "account": "yolo2",
+   "reason": "โควตา 80% ≥ เกณฑ์ 80%",
+   "ts": "2026-12-19T15:02:29+07:00",
+   "event": "worker_stop"
+  },
+  {
+   "node": "B07",
+   "to": "yolo1",
+   "reason": "บัญชี yolo2 หยุดรับงาน: โควตา 80% ≥ เกณฑ์ 80%",
+   "from": "yolo2",
+   "ts": "2026-12-19T15:02:29+07:00",
+   "event": "worker_switch"
+  },
+  {
+   "node": "B12#r1",
+   "to": "gyolo1",
+   "reason": "gyolo2 ล้มเพราะ limit",
+   "from": "gyolo2",
+   "ts": "2026-12-19T16:58:50+07:00",
+   "event": "worker_switch"
+  },
+  {
+   "node": "B13",
+   "to": null,
+   "reason": "gyolo1 ล้มเพราะ limit",
+   "from": "gyolo1",
+   "ts": "2026-12-19T17:05:08+07:00",
+   "event": "worker_switch"
+  }
+ ],
+ "leader": {},
+ "final": null,
+ "pool": [
+  "gyolo1",
+  "yolo1",
+  "yolo2",
+  "cyolo1",
+  "gyolo2",
+  "cyolo2"
+ ]
+}

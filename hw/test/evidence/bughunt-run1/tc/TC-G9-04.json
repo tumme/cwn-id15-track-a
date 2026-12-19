@@ -1,0 +1,43 @@
+{
+ "id": "TC-G9-04",
+ "title": "half-up rounding: 1/16 -> 6.3, 62/69 -> 89.9",
+ "mode": "bughunt",
+ "status": "passed",
+ "error": null,
+ "duration_s": 8.8,
+ "finished_utc": "2026-12-19T13:06:56.271Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "1 OK / 16: rate/alert",
+   "actual": [
+    "16",
+    "6.3",
+    "red"
+   ],
+   "expected": [
+    "16",
+    "6.3",
+    "red"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "62 OK / 69: rate/alert",
+   "actual": [
+    "69",
+    "89.9",
+    "red"
+   ],
+   "expected": [
+    "69",
+    "89.9",
+    "red"
+   ]
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "error": "not kept (bug-hunt run, test passed)"
+ }
+}

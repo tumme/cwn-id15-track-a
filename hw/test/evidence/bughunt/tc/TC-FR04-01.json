@@ -1,0 +1,160 @@
+{
+ "id": "TC-FR04-01",
+ "title": "dispatcher: pause/resume, one request per attempt, seq on first pick, proxy headers stored",
+ "mode": "bughunt",
+ "status": "passed",
+ "error": null,
+ "duration_s": 10.3,
+ "finished_utc": "2026-12-19T13:16:52.749Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "paused: all QUEUED, no seq, 0 attempts",
+   "actual": [
+    [
+     "QUEUED",
+     null,
+     0
+    ],
+    [
+     "QUEUED",
+     null,
+     0
+    ],
+    [
+     "QUEUED",
+     null,
+     0
+    ],
+    [
+     "QUEUED",
+     null,
+     0
+    ],
+    [
+     "QUEUED",
+     null,
+     0
+    ]
+   ],
+   "expected": [
+    [
+     "QUEUED",
+     null,
+     0
+    ],
+    [
+     "QUEUED",
+     null,
+     0
+    ],
+    [
+     "QUEUED",
+     null,
+     0
+    ],
+    [
+     "QUEUED",
+     null,
+     0
+    ],
+    [
+     "QUEUED",
+     null,
+     0
+    ]
+   ]
+  },
+  {
+   "ok": true,
+   "label": "seq = 1..5 unique",
+   "actual": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "expected": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "ok": true,
+   "label": "urgent picked first (seq 1,2)",
+   "actual": true,
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "one attempt row per item",
+   "actual": 5,
+   "expected": 5
+  },
+  {
+   "ok": true,
+   "label": "row request_id + upstream found in nginx_access.log",
+   "actual": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "expected": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "ok": true,
+   "label": "new access-log lines = requests sent",
+   "actual": 5,
+   "expected": 5
+  }
+ ],
+ "notes": {
+  "items": [
+   [
+    "p3_nh0_nm0_nv0_f4u02.jpg",
+    2,
+    "172.20.0.4:8201",
+    "24421547480476f2c1f5c85a9b9ff29c"
+   ],
+   [
+    "p3_nh0_nm0_nv0_f4u01.jpg",
+    1,
+    "172.20.0.3:8101",
+    "e8d1eadb2ab1dc7536cb3c13c22fe5ac"
+   ],
+   [
+    "p3_nh0_nm0_nv0_f4n03.jpg",
+    5,
+    "172.20.0.3:8101",
+    "ec74ef44c569651ae3c2f1664c1febb4"
+   ],
+   [
+    "p3_nh0_nm0_nv0_f4n02.jpg",
+    4,
+    "172.20.0.4:8201",
+    "2d605e530d2b788e3a70e22f8dd4f9b4"
+   ],
+   [
+    "p3_nh0_nm0_nv0_f4n01.jpg",
+    3,
+    "172.20.0.4:8201",
+    "81d4fc15e54110c5feab032949b911b5"
+   ]
+  ]
+ },
+ "gif": {
+  "error": "not kept (bug-hunt run, test passed)"
+ }
+}

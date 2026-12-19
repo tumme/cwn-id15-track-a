@@ -1,0 +1,84 @@
+{
+ "id": "TC-G12-02",
+ "title": "admin1 cannot submit / see results / report; staff1 cannot open telemetry / report",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 5,
+ "finished_utc": "2026-12-19T14:08:23.383Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "admin1 /submit denied (redirect /login or 403)",
+   "actual": "/login HTTP 200",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "admin1 /results denied (redirect /login or 403)",
+   "actual": "/login HTTP 200",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "admin1 /report denied (redirect /login or 403)",
+   "actual": "/login HTTP 200",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "admin1 POST /api/batches",
+   "actual": 403,
+   "expected": 403
+  },
+  {
+   "ok": true,
+   "label": "admin1 GET /api/items",
+   "actual": 403,
+   "expected": 403
+  },
+  {
+   "ok": true,
+   "label": "admin1 GET /api/report",
+   "actual": 403,
+   "expected": 403
+  },
+  {
+   "ok": true,
+   "label": "staff1 /telemetry denied (redirect /login or 403)",
+   "actual": "/login HTTP 200",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "staff1 /report denied (redirect /login or 403)",
+   "actual": "/login HTTP 200",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "staff1 GET /api/telemetry",
+   "actual": 403,
+   "expected": 403
+  },
+  {
+   "ok": true,
+   "label": "items after denied calls",
+   "actual": 0,
+   "expected": 0
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "file": "evidence/gif/TC-G12-02.gif",
+  "bytes": 235986,
+  "frames": 45,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 4.5,
+  "real_seconds": 4.4,
+  "speedup": 1,
+  "colors": 256
+ }
+}

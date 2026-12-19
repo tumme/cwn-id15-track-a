@@ -1,0 +1,39 @@
+{
+ "id": "TC-AUTH-02",
+ "title": "wrong password: login-error, no session",
+ "mode": "bughunt",
+ "status": "passed",
+ "error": null,
+ "duration_s": 1.7,
+ "finished_utc": "2026-12-19T13:00:50.071Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "login-error visible",
+   "actual": "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "still on /login",
+   "actual": "/login",
+   "expected": "/login"
+  },
+  {
+   "ok": true,
+   "label": "no session cookie",
+   "actual": null,
+   "expected": null
+  },
+  {
+   "ok": true,
+   "label": "/submit redirects to /login",
+   "actual": "/login",
+   "expected": "/login"
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "error": "not kept (bug-hunt run, test passed)"
+ }
+}

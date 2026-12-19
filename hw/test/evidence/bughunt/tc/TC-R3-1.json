@@ -1,0 +1,71 @@
+{
+ "id": "TC-R3-1",
+ "title": "R3 P=4 NV=1 (25%) -> WARN",
+ "mode": "bughunt",
+ "status": "passed",
+ "error": null,
+ "duration_s": 3.8,
+ "finished_utc": "2026-12-19T13:12:32.031Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "photo labels = name (P4 NH0 NM0 NV1)",
+   "actual": [
+    4,
+    0,
+    0,
+    1
+   ],
+   "expected": [
+    4,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "ok": true,
+   "label": "batch accepted",
+   "actual": "",
+   "expected": ""
+  },
+  {
+   "ok": true,
+   "label": "p4_nh0_nm0_nv1_r3a.jpg data-status",
+   "actual": "WARN",
+   "expected": "WARN"
+  },
+  {
+   "ok": true,
+   "label": "data-attempts",
+   "actual": "1",
+   "expected": "1"
+  }
+ ],
+ "notes": {
+  "upload": "p4_nh0_nm0_nv1_r3a.jpg",
+  "photo_labels": {
+   "P": 4,
+   "NH": 0,
+   "NM": 0,
+   "NV": 1,
+   "mosaic": true,
+   "tiles": 3,
+   "sources": [
+    "youtube-57_jpg.rf.dd8863683da760bba00bc92997695e8e.jpg",
+    "youtube-60_jpg.rf.187d266bb3e340c211ffb97287f9fb59.jpg",
+    "image_31_jpg.rf.2b8384c414c07e60d51e211b2622952e.jpg",
+    "construction-3-_mp4-162_jpg.rf.e3180cdfdc523757f85adfc8611b3ff1.jpg"
+   ]
+  },
+  "row": {
+   "data-status": "WARN",
+   "data-attempts": "1",
+   "data-unit": "U1",
+   "data-urgent": "false"
+  }
+ },
+ "gif": {
+  "error": "not kept (bug-hunt run, test passed)"
+ }
+}

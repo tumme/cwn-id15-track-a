@@ -1,0 +1,69 @@
+{
+ "id": "TC-R4-2",
+ "title": "R4 P=1 -> OK",
+ "mode": "bughunt",
+ "status": "passed",
+ "error": null,
+ "duration_s": 3.8,
+ "finished_utc": "2026-12-19T13:01:36.637Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "photo labels = name (P1 NH0 NM0 NV0)",
+   "actual": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "ok": true,
+   "label": "batch accepted",
+   "actual": "",
+   "expected": ""
+  },
+  {
+   "ok": true,
+   "label": "p1_nh0_nm0_nv0_r4b.jpg data-status",
+   "actual": "OK",
+   "expected": "OK"
+  },
+  {
+   "ok": true,
+   "label": "data-attempts",
+   "actual": "1",
+   "expected": "1"
+  }
+ ],
+ "notes": {
+  "upload": "p1_nh0_nm0_nv0_r4b.jpg",
+  "photo_labels": {
+   "P": 1,
+   "NH": 0,
+   "NM": 0,
+   "NV": 0,
+   "mosaic": false,
+   "tiles": 1,
+   "sources": [
+    "image_31_jpg.rf.2b8384c414c07e60d51e211b2622952e.jpg"
+   ]
+  },
+  "reset_503_retries": 1,
+  "row": {
+   "data-status": "OK",
+   "data-attempts": "1",
+   "data-unit": "U1",
+   "data-urgent": "false"
+  }
+ },
+ "gif": {
+  "error": "not kept (bug-hunt run, test passed)"
+ }
+}

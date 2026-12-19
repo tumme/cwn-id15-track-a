@@ -1,0 +1,55 @@
+{
+ "id": "TC-G9-03",
+ "title": "U2 D=0 -> NA none; D=1 (1 OK) -> 100.0; D=2 (1 OK 1 WARN) -> 50.0",
+ "mode": "bughunt",
+ "status": "passed",
+ "error": null,
+ "duration_s": 6.7,
+ "finished_utc": "2026-12-19T13:18:02.681Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "INVALID + ERROR only: total/rate/alert",
+   "actual": [
+    "2",
+    "NA",
+    "none"
+   ],
+   "expected": [
+    "2",
+    "NA",
+    "none"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "D=1, 1 OK: rate/alert",
+   "actual": [
+    "100.0",
+    "none"
+   ],
+   "expected": [
+    "100.0",
+    "none"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "D=2, 1 OK + 1 WARN: total/rate/alert",
+   "actual": [
+    "4",
+    "50.0",
+    "red"
+   ],
+   "expected": [
+    "4",
+    "50.0",
+    "red"
+   ]
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "error": "not kept (bug-hunt run, test passed)"
+ }
+}

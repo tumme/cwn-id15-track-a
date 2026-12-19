@@ -1,0 +1,77 @@
+{
+ "id": "TC-R4-3",
+ "title": "R4 P=2 -> OK",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 4.3,
+ "finished_utc": "2026-12-19T14:03:47.669Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "photo labels = name (P2 NH0 NM0 NV0)",
+   "actual": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    2,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "ok": true,
+   "label": "batch accepted",
+   "actual": "",
+   "expected": ""
+  },
+  {
+   "ok": true,
+   "label": "p2_nh0_nm0_nv0_r4c.jpg data-status",
+   "actual": "OK",
+   "expected": "OK"
+  },
+  {
+   "ok": true,
+   "label": "data-attempts",
+   "actual": "1",
+   "expected": "1"
+  }
+ ],
+ "notes": {
+  "upload": "p2_nh0_nm0_nv0_r4c.jpg",
+  "photo_labels": {
+   "P": 2,
+   "NH": 0,
+   "NM": 0,
+   "NV": 0,
+   "mosaic": false,
+   "tiles": 1,
+   "sources": [
+    "youtube-60_jpg.rf.187d266bb3e340c211ffb97287f9fb59.jpg"
+   ]
+  },
+  "row": {
+   "data-status": "OK",
+   "data-attempts": "1",
+   "data-unit": "U1",
+   "data-urgent": "false"
+  }
+ },
+ "gif": {
+  "file": "evidence/gif/TC-R4-3.gif",
+  "bytes": 384625,
+  "frames": 38,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 3.8,
+  "real_seconds": 3.8,
+  "speedup": 1,
+  "colors": 256
+ }
+}

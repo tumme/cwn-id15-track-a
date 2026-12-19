@@ -1,0 +1,30 @@
+{
+ "id": "TC-G6-03",
+ "title": "P=200: urgent batch of 5 is still accepted",
+ "mode": "bughunt",
+ "status": "failed",
+ "error": "Error: urgent 5 at P=200 accepted\n\nexpect(received).toEqual(expected) // deep equality\n\nExpected: \"\"\nReceived: \"งานด่วนส่งได้ไม่เกิน 5 ภาพต่อชุด\"",
+ "duration_s": 3.6,
+ "finished_utc": "2026-12-19T13:05:29.187Z",
+ "checks": [
+  {
+   "ok": false,
+   "label": "urgent 5 at P=200 accepted",
+   "actual": "งานด่วนส่งได้ไม่เกิน 5 ภาพต่อชุด",
+   "expected": ""
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "file": "test/evidence/bughunt/gif/TC-G6-03.gif",
+  "bytes": 242455,
+  "frames": 30,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 3,
+  "real_seconds": 3,
+  "speedup": 1,
+  "colors": 256
+ }
+}

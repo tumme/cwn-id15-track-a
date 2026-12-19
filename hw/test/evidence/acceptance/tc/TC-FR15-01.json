@@ -1,0 +1,45 @@
+{
+ "id": "TC-FR15-01",
+ "title": "training audit: seed, split, epochs, baseline after epoch 3, no Test set",
+ "mode": "acceptance",
+ "status": "blocked",
+ "blocked_reason": "needs results of the real Modal GPU run; missing: results/train/split.json, results/train/train-config.json, results/train/train-log.csv, results/train/val-log.csv, results/train/model-card.json, results/train/data.yaml",
+ "error": null,
+ "duration_s": 2.6,
+ "finished_utc": "2026-12-19T14:11:33.629Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "code: SEED = int(sha256(nonce)[:8], 16) = 2404432068",
+   "actual": "2404432068",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "code: Test split removed from training YAML",
+   "actual": "train.py",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "code: baseline.pt copied when trainer.epoch == 2 (end of epoch 3)",
+   "actual": "sitegate_trainer.py",
+   "expected": true
+  }
+ ],
+ "notes": {
+  "blocked": "needs results of the real Modal GPU run; missing: results/train/split.json, results/train/train-config.json, results/train/train-log.csv, results/train/val-log.csv, results/train/model-card.json, results/train/data.yaml"
+ },
+ "gif": {
+  "file": "evidence/gif/TC-FR15-01.gif",
+  "bytes": 208035,
+  "frames": 22,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 2.2,
+  "real_seconds": 2.1,
+  "speedup": 1,
+  "colors": 256
+ }
+}

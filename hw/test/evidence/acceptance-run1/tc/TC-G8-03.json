@@ -1,0 +1,60 @@
+{
+ "id": "TC-G8-03",
+ "title": "staff1 / admin1 cannot override (403, no button, no audit)",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 3.8,
+ "finished_utc": "2026-12-19T12:53:31.858Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "staff1 sees no override-open",
+   "actual": 0,
+   "expected": 0
+  },
+  {
+   "ok": true,
+   "label": "staff1 POST override -> 403",
+   "actual": 403,
+   "expected": 403
+  },
+  {
+   "ok": true,
+   "label": "admin1 POST override -> 403",
+   "actual": 403,
+   "expected": 403
+  },
+  {
+   "ok": true,
+   "label": "status unchanged",
+   "actual": "WARN",
+   "expected": "WARN"
+  },
+  {
+   "ok": true,
+   "label": "audit rows",
+   "actual": 0,
+   "expected": 0
+  },
+  {
+   "ok": true,
+   "label": "admin1 /results -> /login",
+   "actual": "/login",
+   "expected": "/login"
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "file": "evidence/gif/TC-G8-03.gif",
+  "bytes": 399206,
+  "frames": 32,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 3.2,
+  "real_seconds": 3.1,
+  "speedup": 1,
+  "colors": 256
+ }
+}

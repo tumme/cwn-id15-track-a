@@ -1,0 +1,42 @@
+{
+ "id": "TC-G6-03",
+ "title": "P=200: urgent batch of 5 is still accepted",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 4.7,
+ "finished_utc": "2026-12-19T12:52:24.405Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "urgent 5 at P=200 accepted",
+   "actual": "",
+   "expected": ""
+  },
+  {
+   "ok": true,
+   "label": "telemetry-pending stays 200",
+   "actual": 200,
+   "expected": 200
+  },
+  {
+   "ok": true,
+   "label": "urgent rows stored",
+   "actual": 5,
+   "expected": 5
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "file": "evidence/gif/TC-G6-03.gif",
+  "bytes": 293479,
+  "frames": 42,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 4.2,
+  "real_seconds": 4.1,
+  "speedup": 1,
+  "colors": 256
+ }
+}

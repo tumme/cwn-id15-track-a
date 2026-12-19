@@ -1,0 +1,78 @@
+{
+ "id": "TC-G2-03",
+ "title": "bad member rejects the whole batch (text .jpg, JPEG bytes .gif, real GIF)",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 5.7,
+ "finished_utc": "2026-12-19T14:04:48.308Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "valid JPG + text bytes named .jpg (magic check) -> submit-error",
+   "actual": "p3_nh0_nm0_nv0_fake.jpg: รองรับเฉพาะไฟล์ JPEG หรือ PNG ที่ถูกต้อง",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "rows after: valid JPG + text bytes named .jpg",
+   "actual": 0,
+   "expected": 0
+  },
+  {
+   "ok": true,
+   "label": "valid JPG + JPEG bytes named .gif (extension check) -> submit-error",
+   "actual": "p3_nh0_nm0_nv0_jpegbytes.gif: รองรับเฉพาะไฟล์ JPEG หรือ PNG ที่ถูกต้อง",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "rows after: valid JPG + JPEG bytes named .gif",
+   "actual": 0,
+   "expected": 0
+  },
+  {
+   "ok": true,
+   "label": "valid JPG + real GIF -> submit-error",
+   "actual": "p3_nh0_nm0_nv0_anim.gif: รองรับเฉพาะไฟล์ JPEG หรือ PNG ที่ถูกต้อง",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "rows after: valid JPG + real GIF",
+   "actual": 0,
+   "expected": 0
+  },
+  {
+   "ok": true,
+   "label": "blobs left behind",
+   "actual": 0,
+   "expected": 0
+  },
+  {
+   "ok": true,
+   "label": "batches left behind",
+   "actual": 0,
+   "expected": 0
+  },
+  {
+   "ok": true,
+   "label": "result-row count",
+   "actual": 0,
+   "expected": 0
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "file": "evidence/gif/TC-G2-03.gif",
+  "bytes": 380682,
+  "frames": 49,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 4.9,
+  "real_seconds": 4.8,
+  "speedup": 1,
+  "colors": 256
+ }
+}

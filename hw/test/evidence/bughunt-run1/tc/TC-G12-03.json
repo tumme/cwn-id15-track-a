@@ -1,0 +1,45 @@
+{
+ "id": "TC-G12-03",
+ "title": "reviewer1: results and report allowed, telemetry denied",
+ "mode": "bughunt",
+ "status": "passed",
+ "error": null,
+ "duration_s": 3.3,
+ "finished_utc": "2026-12-19T13:07:45.004Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "reviewer1 /results allowed",
+   "actual": "/results HTTP 200",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "reviewer1 /report allowed",
+   "actual": "/report HTTP 200",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "reviewer1 /telemetry denied (redirect /login or 403)",
+   "actual": "/login HTTP 200",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "reviewer1 GET /api/telemetry",
+   "actual": 403,
+   "expected": 403
+  },
+  {
+   "ok": true,
+   "label": "reviewer1 POST /api/batches",
+   "actual": 403,
+   "expected": 403
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "error": "not kept (bug-hunt run, test passed)"
+ }
+}

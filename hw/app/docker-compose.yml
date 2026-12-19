@@ -1,0 +1,113 @@
+name: app
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sitegate}
+      POSTGRES_USER: ${POSTGRES_USER:-sitegate}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sitegate-dev}
+      TZ: Asia/Bangkok
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  mock-ai-0:
+    build:
+      context: ./mock-ai
+    environment:
+      MOCK_SERVER_NAME: mock-ai-0
+      MOCK_PORT: "8101"
+      AI_API_KEY: ${AI_API_KEY:-sitegate-mock-key}
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+    expose:
+      - "8101"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8101/health', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  mock-ai-1:
+    build:
+      context: ./mock-ai
+    environment:
+      MOCK_SERVER_NAME: mock-ai-1
+      MOCK_PORT: "8201"
+      AI_API_KEY: ${AI_API_KEY:-sitegate-mock-key}
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+    expose:
+      - "8201"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8201/health', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27-alpine
+    environment:
+      AI_API_KEY: ${AI_API_KEY:-sitegate-mock-key}
+    volumes:
+      - ./nginx/templates:/etc/nginx/templates:ro
+      - ./logs:/var/log/hw
+    ports:
+      - "${NGINX_PORT:-8080}:8080"
+    depends_on:
+      mock-ai-0:
+        condition: service_healthy
+      mock-ai-1:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/lb/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./web
+    environment:
+      NODE_ENV: production
+      PORT: "3430"
+      DATABASE_URL: postgres://${POSTGRES_USER:-sitegate}:${POSTGRES_PASSWORD:-sitegate-dev}@db:5432/${POSTGRES_DB:-sitegate}
+      AI_MODE: ${AI_MODE:-mock}
+      AI_BASE_URL: ${AI_BASE_URL:-http://nginx:8080}
+      AI_API_KEY: ${AI_API_KEY:-sitegate-mock-key}
+      ENABLE_TEST_API: ${ENABLE_TEST_API:-1}
+      TEST_KEY: ${TEST_KEY:-hw-test-key}
+      BUG_MODE: ${BUG_MODE:-0}
+      STUDENT_TAG: ${STUDENT_TAG:-hw-15a-c3bv3n}
+      DISPATCHER_CONCURRENCY: ${DISPATCHER_CONCURRENCY:-4}
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      AI_TIMEOUT_MS: ${AI_TIMEOUT_MS:-60000}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      INSTANCE_ID: ${INSTANCE_ID:-}
+      ACCOUNT_PASSWORD: ${ACCOUNT_PASSWORD:-}
+      GIT_COMMIT: ${GIT_COMMIT:-}
+      GITHUB_SHA: ${GITHUB_SHA:-}
+    ports:
+      - "${WEB_PORT_COMPAT:-3430}:3430"
+      - "${WEB_PORT:-3431}:3430"
+    depends_on:
+      db:
+        condition: service_healthy
+      nginx:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3430/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+    restart: unless-stopped
+
+volumes:
+  db-data:

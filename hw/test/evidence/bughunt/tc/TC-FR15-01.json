@@ -1,0 +1,55 @@
+{
+ "id": "TC-FR15-01",
+ "title": "training audit: seed, split, epochs, baseline after epoch 3, no Test set",
+ "mode": "bughunt",
+ "status": "failed",
+ "error": "Error: training artifacts present in results/train\n\nexpect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 8\n\n- Array []\n+ Array [\n+   \"train/split.json\",\n+   \"train/train-config.json\",\n+   \"train/train-log.csv\",\n+   \"train/val-log.csv\",\n+   \"train/model-card.json\",\n+   \"train/data.yaml\",\n+ ]",
+ "duration_s": 2.7,
+ "finished_utc": "2026-12-19T13:21:57.036Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "code: SEED = int(sha256(nonce)[:8], 16) = 2404432068",
+   "actual": "2404432068",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "code: Test split removed from training YAML",
+   "actual": "train.py",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "code: baseline.pt copied when trainer.epoch == 2 (end of epoch 3)",
+   "actual": "sitegate_trainer.py",
+   "expected": true
+  },
+  {
+   "ok": false,
+   "label": "training artifacts present in results/train",
+   "actual": [
+    "train/split.json",
+    "train/train-config.json",
+    "train/train-log.csv",
+    "train/val-log.csv",
+    "train/model-card.json",
+    "train/data.yaml"
+   ],
+   "expected": []
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "file": "test/evidence/bughunt/gif/TC-FR15-01.gif",
+  "bytes": 182852,
+  "frames": 22,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 2.2,
+  "real_seconds": 2.2,
+  "speedup": 1,
+  "colors": 256
+ }
+}

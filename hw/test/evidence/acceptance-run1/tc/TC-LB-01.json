@@ -1,0 +1,101 @@
+{
+ "id": "TC-LB-01",
+ "title": "30 photos use both mock upstreams (telemetry + access log)",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 7.6,
+ "finished_utc": "2026-12-19T12:55:49.965Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "30 photos accepted",
+   "actual": "",
+   "expected": ""
+  },
+  {
+   "ok": true,
+   "label": "2 upstream rows, both count > 0",
+   "actual": [
+    true,
+    true
+   ],
+   "expected": [
+    true,
+    true
+   ]
+  },
+  {
+   "ok": true,
+   "label": "counts add up to 30",
+   "actual": 30,
+   "expected": 30
+  },
+  {
+   "ok": true,
+   "label": "both up",
+   "actual": [
+    "up",
+    "up"
+   ],
+   "expected": [
+    "up",
+    "up"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "access log: 2 upstream addresses",
+   "actual": 2,
+   "expected": 2
+  },
+  {
+   "ok": true,
+   "label": "access log: 30 lines, 9 fields each",
+   "actual": [
+    30,
+    true
+   ],
+   "expected": [
+    30,
+    true
+   ]
+  },
+  {
+   "ok": true,
+   "label": "every row request_id/upstream in log",
+   "actual": true,
+   "expected": true
+  }
+ ],
+ "notes": {
+  "upstream_rows": [
+   [
+    "172.20.0.3:8101",
+    "up",
+    15
+   ],
+   [
+    "172.20.0.4:8201",
+    "up",
+    15
+   ]
+  ],
+  "access_upstreams": [
+   "172.20.0.4:8201",
+   "172.20.0.3:8101"
+  ]
+ },
+ "gif": {
+  "file": "evidence/gif/TC-LB-01.gif",
+  "bytes": 542546,
+  "frames": 67,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 6.7,
+  "real_seconds": 6.6,
+  "speedup": 1,
+  "colors": 256
+ }
+}

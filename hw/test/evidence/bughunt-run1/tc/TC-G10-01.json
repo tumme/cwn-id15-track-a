@@ -1,0 +1,51 @@
+{
+ "id": "TC-G10-01",
+ "title": "red boundary on rounded rate: 89.9 red, 90.0 none, 90.1 none",
+ "mode": "bughunt",
+ "status": "passed",
+ "error": null,
+ "duration_s": 13.4,
+ "finished_utc": "2026-12-19T13:07:24.627Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "62/69: rate/alert",
+   "actual": [
+    "89.9",
+    "red"
+   ],
+   "expected": [
+    "89.9",
+    "red"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "9/10: rate/alert",
+   "actual": [
+    "90.0",
+    "none"
+   ],
+   "expected": [
+    "90.0",
+    "none"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "64/71: rate/alert",
+   "actual": [
+    "90.1",
+    "none"
+   ],
+   "expected": [
+    "90.1",
+    "none"
+   ]
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "error": "not kept (bug-hunt run, test passed)"
+ }
+}

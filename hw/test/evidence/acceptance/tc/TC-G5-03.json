@@ -1,0 +1,141 @@
+{
+ "id": "TC-G5-03",
+ "title": "upstream timeout, bad answer, refused connection count as failures",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 14.3,
+ "finished_utc": "2026-12-19T14:05:39.298Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "batch accepted on temporary web",
+   "actual": 201,
+   "expected": 201
+  },
+  {
+   "ok": true,
+   "label": "timeout (3 s > 1.5 s) -> ERROR, attempts 3",
+   "actual": [
+    "ERROR",
+    3
+   ],
+   "expected": [
+    "ERROR",
+    3
+   ]
+  },
+  {
+   "ok": true,
+   "label": "HTTP 200 answer missing NV -> ERROR, attempts 3",
+   "actual": [
+    "ERROR",
+    3
+   ],
+   "expected": [
+    "ERROR",
+    3
+   ]
+  },
+  {
+   "ok": true,
+   "label": "HTTP 200 answer P=1000 -> ERROR, attempts 3",
+   "actual": [
+    "ERROR",
+    3
+   ],
+   "expected": [
+    "ERROR",
+    3
+   ]
+  },
+  {
+   "ok": true,
+   "label": "500 then 200 -> OK, attempts 2",
+   "actual": [
+    "OK",
+    2
+   ],
+   "expected": [
+    "OK",
+    2
+   ]
+  },
+  {
+   "ok": true,
+   "label": "connection refused -> ERROR, attempts 3",
+   "actual": [
+    "ERROR",
+    3
+   ],
+   "expected": [
+    "ERROR",
+    3
+   ]
+  },
+  {
+   "ok": true,
+   "label": "refused attempt rows (no 4th)",
+   "actual": 3,
+   "expected": 3
+  }
+ ],
+ "notes": {
+  "errors": [
+   [
+    "p3_nh0_nm0_nv0_fail1.jpg",
+    "OK",
+    2,
+    null
+   ],
+   [
+    "p3_nh0_nm0_nv0_range.jpg",
+    "ERROR",
+    3,
+    "invalid answer or JSON"
+   ],
+   [
+    "p3_nh0_nm0_nv0_missing.jpg",
+    "ERROR",
+    3,
+    "invalid answer or JSON"
+   ],
+   [
+    "p3_nh0_nm0_nv0_slow.jpg",
+    "ERROR",
+    3,
+    "The operation was aborted due to timeout"
+   ]
+  ],
+  "refused": {
+   "id": "5",
+   "item": "p3_nh0_nm0_nv0_refused.jpg",
+   "unit": "U1",
+   "urgent": false,
+   "status": "ERROR",
+   "original_status": "ERROR",
+   "seq": 5,
+   "attempts": 3,
+   "upstream": null,
+   "request_id": "5429a4c5-3dc7-4207-8472-c37acc7b5c23",
+   "P": null,
+   "NH": null,
+   "NM": null,
+   "NV": null,
+   "last_error": "fetch failed",
+   "received_at": "2026-12-19T14:05:33.455Z"
+  }
+ },
+ "gif": {
+  "file": "evidence/gif/TC-G5-03.gif",
+  "bytes": 527841,
+  "frames": 128,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 12.8,
+  "real_seconds": 12.8,
+  "speedup": 1,
+  "colors": 256
+ }
+}

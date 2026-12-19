@@ -1,0 +1,169 @@
+{
+ "id": "TC-FR04-01",
+ "title": "dispatcher: pause/resume, one request per attempt, seq on first pick, proxy headers stored",
+ "mode": "bughunt",
+ "status": "failed",
+ "error": "Error: new access-log lines = requests sent\n\nexpect(received).toEqual(expected) // deep equality\n\nExpected: 5\nReceived: 9",
+ "duration_s": 9,
+ "finished_utc": "2026-12-19T13:05:38.483Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "paused: all QUEUED, no seq, 0 attempts",
+   "actual": [
+    [
+     "QUEUED",
+     null,
+     0
+    ],
+    [
+     "QUEUED",
+     null,
+     0
+    ],
+    [
+     "QUEUED",
+     null,
+     0
+    ],
+    [
+     "QUEUED",
+     null,
+     0
+    ],
+    [
+     "QUEUED",
+     null,
+     0
+    ]
+   ],
+   "expected": [
+    [
+     "QUEUED",
+     null,
+     0
+    ],
+    [
+     "QUEUED",
+     null,
+     0
+    ],
+    [
+     "QUEUED",
+     null,
+     0
+    ],
+    [
+     "QUEUED",
+     null,
+     0
+    ],
+    [
+     "QUEUED",
+     null,
+     0
+    ]
+   ]
+  },
+  {
+   "ok": true,
+   "label": "seq = 1..5 unique",
+   "actual": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "expected": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "ok": true,
+   "label": "urgent picked first (seq 1,2)",
+   "actual": true,
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "one attempt row per item",
+   "actual": 5,
+   "expected": 5
+  },
+  {
+   "ok": true,
+   "label": "row request_id + upstream found in nginx_access.log",
+   "actual": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "expected": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "ok": false,
+   "label": "new access-log lines = requests sent",
+   "actual": 9,
+   "expected": 5
+  }
+ ],
+ "notes": {
+  "items": [
+   [
+    "p3_nh0_nm0_nv0_f4u02.jpg",
+    2,
+    "172.20.0.4:8201",
+    "bbe5b21a28b0d9c02647dd260388ae0b"
+   ],
+   [
+    "p3_nh0_nm0_nv0_f4u01.jpg",
+    1,
+    "172.20.0.3:8101",
+    "b74d020b671637ca342a065bf623c564"
+   ],
+   [
+    "p3_nh0_nm0_nv0_f4n03.jpg",
+    5,
+    "172.20.0.3:8101",
+    "8bb4b893df20ad65ef23c1cd20cd4fe4"
+   ],
+   [
+    "p3_nh0_nm0_nv0_f4n02.jpg",
+    4,
+    "172.20.0.3:8101",
+    "ec2141ca00332d1922a78aa206491f09"
+   ],
+   [
+    "p3_nh0_nm0_nv0_f4n01.jpg",
+    3,
+    "172.20.0.4:8201",
+    "2757a89973829e8c777c5a1f0496571b"
+   ]
+  ]
+ },
+ "gif": {
+  "file": "test/evidence/bughunt/gif/TC-FR04-01.gif",
+  "bytes": 570937,
+  "frames": 78,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 7.8,
+  "real_seconds": 7.7,
+  "speedup": 1,
+  "colors": 256
+ }
+}

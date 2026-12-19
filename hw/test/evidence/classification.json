@@ -1,0 +1,27 @@
+{
+  "_doc": "Failure class per TC for the acceptance run (web = เว็บผิด, plan = แผนผิด, script = สคริปต์ผิด). Read by test/e2e/tools/summarize.py. B14: GPU-artifact TCs are now reported BLOCKED (status 'blocked'), not failed.",
+  "TC-FR11-01": [
+    "web",
+    "DEF-02 (fixed by B14: compose passes GIT_COMMIT / GITHUB_SHA to web; passes in the B14 final run)"
+  ],
+  "TC-FR13-01": [
+    "web",
+    "DEF-01 (fixed by B14: reset locks dispatcher_state first + retries 40P01/55P03; passes 40/40 idle and 40/40 with busy workers)"
+  ],
+  "TC-FR15-01": [
+    "gpu-run",
+    "needs results/train/* from the Modal A10G:2 run, which has not happened; static checks of the code pass"
+  ],
+  "TC-FR17-01": [
+    "gpu-run",
+    "needs results/quality + results/serving files from the Modal run; static checks of eval/loadgen pass"
+  ],
+  "TC-NFR01-01": [
+    "gpu-run",
+    "needs results/serving/summary.json from the Modal run"
+  ],
+  "TC-NFR02-01": [
+    "gpu-run",
+    "needs results/quality predictions from the Modal run"
+  ]
+}

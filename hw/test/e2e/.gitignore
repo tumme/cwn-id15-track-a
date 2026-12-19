@@ -1,0 +1,7 @@
+node_modules/
+.venv/
+test-results/
+playwright-report/
+.contact.jpg
+# 5 MB boundary files are generated at run time (lib/data.ts), never committed
+fixtures/big/

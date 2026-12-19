@@ -1,0 +1,105 @@
+{
+ "id": "TC-NFR08-01",
+ "title": "data-testid / data-* contract on every page; rules unit tests without DB",
+ "mode": "bughunt",
+ "status": "passed",
+ "error": null,
+ "duration_s": 4.2,
+ "finished_utc": "2026-12-19T13:10:24.415Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "/login: missing testids",
+   "actual": [],
+   "expected": []
+  },
+  {
+   "ok": true,
+   "label": "/submit: missing testids",
+   "actual": [],
+   "expected": []
+  },
+  {
+   "ok": true,
+   "label": "submit-files is a multi-file input",
+   "actual": [
+    "file",
+    true
+   ],
+   "expected": [
+    "file",
+    true
+   ]
+  },
+  {
+   "ok": true,
+   "label": "submit-urgent is a checkbox",
+   "actual": "checkbox",
+   "expected": "checkbox"
+  },
+  {
+   "ok": true,
+   "label": "/results (reviewer): missing testids",
+   "actual": [],
+   "expected": []
+  },
+  {
+   "ok": true,
+   "label": "result-row attributes all present",
+   "actual": true,
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "override dialog: missing testids",
+   "actual": [],
+   "expected": []
+  },
+  {
+   "ok": true,
+   "label": "override-status is a select",
+   "actual": "SELECT",
+   "expected": "SELECT"
+  },
+  {
+   "ok": true,
+   "label": "/report: missing testids",
+   "actual": [],
+   "expected": []
+  },
+  {
+   "ok": true,
+   "label": "report-date is input type=date",
+   "actual": "date",
+   "expected": "date"
+  },
+  {
+   "ok": true,
+   "label": "report-row attributes all present",
+   "actual": true,
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "/telemetry: missing testids",
+   "actual": [],
+   "expected": []
+  },
+  {
+   "ok": true,
+   "label": "upstream-row attributes all present",
+   "actual": true,
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "rules unit tests pass with no reachable DB",
+   "actual": "6/6 passed",
+   "expected": true
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "error": "not kept (bug-hunt run, test passed)"
+ }
+}

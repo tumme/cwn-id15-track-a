@@ -1,0 +1,60 @@
+{
+ "id": "TC-G10-01",
+ "title": "red boundary on rounded rate: 89.9 red, 90.0 none, 90.1 none",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 14.8,
+ "finished_utc": "2026-12-19T12:54:34.216Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "62/69: rate/alert",
+   "actual": [
+    "89.9",
+    "red"
+   ],
+   "expected": [
+    "89.9",
+    "red"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "9/10: rate/alert",
+   "actual": [
+    "90.0",
+    "none"
+   ],
+   "expected": [
+    "90.0",
+    "none"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "64/71: rate/alert",
+   "actual": [
+    "90.1",
+    "none"
+   ],
+   "expected": [
+    "90.1",
+    "none"
+   ]
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "file": "evidence/gif/TC-G10-01.gif",
+  "bytes": 370766,
+  "frames": 134,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 13.4,
+  "real_seconds": 13.4,
+  "speedup": 1,
+  "colors": 256
+ }
+}

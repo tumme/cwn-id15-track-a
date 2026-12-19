@@ -1,0 +1,78 @@
+{
+ "id": "TC-G5-02",
+ "title": "resubmitted poison is a new item with its own attempts",
+ "mode": "bughunt",
+ "status": "passed",
+ "error": null,
+ "duration_s": 8.5,
+ "finished_utc": "2026-12-19T13:16:15.799Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "first poison ERROR / 3",
+   "actual": [
+    "ERROR",
+    3
+   ],
+   "expected": [
+    "ERROR",
+    3
+   ]
+  },
+  {
+   "ok": true,
+   "label": "new item id",
+   "actual": [
+    "5883",
+    "5882"
+   ],
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "second poison ERROR / 3",
+   "actual": [
+    "ERROR",
+    3
+   ],
+   "expected": [
+    "ERROR",
+    3
+   ]
+  },
+  {
+   "ok": true,
+   "label": "first poison unchanged",
+   "actual": [
+    "ERROR",
+    3
+   ],
+   "expected": [
+    "ERROR",
+    3
+   ]
+  },
+  {
+   "ok": true,
+   "label": "attempt rows per item",
+   "actual": [
+    3,
+    3
+   ],
+   "expected": [
+    3,
+    3
+   ]
+  },
+  {
+   "ok": true,
+   "label": "two rows on /results",
+   "actual": 2,
+   "expected": 2
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "error": "not kept (bug-hunt run, test passed)"
+ }
+}

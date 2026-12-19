@@ -1,0 +1,99 @@
+{
+ "id": "TC-G4-02",
+ "title": "only urgent waiting: urgent runs back to back, FIFO",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 5.1,
+ "finished_utc": "2026-12-19T14:05:06.853Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "seq 1..10",
+   "actual": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "expected": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "ok": true,
+   "label": "all urgent",
+   "actual": true,
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "FIFO order",
+   "actual": [
+    "u01",
+    "u02",
+    "u03",
+    "u04",
+    "u05",
+    "u06",
+    "u07",
+    "u08",
+    "u09",
+    "u10"
+   ],
+   "expected": [
+    "u01",
+    "u02",
+    "u03",
+    "u04",
+    "u05",
+    "u06",
+    "u07",
+    "u08",
+    "u09",
+    "u10"
+   ]
+  }
+ ],
+ "notes": {
+  "seq_order": [
+   "u01",
+   "u02",
+   "u03",
+   "u04",
+   "u05",
+   "u06",
+   "u07",
+   "u08",
+   "u09",
+   "u10"
+  ]
+ },
+ "gif": {
+  "file": "evidence/gif/TC-G4-02.gif",
+  "bytes": 313406,
+  "frames": 45,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 4.5,
+  "real_seconds": 4.5,
+  "speedup": 1,
+  "colors": 256
+ }
+}

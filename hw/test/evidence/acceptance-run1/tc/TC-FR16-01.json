@@ -1,0 +1,104 @@
+{
+ "id": "TC-FR16-01",
+ "title": "NGINX: Bearer key checked, 401s never reach an upstream, ids returned",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 3.3,
+ "finished_utc": "2026-12-19T12:55:42.271Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "correct key -> 200 with answer",
+   "actual": [
+    200,
+    [
+     "NH",
+     "NM",
+     "NV",
+     "P"
+    ]
+   ],
+   "expected": [
+    200,
+    [
+     "NH",
+     "NM",
+     "NV",
+     "P"
+    ]
+   ]
+  },
+  {
+   "ok": true,
+   "label": "X-Request-Id is 32 hex",
+   "actual": "4abc4b0de0412c071757ee1af8b34aff",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "X-Upstream is host:port",
+   "actual": "172.20.0.3:8101",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "no key / wrong key -> 401",
+   "actual": [
+    401,
+    401
+   ],
+   "expected": [
+    401,
+    401
+   ]
+  },
+  {
+   "ok": true,
+   "label": "401s reached no upstream (empty X-Upstream)",
+   "actual": [
+    "",
+    ""
+   ],
+   "expected": [
+    "",
+    ""
+   ]
+  },
+  {
+   "ok": true,
+   "label": "access log: only the proxied request",
+   "actual": [
+    "4abc4b0de0412c071757ee1af8b34aff"
+   ],
+   "expected": [
+    "4abc4b0de0412c071757ee1af8b34aff"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "log line has 9 fields ending with tag",
+   "actual": [
+    9,
+    "hw-15a-c3bv3n"
+   ],
+   "expected": [
+    9,
+    "hw-15a-c3bv3n"
+   ]
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "file": "evidence/gif/TC-FR16-01.gif",
+  "bytes": 132386,
+  "frames": 29,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 2.9,
+  "real_seconds": 2.9,
+  "speedup": 1,
+  "colors": 256
+ }
+}

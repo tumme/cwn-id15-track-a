@@ -1,0 +1,65 @@
+{
+ "id": "TC-FR14-01",
+ "title": "BUG_MODE 0 vs 1 on R3 50 %, R4 P=16, urgent 5; no hint on the page",
+ "mode": "bughunt",
+ "status": "passed",
+ "error": null,
+ "duration_s": 9.5,
+ "finished_utc": "2026-12-19T13:10:38.629Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "BUG_MODE=0: no \"bug\" text on /submit or /results",
+   "actual": false,
+   "expected": false
+  },
+  {
+   "ok": true,
+   "label": "mode 0: R3 50 % -> WARN",
+   "actual": "WARN",
+   "expected": "WARN"
+  },
+  {
+   "ok": true,
+   "label": "mode 0: R4 P=16 -> INVALID",
+   "actual": "INVALID",
+   "expected": "INVALID"
+  },
+  {
+   "ok": true,
+   "label": "mode 0: urgent 5 accepted",
+   "actual": "",
+   "expected": ""
+  },
+  {
+   "ok": true,
+   "label": "BUG_MODE=1: no \"bug\" text on /submit or /results",
+   "actual": false,
+   "expected": false
+  },
+  {
+   "ok": true,
+   "label": "mode 1: R3 50 % no longer WARN",
+   "actual": "ALERT",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "mode 1: R4 P=16 no longer INVALID",
+   "actual": "OK",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "mode 1: urgent 5 rejected",
+   "actual": "งานด่วนส่งได้ไม่เกิน 5 ภาพต่อชุด",
+   "expected": true
+  }
+ ],
+ "notes": {
+  "bug_mode_before": "1"
+ },
+ "gif": {
+  "error": "not kept (bug-hunt run, test passed)"
+ }
+}

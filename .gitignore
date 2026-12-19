@@ -1,0 +1,26 @@
+# secrets (.env.example stays tracked)
+.env
+.env.*
+!.env.example
+
+# dependencies and build output
+node_modules/
+.next/
+__pycache__/
+*.pyc
+
+# model weights: published as assets of Release hw-final, never committed
+weights/
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.engine
+*.torchscript
+adapter.tar.gz
+
+# dataset and the hidden evaluation set
+datasets/
+hidden_eval*
+
+# NOTE: do not add *.log here: results/serving/nginx_*.log are required evidence

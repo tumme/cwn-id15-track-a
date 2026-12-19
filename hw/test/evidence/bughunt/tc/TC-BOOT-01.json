@@ -1,0 +1,100 @@
+{
+ "id": "TC-BOOT-01",
+ "title": "compose down/up --build: 5 services up, /api/health 200 within 600 s",
+ "mode": "bughunt",
+ "status": "passed",
+ "error": null,
+ "duration_s": 16.3,
+ "finished_utc": "2026-12-19T13:11:58.575Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "compose up exit code",
+   "actual": 0,
+   "expected": 0
+  },
+  {
+   "ok": true,
+   "label": "/api/health 200 {\"status\":\"ok\"} within 600 s",
+   "actual": "11.6 s",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "services",
+   "actual": [
+    "db",
+    "mock-ai-0",
+    "mock-ai-1",
+    "nginx",
+    "web"
+   ],
+   "expected": [
+    "db",
+    "mock-ai-0",
+    "mock-ai-1",
+    "nginx",
+    "web"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "all running",
+   "actual": true,
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "db healthy",
+   "actual": "healthy",
+   "expected": "healthy"
+  },
+  {
+   "ok": true,
+   "label": "mock-ai-0 healthy",
+   "actual": "healthy",
+   "expected": "healthy"
+  },
+  {
+   "ok": true,
+   "label": "mock-ai-1 healthy",
+   "actual": "healthy",
+   "expected": "healthy"
+  },
+  {
+   "ok": true,
+   "label": "nginx healthy",
+   "actual": "healthy",
+   "expected": "healthy"
+  }
+ ],
+ "notes": {
+  "up_exit": 0,
+  "seconds_to_health": 11.588,
+  "services": [
+   [
+    "db",
+    "running (healthy)"
+   ],
+   [
+    "mock-ai-0",
+    "running (healthy)"
+   ],
+   [
+    "mock-ai-1",
+    "running (healthy)"
+   ],
+   [
+    "nginx",
+    "running (healthy)"
+   ],
+   [
+    "web",
+    "running"
+   ]
+  ]
+ },
+ "gif": {
+  "error": "not kept (bug-hunt run, test passed)"
+ }
+}

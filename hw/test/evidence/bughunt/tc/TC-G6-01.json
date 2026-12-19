@@ -1,0 +1,39 @@
+{
+ "id": "TC-G6-01",
+ "title": "pending 199 + 1 = 200 is accepted",
+ "mode": "bughunt",
+ "status": "passed",
+ "error": null,
+ "duration_s": 5.4,
+ "finished_utc": "2026-12-19T13:16:34.448Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "telemetry-pending = 199",
+   "actual": 199,
+   "expected": 199
+  },
+  {
+   "ok": true,
+   "label": "n=1 at P=199 accepted (P+n=200)",
+   "actual": "",
+   "expected": ""
+  },
+  {
+   "ok": true,
+   "label": "telemetry-pending = 200",
+   "actual": 200,
+   "expected": 200
+  },
+  {
+   "ok": true,
+   "label": "API pending_normal",
+   "actual": 200,
+   "expected": 200
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "error": "not kept (bug-hunt run, test passed)"
+ }
+}

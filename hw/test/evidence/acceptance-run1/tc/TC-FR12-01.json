@@ -1,0 +1,132 @@
+{
+ "id": "TC-FR12-01",
+ "title": "mock contract: name parsing, suffix, fallback, poison, fail2, delay",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 5.5,
+ "finished_utc": "2026-12-19T12:55:38.889Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "suffix name parsed",
+   "actual": [
+    200,
+    {
+     "P": 6,
+     "NH": 0,
+     "NM": 1,
+     "NV": 3
+    }
+   ],
+   "expected": [
+    200,
+    {
+     "P": 6,
+     "NH": 0,
+     "NM": 1,
+     "NV": 3
+    }
+   ]
+  },
+  {
+   "ok": true,
+   "label": "raw schema: boxes = 10, conf_threshold, imgsz",
+   "actual": [
+    10,
+    "number",
+    640
+   ],
+   "expected": [
+    10,
+    "number",
+    640
+   ]
+  },
+  {
+   "ok": true,
+   "label": "delay >= MOCK_DELAY_MS 200",
+   "actual": "222 ms",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "fallback gate.jpg -> p3_nh0_nm0_nv0",
+   "actual": {
+    "P": 3,
+    "NH": 0,
+    "NM": 0,
+    "NV": 0
+   },
+   "expected": {
+    "P": 3,
+    "NH": 0,
+    "NM": 0,
+    "NV": 0
+   }
+  },
+  {
+   "ok": true,
+   "label": "fallback PNG IMG_0001.png",
+   "actual": [
+    200,
+    {
+     "P": 3,
+     "NH": 0,
+     "NM": 0,
+     "NV": 0
+    }
+   ],
+   "expected": [
+    200,
+    {
+     "P": 3,
+     "NH": 0,
+     "NM": 0,
+     "NV": 0
+    }
+   ]
+  },
+  {
+   "ok": true,
+   "label": "poison -> 500 every time",
+   "actual": [
+    500,
+    500,
+    500
+   ],
+   "expected": [
+    500,
+    500,
+    500
+   ]
+  },
+  {
+   "ok": true,
+   "label": "fail2 -> 500, 500, 200",
+   "actual": [
+    500,
+    500,
+    200
+   ],
+   "expected": [
+    500,
+    500,
+    200
+   ]
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "file": "evidence/gif/TC-FR12-01.gif",
+  "bytes": 217300,
+  "frames": 48,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 4.8,
+  "real_seconds": 4.7,
+  "speedup": 1,
+  "colors": 256
+ }
+}

@@ -1,0 +1,131 @@
+{
+ "id": "TC-G5-01",
+ "title": "ok / fail2 / poison: attempts 1 / 3 / 3, no 4th request",
+ "mode": "bughunt",
+ "status": "passed",
+ "error": null,
+ "duration_s": 7.2,
+ "finished_utc": "2026-12-19T13:04:54.900Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "batch accepted",
+   "actual": "",
+   "expected": ""
+  },
+  {
+   "ok": true,
+   "label": "p3_nh0_nm0_nv0_ok status/attempts",
+   "actual": [
+    "OK",
+    "1"
+   ],
+   "expected": [
+    "OK",
+    "1"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "p5_nh1_nm0_nv0_fail2 status/attempts",
+   "actual": [
+    "ALERT",
+    "3"
+   ],
+   "expected": [
+    "ALERT",
+    "3"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "p3_nh0_nm0_nv0_poison status/attempts",
+   "actual": [
+    "ERROR",
+    "3"
+   ],
+   "expected": [
+    "ERROR",
+    "3"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "poison attempt numbers (no 4th)",
+   "actual": [
+    1,
+    2,
+    3
+   ],
+   "expected": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "ok": true,
+   "label": "poison HTTP statuses",
+   "actual": [
+    "500",
+    "500",
+    "500"
+   ],
+   "expected": [
+    "500",
+    "500",
+    "500"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "each poison request_id in nginx_access.log once (3 lines)",
+   "actual": [
+    1,
+    1,
+    1
+   ],
+   "expected": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "ok": true,
+   "label": "fail2 HTTP statuses",
+   "actual": [
+    "500",
+    "500",
+    "200"
+   ],
+   "expected": [
+    "500",
+    "500",
+    "200"
+   ]
+  }
+ ],
+ "notes": {
+  "poison_attempts": [
+   [
+    "1",
+    "500",
+    "6be5baa783a6330a6f31e8c49f3bc5c7"
+   ],
+   [
+    "2",
+    "500",
+    "3a499822ba602d30bbf8ad5b8e763395"
+   ],
+   [
+    "3",
+    "500",
+    "ab2fbea07ce0310089688ef325206920"
+   ]
+  ]
+ },
+ "gif": {
+  "error": "not kept (bug-hunt run, test passed)"
+ }
+}

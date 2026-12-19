@@ -1,0 +1,95 @@
+{
+ "id": "TC-FR16-01",
+ "title": "NGINX: Bearer key checked, 401s never reach an upstream, ids returned",
+ "mode": "bughunt",
+ "status": "passed",
+ "error": null,
+ "duration_s": 2.9,
+ "finished_utc": "2026-12-19T13:08:13.951Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "correct key -> 200 with answer",
+   "actual": [
+    200,
+    [
+     "NH",
+     "NM",
+     "NV",
+     "P"
+    ]
+   ],
+   "expected": [
+    200,
+    [
+     "NH",
+     "NM",
+     "NV",
+     "P"
+    ]
+   ]
+  },
+  {
+   "ok": true,
+   "label": "X-Request-Id is 32 hex",
+   "actual": "8f49794b44158c9b8ab654c8e68bbf99",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "X-Upstream is host:port",
+   "actual": "172.20.0.4:8201",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "no key / wrong key -> 401",
+   "actual": [
+    401,
+    401
+   ],
+   "expected": [
+    401,
+    401
+   ]
+  },
+  {
+   "ok": true,
+   "label": "401s reached no upstream (empty X-Upstream)",
+   "actual": [
+    "",
+    ""
+   ],
+   "expected": [
+    "",
+    ""
+   ]
+  },
+  {
+   "ok": true,
+   "label": "access log: only the proxied request",
+   "actual": [
+    "8f49794b44158c9b8ab654c8e68bbf99"
+   ],
+   "expected": [
+    "8f49794b44158c9b8ab654c8e68bbf99"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "log line has 9 fields ending with tag",
+   "actual": [
+    9,
+    "hw-15a-c3bv3n"
+   ],
+   "expected": [
+    9,
+    "hw-15a-c3bv3n"
+   ]
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "error": "not kept (bug-hunt run, test passed)"
+ }
+}

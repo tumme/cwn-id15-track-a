@@ -1,0 +1,36 @@
+{
+ "id": "TC-G4-01",
+ "title": "urgent streak <= 4 while normal waits (10 normal, 5 + 5 urgent)",
+ "mode": "bughunt",
+ "status": "failed",
+ "error": "Error: urgent 5 (staff2) accepted\n\nexpect(received).toEqual(expected) // deep equality\n\nExpected: 201\nReceived: 400",
+ "duration_s": 3.2,
+ "finished_utc": "2026-12-19T13:13:51.582Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "normal 10 accepted",
+   "actual": 201,
+   "expected": 201
+  },
+  {
+   "ok": false,
+   "label": "urgent 5 (staff2) accepted",
+   "actual": 400,
+   "expected": 201
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "file": "test/evidence/bughunt/gif/TC-G4-01.gif",
+  "bytes": 93623,
+  "frames": 27,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 2.7,
+  "real_seconds": 2.7,
+  "speedup": 1,
+  "colors": 256
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "id": "TC-G6-02",
+ "title": "P=200: n=1,8,9,17 -> 429 with Retry-After 60,60,120,180",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 4.2,
+ "finished_utc": "2026-12-19T14:05:49.747Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "UI n=1 -> submit-error",
+   "actual": "คิวงานปกติเต็ม (P + n เกิน 200) ลองใหม่ใน 60 วินาที (Retry-After: 60s)",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "n=1 (P+n=201) -> 429 / Retry-After 60",
+   "actual": [
+    429,
+    "60"
+   ],
+   "expected": [
+    429,
+    "60"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "n=8 (P+n=208) -> 429 / Retry-After 60",
+   "actual": [
+    429,
+    "60"
+   ],
+   "expected": [
+    429,
+    "60"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "n=9 (P+n=209) -> 429 / Retry-After 120",
+   "actual": [
+    429,
+    "120"
+   ],
+   "expected": [
+    429,
+    "120"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "n=17 (P+n=217) -> 429 / Retry-After 180",
+   "actual": [
+    429,
+    "180"
+   ],
+   "expected": [
+    429,
+    "180"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "rows still 200",
+   "actual": 200,
+   "expected": 200
+  }
+ ],
+ "notes": {
+  "responses": [
+   "n=1: HTTP 429 Retry-After 60",
+   "n=8: HTTP 429 Retry-After 60",
+   "n=9: HTTP 429 Retry-After 120",
+   "n=17: HTTP 429 Retry-After 180"
+  ]
+ },
+ "gif": {
+  "file": "evidence/gif/TC-G6-02.gif",
+  "bytes": 278643,
+  "frames": 37,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 3.7,
+  "real_seconds": 3.6,
+  "speedup": 1,
+  "colors": 256
+ }
+}

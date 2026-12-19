@@ -1,0 +1,64 @@
+{
+ "id": "TC-G9-03",
+ "title": "U2 D=0 -> NA none; D=1 (1 OK) -> 100.0; D=2 (1 OK 1 WARN) -> 50.0",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 7.5,
+ "finished_utc": "2026-12-19T14:07:25.107Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "INVALID + ERROR only: total/rate/alert",
+   "actual": [
+    "2",
+    "NA",
+    "none"
+   ],
+   "expected": [
+    "2",
+    "NA",
+    "none"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "D=1, 1 OK: rate/alert",
+   "actual": [
+    "100.0",
+    "none"
+   ],
+   "expected": [
+    "100.0",
+    "none"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "D=2, 1 OK + 1 WARN: total/rate/alert",
+   "actual": [
+    "4",
+    "50.0",
+    "red"
+   ],
+   "expected": [
+    "4",
+    "50.0",
+    "red"
+   ]
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "file": "evidence/gif/TC-G9-03.gif",
+  "bytes": 256800,
+  "frames": 67,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 6.7,
+  "real_seconds": 6.6,
+  "speedup": 1,
+  "colors": 256
+ }
+}

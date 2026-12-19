@@ -1,0 +1,78 @@
+{
+ "id": "TC-FR06-01",
+ "title": "reviewer sees 300 rows on one page, newest first, all row attributes",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 23.2,
+ "finished_utc": "2026-12-19T14:06:29.869Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "result-row count (one page, no paging)",
+   "actual": 300,
+   "expected": 300
+  },
+  {
+   "ok": true,
+   "label": "rows with an empty required attribute",
+   "actual": 0,
+   "expected": 0
+  },
+  {
+   "ok": true,
+   "label": "first row = newest upload",
+   "actual": "p5_nh0_nm1_nv0_b09_30.jpg",
+   "expected": "p5_nh0_nm1_nv0_b09_30.jpg"
+  },
+  {
+   "ok": true,
+   "label": "last row = oldest upload",
+   "actual": "p3_nh0_nm0_nv0_b00_01.jpg",
+   "expected": "p3_nh0_nm0_nv0_b00_01.jpg"
+  },
+  {
+   "ok": true,
+   "label": "units present",
+   "actual": [
+    "U1",
+    "U2"
+   ],
+   "expected": [
+    "U1",
+    "U2"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "data-seq is 1..300 without gaps",
+   "actual": true,
+   "expected": true
+  }
+ ],
+ "notes": {
+  "sample_row": {
+   "data-item": "p5_nh0_nm1_nv0_b09_30.jpg",
+   "data-unit": "U2",
+   "data-urgent": "false",
+   "data-status": "WARN",
+   "data-original-status": "WARN",
+   "data-seq": "300",
+   "data-attempts": "1",
+   "data-upstream": "172.20.0.3:8201",
+   "data-request-id": "792cfddbfa84b1783e45b0be5acb61ac"
+  }
+ },
+ "gif": {
+  "file": "evidence/gif/TC-FR06-01.gif",
+  "bytes": 1509075,
+  "frames": 195,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 19.5,
+  "real_seconds": 20.5,
+  "speedup": 1.05,
+  "colors": 256
+ }
+}

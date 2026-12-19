@@ -1,0 +1,57 @@
+{
+ "id": "TC-G1-01",
+ "title": "normal batch of 0, 1, 2 photos",
+ "mode": "bughunt",
+ "status": "passed",
+ "error": null,
+ "duration_s": 5.4,
+ "finished_utc": "2026-12-19T13:02:12.392Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "0 photos -> submit-error",
+   "actual": "กรุณาเลือกภาพอย่างน้อย 1 ภาพ",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "rows after 0-photo batch",
+   "actual": 0,
+   "expected": 0
+  },
+  {
+   "ok": true,
+   "label": "1 photo accepted",
+   "actual": "",
+   "expected": ""
+  },
+  {
+   "ok": true,
+   "label": "rows after 1",
+   "actual": 1,
+   "expected": 1
+  },
+  {
+   "ok": true,
+   "label": "2 photos accepted",
+   "actual": "",
+   "expected": ""
+  },
+  {
+   "ok": true,
+   "label": "rows after 2",
+   "actual": 3,
+   "expected": 3
+  },
+  {
+   "ok": true,
+   "label": "result-row count on /results",
+   "actual": 3,
+   "expected": 3
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "error": "not kept (bug-hunt run, test passed)"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "TC-G4-02",
+ "title": "only urgent waiting: urgent runs back to back, FIFO",
+ "mode": "bughunt",
+ "status": "failed",
+ "error": "Error: items not final after 120000 ms: ",
+ "duration_s": 125.1,
+ "finished_utc": "2026-12-19T13:04:47.390Z",
+ "checks": [],
+ "notes": {},
+ "gif": {
+  "file": "test/evidence/bughunt/gif/TC-G4-02.gif",
+  "bytes": 446230,
+  "frames": 195,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 19.5,
+  "real_seconds": 121.9,
+  "speedup": 6.25,
+  "colors": 256
+ }
+}

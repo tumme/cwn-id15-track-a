@@ -1,0 +1,26 @@
+{
+ "id": "TC-NFR01-01",
+ "title": "serving SLO: p95 latency <= 500 ms and error rate < 1 % per passed level",
+ "mode": "acceptance",
+ "status": "blocked",
+ "blocked_reason": "needs results of the real Modal GPU run; missing: results/serving/summary.json",
+ "error": null,
+ "duration_s": 2.4,
+ "finished_utc": "2026-12-19T14:11:38.745Z",
+ "checks": [],
+ "notes": {
+  "blocked": "needs results of the real Modal GPU run; missing: results/serving/summary.json"
+ },
+ "gif": {
+  "file": "evidence/gif/TC-NFR01-01.gif",
+  "bytes": 93838,
+  "frames": 22,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 2.2,
+  "real_seconds": 2.1,
+  "speedup": 1,
+  "colors": 256
+ }
+}

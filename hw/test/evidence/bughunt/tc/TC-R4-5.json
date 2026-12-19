@@ -1,0 +1,79 @@
+{
+ "id": "TC-R4-5",
+ "title": "R4 P=16 (upper line) -> INVALID",
+ "mode": "bughunt",
+ "status": "failed",
+ "error": "Error: p16_nh0_nm0_nv0_r4e.jpg data-status\n\nexpect(received).toEqual(expected) // deep equality\n\nExpected: \"INVALID\"\nReceived: \"OK\"",
+ "duration_s": 4.4,
+ "finished_utc": "2026-12-19T13:12:56.732Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "photo labels = name (P16 NH0 NM0 NV0)",
+   "actual": [
+    16,
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    16,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "ok": true,
+   "label": "batch accepted",
+   "actual": "",
+   "expected": ""
+  },
+  {
+   "ok": false,
+   "label": "p16_nh0_nm0_nv0_r4e.jpg data-status",
+   "actual": "OK",
+   "expected": "INVALID"
+  }
+ ],
+ "notes": {
+  "upload": "p16_nh0_nm0_nv0_r4e.jpg",
+  "photo_labels": {
+   "P": 16,
+   "NH": 0,
+   "NM": 0,
+   "NV": 0,
+   "mosaic": true,
+   "tiles": 8,
+   "sources": [
+    "youtube-60_jpg.rf.187d266bb3e340c211ffb97287f9fb59.jpg",
+    "youtube-60_jpg.rf.187d266bb3e340c211ffb97287f9fb59.jpg",
+    "youtube-60_jpg.rf.187d266bb3e340c211ffb97287f9fb59.jpg",
+    "youtube-60_jpg.rf.187d266bb3e340c211ffb97287f9fb59.jpg",
+    "youtube-60_jpg.rf.187d266bb3e340c211ffb97287f9fb59.jpg",
+    "youtube-60_jpg.rf.187d266bb3e340c211ffb97287f9fb59.jpg",
+    "youtube-60_jpg.rf.187d266bb3e340c211ffb97287f9fb59.jpg",
+    "youtube-60_jpg.rf.187d266bb3e340c211ffb97287f9fb59.jpg",
+    "image_28_jpg.rf.6ed7d3d17a1c99c3de97b9d48f851772.jpg"
+   ]
+  },
+  "row": {
+   "data-status": "OK",
+   "data-attempts": "1",
+   "data-unit": "U1",
+   "data-urgent": "false"
+  }
+ },
+ "gif": {
+  "file": "test/evidence/bughunt/gif/TC-R4-5.gif",
+  "bytes": 485141,
+  "frames": 38,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 3.8,
+  "real_seconds": 3.8,
+  "speedup": 1,
+  "colors": 256
+ }
+}

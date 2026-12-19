@@ -1,0 +1,51 @@
+{
+ "id": "TC-G8-01",
+ "title": "override reasons of 9 and 4 code points are rejected",
+ "mode": "bughunt",
+ "status": "passed",
+ "error": null,
+ "duration_s": 6.7,
+ "finished_utc": "2026-12-19T13:17:30.278Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "item is WARN",
+   "actual": "WARN",
+   "expected": "WARN"
+  },
+  {
+   "ok": true,
+   "label": "\"เงาบังหัว\" (9) -> override-error",
+   "actual": "กรุณาระบุเหตุผลอย่างน้อย 10 ตัวอักษร",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "\"ผ่าน\" (4) -> override-error",
+   "actual": "กรุณาระบุเหตุผลอย่างน้อย 10 ตัวอักษร",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "status unchanged",
+   "actual": [
+    "WARN",
+    "WARN"
+   ],
+   "expected": [
+    "WARN",
+    "WARN"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "audit rows",
+   "actual": 0,
+   "expected": 0
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "error": "not kept (bug-hunt run, test passed)"
+ }
+}

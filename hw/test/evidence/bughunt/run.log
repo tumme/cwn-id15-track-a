@@ -1,0 +1,415 @@
+npm notice run sitegate-e2e@1.0.0 npx
+npm notice run 'playwright' test
+
+Running 68 tests using 1 worker
+
+  ✓   1 specs/00-boot.spec.ts:18:1 › TC-BOOT-01 compose down/up --build: 5 services up, /api/health 200 within 600 s (16.4s)
+  ✓   2 specs/01-auth.spec.ts:8:1 › TC-AUTH-01 login staff1: redirect, HttpOnly session, build-stamp (1.8s)
+  ✓   3 specs/01-auth.spec.ts:31:1 › TC-AUTH-02 wrong password: login-error, no session (1.8s)
+  ✓   4 specs/01-auth.spec.ts:46:1 › TC-AUTH-03 role matrix pages and APIs; staff2 cannot see U1 (3.2s)
+  ✓   5 specs/02-rules.spec.ts:33:3 › TC-R1-1 R1 NH=0 (below line) -> OK (3.9s)
+  ✓   6 specs/02-rules.spec.ts:33:3 › TC-R1-2 R1 NH=1 (on line) -> ALERT (3.8s)
+  ✓   7 specs/02-rules.spec.ts:33:3 › TC-R1-3 R1 NH=2 (above line) -> ALERT (2.5s)
+  ✓   8 specs/02-rules.spec.ts:33:3 › TC-R2-1 R2 NM=0 -> OK (3.8s)
+  ✓   9 specs/02-rules.spec.ts:33:3 › TC-R2-2 R2 NM=1 -> WARN (2.5s)
+  ✓  10 specs/02-rules.spec.ts:33:3 › TC-R2-3 R2 NM=2 -> ALERT (3.8s)
+  ✓  11 specs/02-rules.spec.ts:33:3 › TC-R2-4 R2 NM=3 -> ALERT (2.5s)
+  ✓  12 specs/02-rules.spec.ts:33:3 › TC-R3-1 R3 P=4 NV=1 (25%) -> WARN (3.8s)
+  ✘  13 specs/02-rules.spec.ts:33:3 › TC-R3-2 R3 P=4 NV=2 (50%, on line) -> WARN (4.7s)
+  ✓  14 specs/02-rules.spec.ts:33:3 › TC-R3-3 R3 P=4 NV=3 (75%) -> ALERT (2.6s)
+  ✓  15 specs/02-rules.spec.ts:33:3 › TC-R4-1 R4 P=0 -> INVALID (3.8s)
+  ✓  16 specs/02-rules.spec.ts:33:3 › TC-R4-2 R4 P=1 -> OK (2.5s)
+  ✓  17 specs/02-rules.spec.ts:33:3 › TC-R4-3 R4 P=2 -> OK (3.8s)
+  ✓  18 specs/02-rules.spec.ts:33:3 › TC-R4-4 R4 P=15 -> OK (2.5s)
+  ✘  19 specs/02-rules.spec.ts:33:3 › TC-R4-5 R4 P=16 (upper line) -> INVALID (4.5s)
+  ✓  20 specs/02-rules.spec.ts:33:3 › TC-R4-6 R4 P=17 -> INVALID (2.5s)
+  ✘  21 specs/02-rules.spec.ts:33:3 › TC-PRI-1 G7 R4 INVALID beats R1 ALERT (4.7s)
+  ✓  22 specs/02-rules.spec.ts:33:3 › TC-MOCK-1 name outside pattern -> default p3 -> OK (2.5s)
+  ✓  23 specs/02-rules.spec.ts:65:3 › TC-G7-02 G7 R2 WARN + R3 ALERT -> ALERT; R2 WARN + R3 WARN -> WARN (5.6s)
+  ✓  24 specs/02-rules.spec.ts:65:3 › TC-G7-03 G7 R4 + R1 + R2 + R3 -> INVALID; R1 + R2 -> ALERT (4.3s)
+  ✓  25 specs/03-batch.spec.ts:10:1 › TC-G1-01 normal batch of 0, 1, 2 photos (5.4s)
+  ✓  26 specs/03-batch.spec.ts:29:1 › TC-G1-02 normal batch of 29, 30, 31 photos (30 final within 60 s) (8.8s)
+  ✓  27 specs/03-batch.spec.ts:54:1 › TC-G2-01 size boundary 5,242,879 / 5,242,880 / 5,242,881 bytes (5.2s)
+  ✓  28 specs/03-batch.spec.ts:71:1 › TC-G2-02 real PNG and real JPEG are accepted (2.6s)
+  ✓  29 specs/03-batch.spec.ts:84:1 › TC-G2-03 bad member rejects the whole batch (text .jpg, JPEG bytes .gif, real GIF) (4.9s)
+  ✘  30 specs/03-batch.spec.ts:103:1 › TC-G3-01 urgent batch of 4, 5, 6 photos (4.2s)
+  ✘  31 specs/04-dispatch.spec.ts:12:1 › TC-G4-01 urgent streak <= 4 while normal waits (10 normal, 5 + 5 urgent) (3.3s)
+  ✘  32 specs/04-dispatch.spec.ts:54:1 › TC-G4-02 only urgent waiting: urgent runs back to back, FIFO (2.1m)
+  ✓  33 specs/04-dispatch.spec.ts:77:1 › TC-G5-01 ok / fail2 / poison: attempts 1 / 3 / 3, no 4th request (7.7s)
+  ✓  34 specs/04-dispatch.spec.ts:104:1 › TC-G5-02 resubmitted poison is a new item with its own attempts (8.5s)
+  ✓  35 specs/04-dispatch.spec.ts:131:1 › TC-G5-03 upstream timeout, bad answer, refused connection count as failures (13.2s)
+  ✓  36 specs/04-dispatch.spec.ts:206:1 › TC-G6-01 pending 199 + 1 = 200 is accepted (5.4s)
+  ✓  37 specs/04-dispatch.spec.ts:217:1 › TC-G6-02 P=200: n=1,8,9,17 -> 429 with Retry-After 60,60,120,180 (3.7s)
+  ✘  38 specs/04-dispatch.spec.ts:236:1 › TC-G6-03 P=200: urgent batch of 5 is still accepted (3.9s)
+  ✓  39 specs/04-dispatch.spec.ts:246:1 › TC-FR04-01 dispatcher: pause/resume, one request per attempt, seq on first pick, proxy headers stored (10.4s)
+  ✓  40 specs/05-results.spec.ts:9:1 › TC-FR06-01 reviewer sees 300 rows on one page, newest first, all row attributes (21.1s)
+  ✓  41 specs/05-results.spec.ts:49:1 › TC-FR06-02 status filter, photo and box overlay, P/NH/NM/NV tiles (9.6s)
+  ✓  42 specs/05-results.spec.ts:104:1 › TC-G8-01 override reasons of 9 and 4 code points are rejected (6.8s)
+  ✓  43 specs/05-results.spec.ts:121:1 › TC-G8-02 reasons of 10 / 11 / padded 10 accepted, padded 9 rejected; original kept; audit (9.9s)
+  ✓  44 specs/05-results.spec.ts:151:1 › TC-G8-03 staff1 / admin1 cannot override (403, no button, no audit) (3.2s)
+  ✓  45 specs/06-report.spec.ts:63:1 › TC-G9-01 U1 7 OK 2 WARN 1 ALERT 2 INVALID 1 ERROR -> total 13, 70.0, red (4.7s)
+  ✓  46 specs/06-report.spec.ts:74:1 › TC-G9-02 override WARN -> OK changes 70.0 to 80.0, total stays 13 (7.9s)
+  ✓  47 specs/06-report.spec.ts:87:1 › TC-G9-03 U2 D=0 -> NA none; D=1 (1 OK) -> 100.0; D=2 (1 OK 1 WARN) -> 50.0 (6.7s)
+  ✓  48 specs/06-report.spec.ts:101:1 › TC-G9-04 half-up rounding: 1/16 -> 6.3, 62/69 -> 89.9 (8.7s)
+  ✓  49 specs/06-report.spec.ts:114:1 › TC-G9-05 188/209 -> 90.0 none; report day = Bangkok date of receipt (14.9s)
+  ✓  50 specs/06-report.spec.ts:136:1 › TC-G10-01 red boundary on rounded rate: 89.9 red, 90.0 none, 90.1 none (13.4s)
+  ✓  51 specs/06-report.spec.ts:147:1 › TC-G11-01 CSV export: header, U1 row equals report-row, follows override (7.0s)
+  ✓  52 specs/07-access.spec.ts:18:1 › TC-G12-01 staff2 sees only U2; reviewer sees U1 and U2 (4.9s)
+  ✓  53 specs/07-access.spec.ts:36:1 › TC-G12-02 admin1 cannot submit / see results / report; staff1 cannot open telemetry / report (4.5s)
+  ✓  54 specs/07-access.spec.ts:50:1 › TC-G12-03 reviewer1: results and report allowed, telemetry denied (3.4s)
+  ✘  55 specs/07-access.spec.ts:60:1 › TC-FR11-01 health schema and build-stamp on every role page (6.1s)
+  ✘  56 specs/07-access.spec.ts:83:1 › TC-FR13-01 Test API: key required, feature flag, reset reliable (16.8s)
+  ✓  57 specs/08-service.spec.ts:26:1 › TC-FR12-01 mock contract: name parsing, suffix, fallback, poison, fail2, delay (4.7s)
+  ✓  58 specs/08-service.spec.ts:51:1 › TC-FR16-01 NGINX: Bearer key checked, 401s never reach an upstream, ids returned (2.9s)
+  ✓  59 specs/08-service.spec.ts:75:1 › TC-LB-01 30 photos use both mock upstreams (telemetry + access log) (6.7s)
+  ✓  60 specs/08-service.spec.ts:103:1 › TC-FO-01 stop mock-ai-1, wait 10 s, 20 photos all final non-ERROR, telemetry down (19.4s)
+  ✓  61 specs/08-service.spec.ts:149:1 › TC-NFR06-01 concurrent batches at the cap, web restart mid-run, repeated override (1.6m)
+  ✓  62 specs/08-service.spec.ts:202:1 › TC-NFR08-01 data-testid / data-* contract on every page; rules unit tests without DB (4.6s)
+  ✓  63 specs/08-service.spec.ts:261:1 › TC-NFR10-01 env switches tag, AI_MODE, base URL, key, port without code edits; Bangkok report date (4.6s)
+  ✓  64 specs/09-bugmode.spec.ts:13:1 › TC-FR14-01 BUG_MODE 0 vs 1 on R3 50 %, R4 P=16, urgent 5; no hint on the page (10.9s)
+  ✘  65 specs/10-artifacts.spec.ts:29:1 › TC-FR15-01 training audit: seed, split, epochs, baseline after epoch 3, no Test set (2.7s)
+  ✘  66 specs/10-artifacts.spec.ts:51:1 › TC-FR17-01 eval / loadgen audit: ORDER, concurrency 4, N levels, warm-up 10 s, measure 60 s, failover 90 s (4.2s)
+  ✘  67 specs/10-artifacts.spec.ts:65:1 › TC-NFR01-01 serving SLO: p95 latency <= 500 ms and error rate < 1 % per passed level (2.6s)
+  ✘  68 specs/10-artifacts.spec.ts:74:1 › TC-NFR02-01 quality: trained f1_no_hardhat >= 0.800 and >= baseline + 0.050 (3.7s)
+
+
+  1) specs/02-rules.spec.ts:33:3 › TC-R3-2 R3 P=4 NV=2 (50%, on line) -> WARN ──────────────────────
+
+    Error: p4_nh0_nm0_nv2_r3b.jpg data-status
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: "WARN"
+    Received: "ALERT"
+
+       at ../lib/tc.ts:34
+
+      32 |     this.checks.push({ ok, label, actual, expected });
+      33 |     await this.hud.check({ ok, label: ok ? label : `${label}: got ${short(actual)} want ${short(expected)}` });
+    > 34 |     expect(actual, label).toEqual(expected);
+         |                           ^
+      35 |   }
+      36 |
+      37 |   async truthy(label: string, cond: boolean, actual: unknown = cond, expected: unknown = true): Promise<void> {
+        at TC.eq (/workspace/plans/p07-sitegate/app/test/e2e/lib/tc.ts:34:27)
+        at /workspace/plans/p07-sitegate/app/test/e2e/specs/02-rules.spec.ts:47:5
+
+    Error Context: test-results/artifacts/02-rules-TC-R3-2-R3-P-4-NV-2-50-on-line---WARN/error-context.md
+
+  2) specs/02-rules.spec.ts:33:3 › TC-R4-5 R4 P=16 (upper line) -> INVALID ─────────────────────────
+
+    Error: p16_nh0_nm0_nv0_r4e.jpg data-status
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: "INVALID"
+    Received: "OK"
+
+       at ../lib/tc.ts:34
+
+      32 |     this.checks.push({ ok, label, actual, expected });
+      33 |     await this.hud.check({ ok, label: ok ? label : `${label}: got ${short(actual)} want ${short(expected)}` });
+    > 34 |     expect(actual, label).toEqual(expected);
+         |                           ^
+      35 |   }
+      36 |
+      37 |   async truthy(label: string, cond: boolean, actual: unknown = cond, expected: unknown = true): Promise<void> {
+        at TC.eq (/workspace/plans/p07-sitegate/app/test/e2e/lib/tc.ts:34:27)
+        at /workspace/plans/p07-sitegate/app/test/e2e/specs/02-rules.spec.ts:47:5
+
+    Error Context: test-results/artifacts/02-rules-TC-R4-5-R4-P-16-upper-line---INVALID/error-context.md
+
+  3) specs/02-rules.spec.ts:33:3 › TC-PRI-1 G7 R4 INVALID beats R1 ALERT ───────────────────────────
+
+    Error: p16_nh1_nm0_nv0_pri1.jpg data-status
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: "INVALID"
+    Received: "ALERT"
+
+       at ../lib/tc.ts:34
+
+      32 |     this.checks.push({ ok, label, actual, expected });
+      33 |     await this.hud.check({ ok, label: ok ? label : `${label}: got ${short(actual)} want ${short(expected)}` });
+    > 34 |     expect(actual, label).toEqual(expected);
+         |                           ^
+      35 |   }
+      36 |
+      37 |   async truthy(label: string, cond: boolean, actual: unknown = cond, expected: unknown = true): Promise<void> {
+        at TC.eq (/workspace/plans/p07-sitegate/app/test/e2e/lib/tc.ts:34:27)
+        at /workspace/plans/p07-sitegate/app/test/e2e/specs/02-rules.spec.ts:47:5
+
+    Error Context: test-results/artifacts/02-rules-TC-PRI-1-G7-R4-INVALID-beats-R1-ALERT/error-context.md
+
+  4) specs/03-batch.spec.ts:103:1 › TC-G3-01 urgent batch of 4, 5, 6 photos ────────────────────────
+
+    Error: urgent 5 accepted
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: ""
+    Received: "งานด่วนส่งได้ไม่เกิน 5 ภาพต่อชุด"
+
+       at ../lib/tc.ts:34
+
+      32 |     this.checks.push({ ok, label, actual, expected });
+      33 |     await this.hud.check({ ok, label: ok ? label : `${label}: got ${short(actual)} want ${short(expected)}` });
+    > 34 |     expect(actual, label).toEqual(expected);
+         |                           ^
+      35 |   }
+      36 |
+      37 |   async truthy(label: string, cond: boolean, actual: unknown = cond, expected: unknown = true): Promise<void> {
+        at TC.eq (/workspace/plans/p07-sitegate/app/test/e2e/lib/tc.ts:34:27)
+        at /workspace/plans/p07-sitegate/app/test/e2e/specs/03-batch.spec.ts:108:3
+
+    Error Context: test-results/artifacts/03-batch-TC-G3-01-urgent-batch-of-4-5-6-photos/error-context.md
+
+  5) specs/04-dispatch.spec.ts:12:1 › TC-G4-01 urgent streak <= 4 while normal waits (10 normal, 5 + 5 urgent) 
+
+    Error: urgent 5 (staff2) accepted
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: 201
+    Received: 400
+
+       at ../lib/tc.ts:34
+
+      32 |     this.checks.push({ ok, label, actual, expected });
+      33 |     await this.hud.check({ ok, label: ok ? label : `${label}: got ${short(actual)} want ${short(expected)}` });
+    > 34 |     expect(actual, label).toEqual(expected);
+         |                           ^
+      35 |   }
+      36 |
+      37 |   async truthy(label: string, cond: boolean, actual: unknown = cond, expected: unknown = true): Promise<void> {
+        at TC.eq (/workspace/plans/p07-sitegate/app/test/e2e/lib/tc.ts:34:27)
+        at /workspace/plans/p07-sitegate/app/test/e2e/specs/04-dispatch.spec.ts:20:3
+
+    Error Context: test-results/artifacts/04-dispatch-TC-G4-01-urgen-eb02e-waits-10-normal-5-5-urgent-/error-context.md
+
+  6) specs/04-dispatch.spec.ts:54:1 › TC-G4-02 only urgent waiting: urgent runs back to back, FIFO ─
+
+    Error: items not final after 120000 ms: 
+
+       at ../lib/api.ts:104
+
+      102 |   }
+      103 |   const pending = last.filter((i) => !isFinal(i.status)).map((i) => `${i.item}:${i.status}`);
+    > 104 |   throw new Error(`items not final after ${timeoutMs} ms: ${pending.slice(0, 8).join(', ')}`);
+          |         ^
+      105 | }
+      106 |
+      107 | export async function report(ctx: APIRequestContext, date?: string): Promise<ReportRow[]> {
+        at waitAllFinal (/workspace/plans/p07-sitegate/app/test/e2e/lib/api.ts:104:9)
+        at /workspace/plans/p07-sitegate/app/test/e2e/specs/04-dispatch.spec.ts:66:3
+
+    Error Context: test-results/artifacts/04-dispatch-TC-G4-02-only--a3705-gent-runs-back-to-back-FIFO/error-context.md
+
+  7) specs/04-dispatch.spec.ts:236:1 › TC-G6-03 P=200: urgent batch of 5 is still accepted ─────────
+
+    Error: urgent 5 at P=200 accepted
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: ""
+    Received: "งานด่วนส่งได้ไม่เกิน 5 ภาพต่อชุด"
+
+       at ../lib/tc.ts:34
+
+      32 |     this.checks.push({ ok, label, actual, expected });
+      33 |     await this.hud.check({ ok, label: ok ? label : `${label}: got ${short(actual)} want ${short(expected)}` });
+    > 34 |     expect(actual, label).toEqual(expected);
+         |                           ^
+      35 |   }
+      36 |
+      37 |   async truthy(label: string, cond: boolean, actual: unknown = cond, expected: unknown = true): Promise<void> {
+        at TC.eq (/workspace/plans/p07-sitegate/app/test/e2e/lib/tc.ts:34:27)
+        at /workspace/plans/p07-sitegate/app/test/e2e/specs/04-dispatch.spec.ts:241:3
+
+    Error Context: test-results/artifacts/04-dispatch-TC-G6-03-P-200-9cb2a-atch-of-5-is-still-accepted/error-context.md
+
+  8) specs/07-access.spec.ts:60:1 › TC-FR11-01 health schema and build-stamp on every role page ────
+
+    Error: short commit is 7 hex characters (FR-11) (actual nogit)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+       at ../lib/tc.ts:40
+
+      38 |     this.checks.push({ ok: cond, label, actual, expected });
+      39 |     await this.hud.check({ ok: cond, label: cond ? label : `${label}: got ${short(actual)}` });
+    > 40 |     expect(cond, `${label} (actual ${short(actual)})`).toBe(true);
+         |                                                        ^
+      41 |   }
+      42 |
+      43 |   note(key: string, value: unknown): void {
+        at TC.truthy (/workspace/plans/p07-sitegate/app/test/e2e/lib/tc.ts:40:56)
+        at /workspace/plans/p07-sitegate/app/test/e2e/specs/07-access.spec.ts:80:3
+
+    Error Context: test-results/artifacts/07-access-TC-FR11-01-healt-d8cd1-ld-stamp-on-every-role-page/error-context.md
+
+  9) specs/07-access.spec.ts:83:1 › TC-FR13-01 Test API: key required, feature flag, reset reliable 
+
+    Error: 40/40 resets answer 200
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: 0
+    Received: 2
+
+       at ../lib/tc.ts:34
+
+      32 |     this.checks.push({ ok, label, actual, expected });
+      33 |     await this.hud.check({ ok, label: ok ? label : `${label}: got ${short(actual)} want ${short(expected)}` });
+    > 34 |     expect(actual, label).toEqual(expected);
+         |                           ^
+      35 |   }
+      36 |
+      37 |   async truthy(label: string, cond: boolean, actual: unknown = cond, expected: unknown = true): Promise<void> {
+        at TC.eq (/workspace/plans/p07-sitegate/app/test/e2e/lib/tc.ts:34:27)
+        at /workspace/plans/p07-sitegate/app/test/e2e/specs/07-access.spec.ts:110:3
+
+    Error Context: test-results/artifacts/07-access-TC-FR13-01-Test--936be-feature-flag-reset-reliable/error-context.md
+
+  10) specs/10-artifacts.spec.ts:29:1 › TC-FR15-01 training audit: seed, split, epochs, baseline after epoch 3, no Test set 
+
+    Error: training artifacts present in results/train
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   "train/split.json",
+    +   "train/train-config.json",
+    +   "train/train-log.csv",
+    +   "train/val-log.csv",
+    +   "train/model-card.json",
+    +   "train/data.yaml",
+    + ]
+
+       at ../lib/tc.ts:34
+
+      32 |     this.checks.push({ ok, label, actual, expected });
+      33 |     await this.hud.check({ ok, label: ok ? label : `${label}: got ${short(actual)} want ${short(expected)}` });
+    > 34 |     expect(actual, label).toEqual(expected);
+         |                           ^
+      35 |   }
+      36 |
+      37 |   async truthy(label: string, cond: boolean, actual: unknown = cond, expected: unknown = true): Promise<void> {
+        at TC.eq (/workspace/plans/p07-sitegate/app/test/e2e/lib/tc.ts:34:27)
+        at /workspace/plans/p07-sitegate/app/test/e2e/specs/10-artifacts.spec.ts:48:3
+
+    Error Context: test-results/artifacts/10-artifacts-TC-FR15-01-tr-78221-e-after-epoch-3-no-Test-set/error-context.md
+
+  11) specs/10-artifacts.spec.ts:51:1 › TC-FR17-01 eval / loadgen audit: ORDER, concurrency 4, N levels, warm-up 10 s, measure 60 s, failover 90 s 
+
+    Error: eval / loadgen artifacts present
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   "quality/predictions.jsonl",
+    +   "quality/baseline_predictions.jsonl",
+    +   "serving/loadgen_raw.jsonl",
+    +   "serving/summary.json",
+    +   "serving/failover_timeline.json",
+    + ]
+
+       at ../lib/tc.ts:34
+
+      32 |     this.checks.push({ ok, label, actual, expected });
+      33 |     await this.hud.check({ ok, label: ok ? label : `${label}: got ${short(actual)} want ${short(expected)}` });
+    > 34 |     expect(actual, label).toEqual(expected);
+         |                           ^
+      35 |   }
+      36 |
+      37 |   async truthy(label: string, cond: boolean, actual: unknown = cond, expected: unknown = true): Promise<void> {
+        at TC.eq (/workspace/plans/p07-sitegate/app/test/e2e/lib/tc.ts:34:27)
+        at /workspace/plans/p07-sitegate/app/test/e2e/specs/10-artifacts.spec.ts:62:3
+
+    Error Context: test-results/artifacts/10-artifacts-TC-FR17-01-ev-eab90--measure-60-s-failover-90-s/error-context.md
+
+  12) specs/10-artifacts.spec.ts:65:1 › TC-NFR01-01 serving SLO: p95 latency <= 500 ms and error rate < 1 % per passed level 
+
+    Error: serving/summary.json present
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "serving/summary.json",
+    + ]
+
+       at ../lib/tc.ts:34
+
+      32 |     this.checks.push({ ok, label, actual, expected });
+      33 |     await this.hud.check({ ok, label: ok ? label : `${label}: got ${short(actual)} want ${short(expected)}` });
+    > 34 |     expect(actual, label).toEqual(expected);
+         |                           ^
+      35 |   }
+      36 |
+      37 |   async truthy(label: string, cond: boolean, actual: unknown = cond, expected: unknown = true): Promise<void> {
+        at TC.eq (/workspace/plans/p07-sitegate/app/test/e2e/lib/tc.ts:34:27)
+        at /workspace/plans/p07-sitegate/app/test/e2e/specs/10-artifacts.spec.ts:71:3
+
+    Error Context: test-results/artifacts/10-artifacts-TC-NFR01-01-s-c99be-ror-rate-1-per-passed-level/error-context.md
+
+  13) specs/10-artifacts.spec.ts:74:1 › TC-NFR02-01 quality: trained f1_no_hardhat >= 0.800 and >= baseline + 0.050 
+
+    Error: quality predictions present
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "quality/predictions.jsonl",
+    +   "quality/baseline_predictions.jsonl",
+    + ]
+
+       at ../lib/tc.ts:34
+
+      32 |     this.checks.push({ ok, label, actual, expected });
+      33 |     await this.hud.check({ ok, label: ok ? label : `${label}: got ${short(actual)} want ${short(expected)}` });
+    > 34 |     expect(actual, label).toEqual(expected);
+         |                           ^
+      35 |   }
+      36 |
+      37 |   async truthy(label: string, cond: boolean, actual: unknown = cond, expected: unknown = true): Promise<void> {
+        at TC.eq (/workspace/plans/p07-sitegate/app/test/e2e/lib/tc.ts:34:27)
+        at /workspace/plans/p07-sitegate/app/test/e2e/specs/10-artifacts.spec.ts:76:3
+
+    Error Context: test-results/artifacts/10-artifacts-TC-NFR02-01-q-b9ee3-at-0-800-and-baseline-0-050/error-context.md
+
+  13 failed
+    specs/02-rules.spec.ts:33:3 › TC-R3-2 R3 P=4 NV=2 (50%, on line) -> WARN ───────────────────────
+    specs/02-rules.spec.ts:33:3 › TC-R4-5 R4 P=16 (upper line) -> INVALID ──────────────────────────
+    specs/02-rules.spec.ts:33:3 › TC-PRI-1 G7 R4 INVALID beats R1 ALERT ────────────────────────────
+    specs/03-batch.spec.ts:103:1 › TC-G3-01 urgent batch of 4, 5, 6 photos ─────────────────────────
+    specs/04-dispatch.spec.ts:12:1 › TC-G4-01 urgent streak <= 4 while normal waits (10 normal, 5 + 5 urgent) 
+    specs/04-dispatch.spec.ts:54:1 › TC-G4-02 only urgent waiting: urgent runs back to back, FIFO ──
+    specs/04-dispatch.spec.ts:236:1 › TC-G6-03 P=200: urgent batch of 5 is still accepted ──────────
+    specs/07-access.spec.ts:60:1 › TC-FR11-01 health schema and build-stamp on every role page ─────
+    specs/07-access.spec.ts:83:1 › TC-FR13-01 Test API: key required, feature flag, reset reliable ─
+    specs/10-artifacts.spec.ts:29:1 › TC-FR15-01 training audit: seed, split, epochs, baseline after epoch 3, no Test set 
+    specs/10-artifacts.spec.ts:51:1 › TC-FR17-01 eval / loadgen audit: ORDER, concurrency 4, N levels, warm-up 10 s, measure 60 s, failover 90 s 
+    specs/10-artifacts.spec.ts:65:1 › TC-NFR01-01 serving SLO: p95 latency <= 500 ms and error rate < 1 % per passed level 
+    specs/10-artifacts.spec.ts:74:1 › TC-NFR02-01 quality: trained f1_no_hardhat >= 0.800 and >= baseline + 0.050 
+  55 passed (10.4m)
+exit 1

@@ -1,0 +1,100 @@
+{
+ "id": "TC-FR13-01",
+ "title": "Test API: key required, feature flag, reset reliable",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 17.7,
+ "finished_utc": "2026-12-19T14:08:50.995Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "reset without key",
+   "actual": 403,
+   "expected": 403
+  },
+  {
+   "ok": true,
+   "label": "reset with wrong key",
+   "actual": 403,
+   "expected": 403
+  },
+  {
+   "ok": true,
+   "label": "dispatcher without key",
+   "actual": 403,
+   "expected": 403
+  },
+  {
+   "ok": true,
+   "label": "dispatcher with key",
+   "actual": 200,
+   "expected": 200
+  },
+  {
+   "ok": true,
+   "label": "dispatcher bad body",
+   "actual": 400,
+   "expected": 400
+  },
+  {
+   "ok": true,
+   "label": "dispatcher resume",
+   "actual": 200,
+   "expected": 200
+  },
+  {
+   "ok": true,
+   "label": "flag off: reset with key -> 404",
+   "actual": 404,
+   "expected": 404
+  },
+  {
+   "ok": true,
+   "label": "flag off: dispatcher with key -> 404",
+   "actual": 404,
+   "expected": 404
+  },
+  {
+   "ok": true,
+   "label": "40/40 resets answer 200",
+   "actual": 0,
+   "expected": 0
+  },
+  {
+   "ok": true,
+   "label": "busy dispatcher: 40/40 resets answer 200",
+   "actual": 0,
+   "expected": 0
+  },
+  {
+   "ok": true,
+   "label": "busy dispatcher: every reset met PROCESSING items",
+   "actual": "all",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "no stale worker write after the last reset",
+   "actual": 0,
+   "expected": 0
+  }
+ ],
+ "notes": {
+  "reset_codes": "200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200",
+  "busy_reset_codes": "200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200",
+  "busy_processing_at_reset": "4,4,1,3,3,2,3,1,2,2,2,2,2,2,1,2,4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1"
+ },
+ "gif": {
+  "file": "evidence/gif/TC-FR13-01.gif",
+  "bytes": 408393,
+  "frames": 161,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 16.1,
+  "real_seconds": 16,
+  "speedup": 1,
+  "colors": 256
+ }
+}

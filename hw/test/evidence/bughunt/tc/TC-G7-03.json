@@ -1,0 +1,65 @@
+{
+ "id": "TC-G7-03",
+ "title": "G7 R4 + R1 + R2 + R3 -> INVALID; R1 + R2 -> ALERT",
+ "mode": "bughunt",
+ "status": "passed",
+ "error": null,
+ "duration_s": 4.2,
+ "finished_utc": "2026-12-19T13:13:16.847Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "labels p17_nh3_nm2_nv9",
+   "actual": [
+    17,
+    3,
+    2,
+    9
+   ],
+   "expected": [
+    17,
+    3,
+    2,
+    9
+   ]
+  },
+  {
+   "ok": true,
+   "label": "labels p5_nh1_nm1_nv0",
+   "actual": [
+    5,
+    1,
+    1,
+    0
+   ],
+   "expected": [
+    5,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "ok": true,
+   "label": "batch accepted",
+   "actual": "",
+   "expected": ""
+  },
+  {
+   "ok": true,
+   "label": "p17_nh3_nm2_nv9_pri4.jpg -> INVALID",
+   "actual": "INVALID",
+   "expected": "INVALID"
+  },
+  {
+   "ok": true,
+   "label": "p5_nh1_nm1_nv0_pri5.jpg -> ALERT",
+   "actual": "ALERT",
+   "expected": "ALERT"
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "error": "not kept (bug-hunt run, test passed)"
+ }
+}

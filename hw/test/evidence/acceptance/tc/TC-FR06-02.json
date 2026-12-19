@@ -1,0 +1,106 @@
+{
+ "id": "TC-FR06-02",
+ "title": "status filter, photo and box overlay, P/NH/NM/NV tiles",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 10.5,
+ "finished_utc": "2026-12-19T14:06:40.465Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "filter OK: rows",
+   "actual": 2,
+   "expected": 2
+  },
+  {
+   "ok": true,
+   "label": "filter OK: only OK",
+   "actual": true,
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "filter WARN: rows",
+   "actual": 1,
+   "expected": 1
+  },
+  {
+   "ok": true,
+   "label": "filter WARN: only WARN",
+   "actual": true,
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "filter ALERT: rows",
+   "actual": 1,
+   "expected": 1
+  },
+  {
+   "ok": true,
+   "label": "filter ALERT: only ALERT",
+   "actual": true,
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "filter INVALID: rows",
+   "actual": 1,
+   "expected": 1
+  },
+  {
+   "ok": true,
+   "label": "filter INVALID: only INVALID",
+   "actual": true,
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "filter ALL: rows",
+   "actual": 5,
+   "expected": 5
+  },
+  {
+   "ok": true,
+   "label": "photo shown at 640 px source width",
+   "actual": 640,
+   "expected": 640
+  },
+  {
+   "ok": true,
+   "label": "overlay boxes = P+NH+NM+NV (conf 0.9 >= 0.25)",
+   "actual": 6,
+   "expected": 6
+  },
+  {
+   "ok": true,
+   "label": "P / NH / NM / NV tiles",
+   "actual": [
+    "5",
+    "1",
+    "0",
+    "0"
+   ],
+   "expected": [
+    "5",
+    "1",
+    "0",
+    "0"
+   ]
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "file": "evidence/gif/TC-FR06-02.gif",
+  "bytes": 1258841,
+  "frames": 87,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 8.7,
+  "real_seconds": 8.6,
+  "speedup": 1,
+  "colors": 256
+ }
+}

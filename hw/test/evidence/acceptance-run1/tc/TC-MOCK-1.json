@@ -1,0 +1,80 @@
+{
+ "id": "TC-MOCK-1",
+ "title": "name outside pattern -> default p3 -> OK",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 2.9,
+ "finished_utc": "2026-12-19T12:50:35.137Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "photo labels = name (P3 NH0 NM0 NV0)",
+   "actual": [
+    3,
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    3,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "ok": true,
+   "label": "batch accepted",
+   "actual": "",
+   "expected": ""
+  },
+  {
+   "ok": true,
+   "label": "gate.jpg data-status",
+   "actual": "OK",
+   "expected": "OK"
+  },
+  {
+   "ok": true,
+   "label": "data-attempts",
+   "actual": "1",
+   "expected": "1"
+  }
+ ],
+ "notes": {
+  "upload": "gate.jpg",
+  "photo_labels": {
+   "P": 3,
+   "NH": 0,
+   "NM": 0,
+   "NV": 0,
+   "mosaic": true,
+   "tiles": 2,
+   "sources": [
+    "youtube-60_jpg.rf.187d266bb3e340c211ffb97287f9fb59.jpg",
+    "image_31_jpg.rf.2b8384c414c07e60d51e211b2622952e.jpg",
+    "construction-2-_mp4-15_jpg.rf.1b9d4ff129613e77a6f0ca3cadf3d399.jpg",
+    "construction-2-_mp4-178_jpg.rf.92e9ae0d6ad8328517bd88ffed25b499.jpg"
+   ]
+  },
+  "row": {
+   "data-status": "OK",
+   "data-attempts": "1",
+   "data-unit": "U1",
+   "data-urgent": "false"
+  }
+ },
+ "gif": {
+  "file": "evidence/gif/TC-MOCK-1.gif",
+  "bytes": 358228,
+  "frames": 25,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 2.5,
+  "real_seconds": 2.5,
+  "speedup": 1,
+  "colors": 256
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "id": "TC-G5-02",
+ "title": "resubmitted poison is a new item with its own attempts",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 9.6,
+ "finished_utc": "2026-12-19T14:05:24.934Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "first poison ERROR / 3",
+   "actual": [
+    "ERROR",
+    3
+   ],
+   "expected": [
+    "ERROR",
+    3
+   ]
+  },
+  {
+   "ok": true,
+   "label": "new item id",
+   "actual": [
+    "11616",
+    "11615"
+   ],
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "second poison ERROR / 3",
+   "actual": [
+    "ERROR",
+    3
+   ],
+   "expected": [
+    "ERROR",
+    3
+   ]
+  },
+  {
+   "ok": true,
+   "label": "first poison unchanged",
+   "actual": [
+    "ERROR",
+    3
+   ],
+   "expected": [
+    "ERROR",
+    3
+   ]
+  },
+  {
+   "ok": true,
+   "label": "attempt rows per item",
+   "actual": [
+    3,
+    3
+   ],
+   "expected": [
+    3,
+    3
+   ]
+  },
+  {
+   "ok": true,
+   "label": "two rows on /results",
+   "actual": 2,
+   "expected": 2
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "file": "evidence/gif/TC-G5-02.gif",
+  "bytes": 616997,
+  "frames": 84,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 8.4,
+  "real_seconds": 8.4,
+  "speedup": 1,
+  "colors": 256
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "id": "TC-G2-01",
+ "title": "size boundary 5,242,879 / 5,242,880 / 5,242,881 bytes",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 6.3,
+ "finished_utc": "2026-12-19T12:51:08.314Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "5,242,879 bytes accepted",
+   "actual": "",
+   "expected": ""
+  },
+  {
+   "ok": true,
+   "label": "5,242,880 bytes accepted",
+   "actual": "",
+   "expected": ""
+  },
+  {
+   "ok": true,
+   "label": "batch with 5,242,881 bytes -> submit-error",
+   "actual": "p3_nh0_nm0_nv0_5mb_plus1.jpg: ขนาดภาพต้องไม่เกิน 5242880 ไบต์",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "rows (2 accepted, rejected batch adds 0)",
+   "actual": 2,
+   "expected": 2
+  },
+  {
+   "ok": true,
+   "label": "blobs stored",
+   "actual": 2,
+   "expected": 2
+  },
+  {
+   "ok": true,
+   "label": "stored sizes",
+   "actual": [
+    5242879,
+    5242880
+   ],
+   "expected": [
+    5242879,
+    5242880
+   ]
+  },
+  {
+   "ok": true,
+   "label": "5MB-1 final status",
+   "actual": "OK",
+   "expected": "OK"
+  }
+ ],
+ "notes": {
+  "sizes": [
+   5242879,
+   5242880,
+   5242881
+  ]
+ },
+ "gif": {
+  "file": "evidence/gif/TC-G2-01.gif",
+  "bytes": 623508,
+  "frames": 54,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 5.4,
+  "real_seconds": 5.3,
+  "speedup": 1,
+  "colors": 256
+ }
+}

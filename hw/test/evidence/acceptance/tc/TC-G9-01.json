@@ -1,0 +1,73 @@
+{
+ "id": "TC-G9-01",
+ "title": "U1 7 OK 2 WARN 1 ALERT 2 INVALID 1 ERROR -> total 13, 70.0, red",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 5.2,
+ "finished_utc": "2026-12-19T14:07:09.711Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "report-date defaults to Bangkok today",
+   "actual": "2026-12-19",
+   "expected": "2026-12-19"
+  },
+  {
+   "ok": true,
+   "label": "U1 total/ok-rate/alert",
+   "actual": [
+    "13",
+    "70.0",
+    "red"
+   ],
+   "expected": [
+    "13",
+    "70.0",
+    "red"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "U1 counts ok/warn/alert/invalid/error",
+   "actual": [
+    "7",
+    "2",
+    "1",
+    "2",
+    "1"
+   ],
+   "expected": [
+    "7",
+    "2",
+    "1",
+    "2",
+    "1"
+   ]
+  }
+ ],
+ "notes": {
+  "row": {
+   "data-total": "13",
+   "data-ok-rate": "70.0",
+   "data-alert": "red",
+   "data-n-ok": "7",
+   "data-n-warn": "2",
+   "data-n-alert": "1",
+   "data-n-invalid": "2",
+   "data-n-error": "1"
+  }
+ },
+ "gif": {
+  "file": "evidence/gif/TC-G9-01.gif",
+  "bytes": 192037,
+  "frames": 47,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 4.7,
+  "real_seconds": 4.7,
+  "speedup": 1,
+  "colors": 256
+ }
+}

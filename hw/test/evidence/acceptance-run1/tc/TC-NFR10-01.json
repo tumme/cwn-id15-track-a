@@ -1,0 +1,68 @@
+{
+ "id": "TC-NFR10-01",
+ "title": "env switches tag, AI_MODE, base URL, key, port without code edits; Bangkok report date",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 4.9,
+ "finished_utc": "2026-12-19T12:58:03.937Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "WEB_PORT / WEB_PORT_COMPAT change the host ports",
+   "actual": [
+    "3498",
+    "3499"
+   ],
+   "expected": [
+    "3498",
+    "3499"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "stamp shows new tag, gpu mode and instance id",
+   "actual": "hw-15a-envtest · gpu · nogit · 2026-12-19T12:57:59Z · modal-ta-e2e",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "photo processed through env AI_BASE_URL",
+   "actual": "",
+   "expected": ""
+  },
+  {
+   "ok": true,
+   "label": "status via env-configured upstream",
+   "actual": "WARN",
+   "expected": "WARN"
+  },
+  {
+   "ok": true,
+   "label": "container clock is UTC",
+   "actual": "UTC",
+   "expected": "UTC"
+  },
+  {
+   "ok": true,
+   "label": "report-date default = Bangkok day",
+   "actual": "2026-12-19",
+   "expected": "2026-12-19"
+  }
+ ],
+ "notes": {
+  "stamp": "hw-15a-envtest · gpu · nogit · 2026-12-19T12:57:59Z · modal-ta-e2e"
+ },
+ "gif": {
+  "file": "evidence/gif/TC-NFR10-01.gif",
+  "bytes": 290267,
+  "frames": 43,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 4.3,
+  "real_seconds": 4.3,
+  "speedup": 1,
+  "colors": 256
+ }
+}

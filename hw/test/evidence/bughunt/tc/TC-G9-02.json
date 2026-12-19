@@ -1,0 +1,58 @@
+{
+ "id": "TC-G9-02",
+ "title": "override WARN -> OK changes 70.0 to 80.0, total stays 13",
+ "mode": "bughunt",
+ "status": "passed",
+ "error": null,
+ "duration_s": 7.9,
+ "finished_utc": "2026-12-19T13:17:55.980Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "before: 70.0",
+   "actual": "70.0",
+   "expected": "70.0"
+  },
+  {
+   "ok": true,
+   "label": "after: total/ok-rate/alert",
+   "actual": [
+    "13",
+    "80.0",
+    "red"
+   ],
+   "expected": [
+    "13",
+    "80.0",
+    "red"
+   ]
+  },
+  {
+   "ok": true,
+   "label": "after: n-ok / n-warn (final status used)",
+   "actual": [
+    "8",
+    "1"
+   ],
+   "expected": [
+    "8",
+    "1"
+   ]
+  }
+ ],
+ "notes": {
+  "after": {
+   "data-total": "13",
+   "data-ok-rate": "80.0",
+   "data-alert": "red",
+   "data-n-ok": "8",
+   "data-n-warn": "1",
+   "data-n-alert": "1",
+   "data-n-invalid": "2",
+   "data-n-error": "1"
+  }
+ },
+ "gif": {
+  "error": "not kept (bug-hunt run, test passed)"
+ }
+}

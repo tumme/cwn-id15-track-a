@@ -1,0 +1,179 @@
+{
+ "id": "TC-G4-01",
+ "title": "urgent streak <= 4 while normal waits (10 normal, 5 + 5 urgent)",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 8.1,
+ "finished_utc": "2026-12-19T12:51:31.147Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "normal 10 accepted",
+   "actual": 201,
+   "expected": 201
+  },
+  {
+   "ok": true,
+   "label": "urgent 5 (staff2) accepted",
+   "actual": 201,
+   "expected": 201
+  },
+  {
+   "ok": true,
+   "label": "urgent 5 (staff1) accepted",
+   "actual": 201,
+   "expected": 201
+  },
+  {
+   "ok": true,
+   "label": "all 20 waiting with empty data-seq",
+   "actual": 20,
+   "expected": 20
+  },
+  {
+   "ok": true,
+   "label": "seq values are 1..20",
+   "actual": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "expected": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "ok": true,
+   "label": "max urgent streak while normal waits <= 4",
+   "actual": 4,
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "every urgent seq < seq(n03)",
+   "actual": "last urgent 12, n03 13",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "exact order",
+   "actual": [
+    "u01",
+    "u02",
+    "u03",
+    "u04",
+    "n01",
+    "u05",
+    "u06",
+    "u07",
+    "u08",
+    "n02",
+    "u09",
+    "u10",
+    "n03",
+    "n04",
+    "n05",
+    "n06",
+    "n07",
+    "n08",
+    "n09",
+    "n10"
+   ],
+   "expected": [
+    "u01",
+    "u02",
+    "u03",
+    "u04",
+    "n01",
+    "u05",
+    "u06",
+    "u07",
+    "u08",
+    "n02",
+    "u09",
+    "u10",
+    "n03",
+    "n04",
+    "n05",
+    "n06",
+    "n07",
+    "n08",
+    "n09",
+    "n10"
+   ]
+  }
+ ],
+ "notes": {
+  "seq_order": [
+   "u01",
+   "u02",
+   "u03",
+   "u04",
+   "n01",
+   "u05",
+   "u06",
+   "u07",
+   "u08",
+   "n02",
+   "u09",
+   "u10",
+   "n03",
+   "n04",
+   "n05",
+   "n06",
+   "n07",
+   "n08",
+   "n09",
+   "n10"
+  ]
+ },
+ "gif": {
+  "file": "evidence/gif/TC-G4-01.gif",
+  "bytes": 788577,
+  "frames": 69,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 6.9,
+  "real_seconds": 6.8,
+  "speedup": 1,
+  "colors": 256
+ }
+}

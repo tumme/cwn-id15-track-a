@@ -1,0 +1,74 @@
+{
+ "id": "TC-G7-03",
+ "title": "G7 R4 + R1 + R2 + R3 -> INVALID; R1 + R2 -> ALERT",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 6.3,
+ "finished_utc": "2026-12-19T12:50:46.530Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "labels p17_nh3_nm2_nv9",
+   "actual": [
+    17,
+    3,
+    2,
+    9
+   ],
+   "expected": [
+    17,
+    3,
+    2,
+    9
+   ]
+  },
+  {
+   "ok": true,
+   "label": "labels p5_nh1_nm1_nv0",
+   "actual": [
+    5,
+    1,
+    1,
+    0
+   ],
+   "expected": [
+    5,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "ok": true,
+   "label": "batch accepted",
+   "actual": "",
+   "expected": ""
+  },
+  {
+   "ok": true,
+   "label": "p17_nh3_nm2_nv9_pri4.jpg -> INVALID",
+   "actual": "INVALID",
+   "expected": "INVALID"
+  },
+  {
+   "ok": true,
+   "label": "p5_nh1_nm1_nv0_pri5.jpg -> ALERT",
+   "actual": "ALERT",
+   "expected": "ALERT"
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "file": "evidence/gif/TC-G7-03.gif",
+  "bytes": 701736,
+  "frames": 53,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 5.3,
+  "real_seconds": 5.2,
+  "speedup": 1,
+  "colors": 256
+ }
+}

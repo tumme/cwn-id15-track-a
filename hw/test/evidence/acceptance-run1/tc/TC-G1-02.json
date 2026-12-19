@@ -1,0 +1,74 @@
+{
+ "id": "TC-G1-02",
+ "title": "normal batch of 29, 30, 31 photos (30 final within 60 s)",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 10.3,
+ "finished_utc": "2026-12-19T12:51:01.928Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "29 photos accepted",
+   "actual": "",
+   "expected": ""
+  },
+  {
+   "ok": true,
+   "label": "rows after 29",
+   "actual": 29,
+   "expected": 29
+  },
+  {
+   "ok": true,
+   "label": "30 photos accepted",
+   "actual": "",
+   "expected": ""
+  },
+  {
+   "ok": true,
+   "label": "30 photos final within 60 s (NFR-04)",
+   "actual": "2.5 s",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "rows after 30",
+   "actual": 59,
+   "expected": 59
+  },
+  {
+   "ok": true,
+   "label": "31 photos -> submit-error",
+   "actual": "ส่งได้ไม่เกิน 30 ภาพต่อชุด",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "rows after rejected 31 (atomic)",
+   "actual": 59,
+   "expected": 59
+  },
+  {
+   "ok": true,
+   "label": "result-row count",
+   "actual": 59,
+   "expected": 59
+  }
+ ],
+ "notes": {
+  "batch30_final_seconds": 2.507
+ },
+ "gif": {
+  "file": "evidence/gif/TC-G1-02.gif",
+  "bytes": 943148,
+  "frames": 88,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 8.8,
+  "real_seconds": 8.8,
+  "speedup": 1,
+  "colors": 256
+ }
+}

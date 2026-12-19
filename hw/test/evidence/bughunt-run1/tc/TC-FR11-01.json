@@ -1,0 +1,99 @@
+{
+ "id": "TC-FR11-01",
+ "title": "health schema and build-stamp on every role page",
+ "mode": "bughunt",
+ "status": "failed",
+ "error": "Error: short commit is 7 hex characters (FR-11) (actual nogit)\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false",
+ "duration_s": 6.1,
+ "finished_utc": "2026-12-19T13:07:51.184Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "GET /api/health",
+   "actual": [
+    200,
+    {
+     "status": "ok"
+    }
+   ],
+   "expected": [
+    200,
+    {
+     "status": "ok"
+    }
+   ]
+  },
+  {
+   "ok": true,
+   "label": "/login: build-stamp has tag, mode, UTC time",
+   "actual": "hw-15a-c3bv3n · mock · nogit · 2026-12-19T13:07:45Z",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "/submit: build-stamp has tag, mode, UTC time",
+   "actual": "hw-15a-c3bv3n · mock · nogit · 2026-12-19T13:07:45Z",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "/results: build-stamp has tag, mode, UTC time",
+   "actual": "hw-15a-c3bv3n · mock · nogit · 2026-12-19T13:07:46Z",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "/report: build-stamp has tag, mode, UTC time",
+   "actual": "hw-15a-c3bv3n · mock · nogit · 2026-12-19T13:07:46Z",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "/telemetry: build-stamp has tag, mode, UTC time",
+   "actual": "hw-15a-c3bv3n · mock · nogit · 2026-12-19T13:07:47Z",
+   "expected": true
+  },
+  {
+   "ok": false,
+   "label": "short commit is 7 hex characters (FR-11)",
+   "actual": "nogit",
+   "expected": true
+  }
+ ],
+ "notes": {
+  "stamps": [
+   [
+    "anonymous /login",
+    "hw-15a-c3bv3n · mock · nogit · 2026-12-19T13:07:45Z"
+   ],
+   [
+    "staff1 /submit",
+    "hw-15a-c3bv3n · mock · nogit · 2026-12-19T13:07:45Z"
+   ],
+   [
+    "staff1 /results",
+    "hw-15a-c3bv3n · mock · nogit · 2026-12-19T13:07:46Z"
+   ],
+   [
+    "reviewer1 /report",
+    "hw-15a-c3bv3n · mock · nogit · 2026-12-19T13:07:46Z"
+   ],
+   [
+    "admin1 /telemetry",
+    "hw-15a-c3bv3n · mock · nogit · 2026-12-19T13:07:47Z"
+   ]
+  ]
+ },
+ "gif": {
+  "file": "test/evidence/bughunt/gif/TC-FR11-01.gif",
+  "bytes": 443540,
+  "frames": 53,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 5.3,
+  "real_seconds": 5.2,
+  "speedup": 1,
+  "colors": 256
+ }
+}

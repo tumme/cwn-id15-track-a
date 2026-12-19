@@ -1,0 +1,48 @@
+{
+ "id": "TC-AUTH-02",
+ "title": "wrong password: login-error, no session",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 2.1,
+ "finished_utc": "2026-12-19T12:49:31.381Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "login-error visible",
+   "actual": "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง",
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "still on /login",
+   "actual": "/login",
+   "expected": "/login"
+  },
+  {
+   "ok": true,
+   "label": "no session cookie",
+   "actual": null,
+   "expected": null
+  },
+  {
+   "ok": true,
+   "label": "/submit redirects to /login",
+   "actual": "/login",
+   "expected": "/login"
+  }
+ ],
+ "notes": {},
+ "gif": {
+  "file": "evidence/gif/TC-AUTH-02.gif",
+  "bytes": 111168,
+  "frames": 18,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 1.8,
+  "real_seconds": 1.8,
+  "speedup": 1,
+  "colors": 256
+ }
+}

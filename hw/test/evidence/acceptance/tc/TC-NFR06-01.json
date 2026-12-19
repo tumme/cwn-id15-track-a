@@ -1,0 +1,136 @@
+{
+ "id": "TC-NFR06-01",
+ "title": "concurrent batches at the cap, web restart mid-run, repeated override",
+ "mode": "acceptance",
+ "status": "passed",
+ "error": null,
+ "duration_s": 100.8,
+ "finished_utc": "2026-12-19T14:11:09.426Z",
+ "checks": [
+  {
+   "ok": true,
+   "label": "pending before the race",
+   "actual": 190,
+   "expected": 190
+  },
+  {
+   "ok": true,
+   "label": "exactly 2 accepted, 3 rejected 429",
+   "actual": [
+    201,
+    201,
+    429,
+    429,
+    429
+   ],
+   "expected": [
+    201,
+    201,
+    429,
+    429,
+    429
+   ]
+  },
+  {
+   "ok": true,
+   "label": "rows = 200 (no partial batch)",
+   "actual": 200,
+   "expected": 200
+  },
+  {
+   "ok": true,
+   "label": "telemetry-pending = 200",
+   "actual": "200",
+   "expected": "200"
+  },
+  {
+   "ok": true,
+   "label": "no PROCESSING / QUEUED left",
+   "actual": 0,
+   "expected": 0
+  },
+  {
+   "ok": true,
+   "label": "attempts within 1..3",
+   "actual": true,
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "seq unique and 1..200",
+   "actual": true,
+   "expected": true
+  },
+  {
+   "ok": true,
+   "label": "no ERROR after restart",
+   "actual": 0,
+   "expected": 0
+  },
+  {
+   "ok": true,
+   "label": "override -> WARN",
+   "actual": 200,
+   "expected": 200
+  },
+  {
+   "ok": true,
+   "label": "override -> ALERT",
+   "actual": 200,
+   "expected": 200
+  },
+  {
+   "ok": true,
+   "label": "audit is append-only (2 rows, in order)",
+   "actual": [
+    [
+     "OK",
+     "WARN"
+    ],
+    [
+     "WARN",
+     "ALERT"
+    ]
+   ],
+   "expected": [
+    [
+     "OK",
+     "WARN"
+    ],
+    [
+     "WARN",
+     "ALERT"
+    ]
+   ]
+  },
+  {
+   "ok": true,
+   "label": "original status kept",
+   "actual": "OK",
+   "expected": "OK"
+  }
+ ],
+ "notes": {
+  "race_codes": [
+   201,
+   201,
+   429,
+   429,
+   429
+  ],
+  "processing_at_restart": 4,
+  "recovery_s": 89.574
+ },
+ "gif": {
+  "file": "evidence/gif/TC-NFR06-01.gif",
+  "bytes": 741921,
+  "frames": 195,
+  "width": 960,
+  "height": 600,
+  "fps": 10,
+  "gif_seconds": 19.5,
+  "real_seconds": 97.3,
+  "speedup": 4.99,
+  "colors": 256
+ }
+}
