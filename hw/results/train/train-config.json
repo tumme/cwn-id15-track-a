@@ -1,0 +1,347 @@
+{
+  "tag": "hw-15a-c3bv3n",
+  "base_model": "yolo11s.pt",
+  "base_model_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+  "method": "finetune",
+  "seed": 2404432068,
+  "seed_formula": "int(sha256('c3bv3nk7zkzm')[:8], 16)",
+  "epochs": 81,
+  "epochs_planned": 80,
+  "batch_size": 64,
+  "batch_per_gpu": 32,
+  "learning_rate": 0.01,
+  "optimizer": "SGD",
+  "lr_schedule": "linear, lrf=0.01, warmup_epochs=3",
+  "image_size": 640,
+  "gpus": 2,
+  "ddp": true,
+  "device": "2 x NVIDIA A10G 24GB (Modal A10G:2)",
+  "conf_threshold": 0.1,
+  "selected_checkpoint": "best.pt",
+  "selected_from": "last.pt",
+  "baseline_checkpoint": "baseline.pt (end of epoch 3)",
+  "baseline_epoch": 3,
+  "close_mosaic": 10,
+  "deterministic": true,
+  "time_guard_min": 52,
+  "train_seconds": 937.955,
+  "total_optimizer_steps": 3280,
+  "ultralytics_version": "8.3.253",
+  "splits_used": {
+    "train": "train (2,605)",
+    "val": "valid (114)",
+    "test": "not used"
+  },
+  "val_selection": {
+    "metric": "f1_no_hardhat (image level) on validation",
+    "n_val": 114,
+    "n_pos_val": 37,
+    "candidates": [
+      "best.pt",
+      "last.pt"
+    ],
+    "grid": "0.10..0.80 step 0.05",
+    "sweep": [
+      {
+        "checkpoint": "best.pt",
+        "threshold": 0.1,
+        "tp": 35,
+        "fp": 3,
+        "fn": 2,
+        "f1_no_hardhat": 0.933,
+        "recall_no_hardhat": 0.946,
+        "precision_no_hardhat": 0.921
+      },
+      {
+        "checkpoint": "best.pt",
+        "threshold": 0.15,
+        "tp": 34,
+        "fp": 3,
+        "fn": 3,
+        "f1_no_hardhat": 0.919,
+        "recall_no_hardhat": 0.919,
+        "precision_no_hardhat": 0.919
+      },
+      {
+        "checkpoint": "best.pt",
+        "threshold": 0.2,
+        "tp": 33,
+        "fp": 3,
+        "fn": 4,
+        "f1_no_hardhat": 0.904,
+        "recall_no_hardhat": 0.892,
+        "precision_no_hardhat": 0.917
+      },
+      {
+        "checkpoint": "best.pt",
+        "threshold": 0.25,
+        "tp": 33,
+        "fp": 3,
+        "fn": 4,
+        "f1_no_hardhat": 0.904,
+        "recall_no_hardhat": 0.892,
+        "precision_no_hardhat": 0.917
+      },
+      {
+        "checkpoint": "best.pt",
+        "threshold": 0.3,
+        "tp": 33,
+        "fp": 2,
+        "fn": 4,
+        "f1_no_hardhat": 0.917,
+        "recall_no_hardhat": 0.892,
+        "precision_no_hardhat": 0.943
+      },
+      {
+        "checkpoint": "best.pt",
+        "threshold": 0.35,
+        "tp": 33,
+        "fp": 2,
+        "fn": 4,
+        "f1_no_hardhat": 0.917,
+        "recall_no_hardhat": 0.892,
+        "precision_no_hardhat": 0.943
+      },
+      {
+        "checkpoint": "best.pt",
+        "threshold": 0.4,
+        "tp": 33,
+        "fp": 2,
+        "fn": 4,
+        "f1_no_hardhat": 0.917,
+        "recall_no_hardhat": 0.892,
+        "precision_no_hardhat": 0.943
+      },
+      {
+        "checkpoint": "best.pt",
+        "threshold": 0.45,
+        "tp": 32,
+        "fp": 2,
+        "fn": 5,
+        "f1_no_hardhat": 0.901,
+        "recall_no_hardhat": 0.865,
+        "precision_no_hardhat": 0.941
+      },
+      {
+        "checkpoint": "best.pt",
+        "threshold": 0.5,
+        "tp": 32,
+        "fp": 2,
+        "fn": 5,
+        "f1_no_hardhat": 0.901,
+        "recall_no_hardhat": 0.865,
+        "precision_no_hardhat": 0.941
+      },
+      {
+        "checkpoint": "best.pt",
+        "threshold": 0.55,
+        "tp": 31,
+        "fp": 2,
+        "fn": 6,
+        "f1_no_hardhat": 0.886,
+        "recall_no_hardhat": 0.838,
+        "precision_no_hardhat": 0.939
+      },
+      {
+        "checkpoint": "best.pt",
+        "threshold": 0.6,
+        "tp": 31,
+        "fp": 2,
+        "fn": 6,
+        "f1_no_hardhat": 0.886,
+        "recall_no_hardhat": 0.838,
+        "precision_no_hardhat": 0.939
+      },
+      {
+        "checkpoint": "best.pt",
+        "threshold": 0.65,
+        "tp": 30,
+        "fp": 2,
+        "fn": 7,
+        "f1_no_hardhat": 0.87,
+        "recall_no_hardhat": 0.811,
+        "precision_no_hardhat": 0.938
+      },
+      {
+        "checkpoint": "best.pt",
+        "threshold": 0.7,
+        "tp": 30,
+        "fp": 2,
+        "fn": 7,
+        "f1_no_hardhat": 0.87,
+        "recall_no_hardhat": 0.811,
+        "precision_no_hardhat": 0.938
+      },
+      {
+        "checkpoint": "best.pt",
+        "threshold": 0.75,
+        "tp": 28,
+        "fp": 2,
+        "fn": 9,
+        "f1_no_hardhat": 0.836,
+        "recall_no_hardhat": 0.757,
+        "precision_no_hardhat": 0.933
+      },
+      {
+        "checkpoint": "best.pt",
+        "threshold": 0.8,
+        "tp": 22,
+        "fp": 1,
+        "fn": 15,
+        "f1_no_hardhat": 0.733,
+        "recall_no_hardhat": 0.595,
+        "precision_no_hardhat": 0.957
+      },
+      {
+        "checkpoint": "last.pt",
+        "threshold": 0.1,
+        "tp": 35,
+        "fp": 3,
+        "fn": 2,
+        "f1_no_hardhat": 0.933,
+        "recall_no_hardhat": 0.946,
+        "precision_no_hardhat": 0.921
+      },
+      {
+        "checkpoint": "last.pt",
+        "threshold": 0.15,
+        "tp": 34,
+        "fp": 2,
+        "fn": 3,
+        "f1_no_hardhat": 0.932,
+        "recall_no_hardhat": 0.919,
+        "precision_no_hardhat": 0.944
+      },
+      {
+        "checkpoint": "last.pt",
+        "threshold": 0.2,
+        "tp": 34,
+        "fp": 2,
+        "fn": 3,
+        "f1_no_hardhat": 0.932,
+        "recall_no_hardhat": 0.919,
+        "precision_no_hardhat": 0.944
+      },
+      {
+        "checkpoint": "last.pt",
+        "threshold": 0.25,
+        "tp": 33,
+        "fp": 2,
+        "fn": 4,
+        "f1_no_hardhat": 0.917,
+        "recall_no_hardhat": 0.892,
+        "precision_no_hardhat": 0.943
+      },
+      {
+        "checkpoint": "last.pt",
+        "threshold": 0.3,
+        "tp": 33,
+        "fp": 2,
+        "fn": 4,
+        "f1_no_hardhat": 0.917,
+        "recall_no_hardhat": 0.892,
+        "precision_no_hardhat": 0.943
+      },
+      {
+        "checkpoint": "last.pt",
+        "threshold": 0.35,
+        "tp": 33,
+        "fp": 2,
+        "fn": 4,
+        "f1_no_hardhat": 0.917,
+        "recall_no_hardhat": 0.892,
+        "precision_no_hardhat": 0.943
+      },
+      {
+        "checkpoint": "last.pt",
+        "threshold": 0.4,
+        "tp": 33,
+        "fp": 2,
+        "fn": 4,
+        "f1_no_hardhat": 0.917,
+        "recall_no_hardhat": 0.892,
+        "precision_no_hardhat": 0.943
+      },
+      {
+        "checkpoint": "last.pt",
+        "threshold": 0.45,
+        "tp": 33,
+        "fp": 2,
+        "fn": 4,
+        "f1_no_hardhat": 0.917,
+        "recall_no_hardhat": 0.892,
+        "precision_no_hardhat": 0.943
+      },
+      {
+        "checkpoint": "last.pt",
+        "threshold": 0.5,
+        "tp": 32,
+        "fp": 2,
+        "fn": 5,
+        "f1_no_hardhat": 0.901,
+        "recall_no_hardhat": 0.865,
+        "precision_no_hardhat": 0.941
+      },
+      {
+        "checkpoint": "last.pt",
+        "threshold": 0.55,
+        "tp": 32,
+        "fp": 2,
+        "fn": 5,
+        "f1_no_hardhat": 0.901,
+        "recall_no_hardhat": 0.865,
+        "precision_no_hardhat": 0.941
+      },
+      {
+        "checkpoint": "last.pt",
+        "threshold": 0.6,
+        "tp": 32,
+        "fp": 2,
+        "fn": 5,
+        "f1_no_hardhat": 0.901,
+        "recall_no_hardhat": 0.865,
+        "precision_no_hardhat": 0.941
+      },
+      {
+        "checkpoint": "last.pt",
+        "threshold": 0.65,
+        "tp": 32,
+        "fp": 1,
+        "fn": 5,
+        "f1_no_hardhat": 0.914,
+        "recall_no_hardhat": 0.865,
+        "precision_no_hardhat": 0.97
+      },
+      {
+        "checkpoint": "last.pt",
+        "threshold": 0.7,
+        "tp": 31,
+        "fp": 1,
+        "fn": 6,
+        "f1_no_hardhat": 0.899,
+        "recall_no_hardhat": 0.838,
+        "precision_no_hardhat": 0.969
+      },
+      {
+        "checkpoint": "last.pt",
+        "threshold": 0.75,
+        "tp": 30,
+        "fp": 1,
+        "fn": 7,
+        "f1_no_hardhat": 0.882,
+        "recall_no_hardhat": 0.811,
+        "precision_no_hardhat": 0.968
+      },
+      {
+        "checkpoint": "last.pt",
+        "threshold": 0.8,
+        "tp": 27,
+        "fp": 1,
+        "fn": 10,
+        "f1_no_hardhat": 0.831,
+        "recall_no_hardhat": 0.73,
+        "precision_no_hardhat": 0.964
+      }
+    ]
+  }
+}

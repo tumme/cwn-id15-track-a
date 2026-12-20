@@ -1,0 +1,74 @@
+workspace,object_id,description,environment,interval_start,resource,cost
+tum2529it48,ap-fyWmHgXpycWkgH7MCgHtQY,cwn-id15-track-a-pipeline,main,2026-12-19T06:00:00,A10G,0.96579957
+tum2529it48,ap-fyWmHgXpycWkgH7MCgHtQY,cwn-id15-track-a-pipeline,main,2026-12-19T06:00:00,CPU,0.36916438
+tum2529it48,ap-fyWmHgXpycWkgH7MCgHtQY,cwn-id15-track-a-pipeline,main,2026-12-19T06:00:00,Memory,0.12487106
+tum2529it48,ap-fyWmHgXpycWkgH7MCgHtQY,cwn-id15-track-a-pipeline,main,2026-12-19T06:00:00,Network Egress,0.00008266
+tum2529it48,ap-fyWmHgXpycWkgH7MCgHtQY,cwn-id15-track-a-pipeline,main,2026-12-19T07:00:00,A10G,0.44990046
+tum2529it48,ap-fyWmHgXpycWkgH7MCgHtQY,cwn-id15-track-a-pipeline,main,2026-12-19T07:00:00,CPU,0.17199049
+tum2529it48,ap-fyWmHgXpycWkgH7MCgHtQY,cwn-id15-track-a-pipeline,main,2026-12-19T07:00:00,Memory,0.05816895
+tum2529it48,ap-fyWmHgXpycWkgH7MCgHtQY,cwn-id15-track-a-pipeline,main,2026-12-19T07:00:00,Network Egress,0.00012070
+tum2529it48,ap-CWRqn2CEwrOESWI2LEXcFZ,smoke-sitegate-15a,main,2026-12-19T15:00:00,CPU,0.00263217
+tum2529it48,ap-CWRqn2CEwrOESWI2LEXcFZ,smoke-sitegate-15a,main,2026-12-19T15:00:00,Memory,0.00012924
+tum2529it48,ap-CWRqn2CEwrOESWI2LEXcFZ,smoke-sitegate-15a,main,2026-12-19T15:00:00,Network Egress,0.00003445
+tum2529it48,ap-Vv4Rb9F3ySUER0gjTbiJo7,smoke-sitegate-15a,main,2026-12-19T15:00:00,A10G,0.48399977
+tum2529it48,ap-Vv4Rb9F3ySUER0gjTbiJo7,smoke-sitegate-15a,main,2026-12-19T15:00:00,CPU,0.18538384
+tum2529it48,ap-Vv4Rb9F3ySUER0gjTbiJo7,smoke-sitegate-15a,main,2026-12-19T15:00:00,Memory,0.12515550
+tum2529it48,ap-Vv4Rb9F3ySUER0gjTbiJo7,smoke-sitegate-15a,main,2026-12-19T15:00:00,Network Egress,0.00000216
+tum2529it48,ap-XCN2Ej9J8tEZNxaScW2mMD,smoke-sitegate-15a,main,2026-12-19T15:00:00,CPU,0.00001971
+tum2529it48,ap-XCN2Ej9J8tEZNxaScW2mMD,smoke-sitegate-15a,main,2026-12-19T15:00:00,Memory,0.00000333
+tum2529it48,ap-uLyAnlJ1xanu0DmH9yC5Qn,smoke-sitegate-15a,main,2026-12-19T15:00:00,A10G,0.55439990
+tum2529it48,ap-uLyAnlJ1xanu0DmH9yC5Qn,smoke-sitegate-15a,main,2026-12-19T15:00:00,CPU,0.21224694
+tum2529it48,ap-uLyAnlJ1xanu0DmH9yC5Qn,smoke-sitegate-15a,main,2026-12-19T15:00:00,Memory,0.14335998
+tum2529it48,ap-uLyAnlJ1xanu0DmH9yC5Qn,smoke-sitegate-15a,main,2026-12-19T15:00:00,Network Egress,0.00002422
+tum2529it48,ap-cmBe1lpgurT6cKTjYvUxz7,smoke2-sitegate-15a,main,2026-12-19T16:00:00,A10G,0.57204801
+tum2529it48,ap-cmBe1lpgurT6cKTjYvUxz7,smoke2-sitegate-15a,main,2026-12-19T16:00:00,CPU,0.21921139
+tum2529it48,ap-cmBe1lpgurT6cKTjYvUxz7,smoke2-sitegate-15a,main,2026-12-19T16:00:00,Memory,0.14792353
+tum2529it48,ap-cmBe1lpgurT6cKTjYvUxz7,smoke2-sitegate-15a,main,2026-12-19T16:00:00,Network Egress,0.00002413
+tum2529it48,ap-ztSnokj9guaVJ0BpItg7qv,smoke3-sitegate-15a,main,2026-12-19T18:00:00,A10G,1.17259991
+tum2529it48,ap-ztSnokj9guaVJ0BpItg7qv,smoke3-sitegate-15a,main,2026-12-19T18:00:00,CPU,0.44907745
+tum2529it48,ap-ztSnokj9guaVJ0BpItg7qv,smoke3-sitegate-15a,main,2026-12-19T18:00:00,Memory,0.30321775
+tum2529it48,ap-ztSnokj9guaVJ0BpItg7qv,smoke3-sitegate-15a,main,2026-12-19T18:00:00,Network Egress,0.00007722
+tum2529it48,ap-VBmKStChpaihJ2J8GuTUBs,sitegate-p07-15a,main,2026-12-19T22:00:00,A10G,0.90639978
+tum2529it48,ap-VBmKStChpaihJ2J8GuTUBs,sitegate-p07-15a,main,2026-12-19T22:00:00,CPU,0.34684943
+tum2529it48,ap-VBmKStChpaihJ2J8GuTUBs,sitegate-p07-15a,main,2026-12-19T22:00:00,Memory,0.23438217
+tum2529it48,ap-VBmKStChpaihJ2J8GuTUBs,sitegate-p07-15a,main,2026-12-19T22:00:00,Network Egress,0.00002367
+tum2529it48,ap-VBmKStChpaihJ2J8GuTUBs,sitegate-p07-15a,main,2026-12-19T23:00:00,A10G,0.26180031
+tum2529it48,ap-VBmKStChpaihJ2J8GuTUBs,sitegate-p07-15a,main,2026-12-19T23:00:00,CPU,0.10006589
+tum2529it48,ap-VBmKStChpaihJ2J8GuTUBs,sitegate-p07-15a,main,2026-12-19T23:00:00,Memory,0.06769786
+tum2529it48,ap-VBmKStChpaihJ2J8GuTUBs,sitegate-p07-15a,main,2026-12-19T23:00:00,Network Egress,0.00001702
+tumme,ap-4hHFhaxdTCuH0Y7yowH7yT,sitegate-p07-15a,main,2026-12-20T01:00:00,A10G,1.33980009
+tumme,ap-4hHFhaxdTCuH0Y7yowH7yT,sitegate-p07-15a,main,2026-12-20T01:00:00,CPU,0.51517992
+tumme,ap-4hHFhaxdTCuH0Y7yowH7yT,sitegate-p07-15a,main,2026-12-20T01:00:00,Memory,0.34659905
+tumme,ap-4hHFhaxdTCuH0Y7yowH7yT,sitegate-p07-15a,main,2026-12-20T01:00:00,Network Egress,0.00010002
+tumme,ap-4hHFhaxdTCuH0Y7yowH7yT,sitegate-p07-15a,main,2026-12-20T02:00:00,A10G,0.38610007
+tumme,ap-4hHFhaxdTCuH0Y7yowH7yT,sitegate-p07-15a,main,2026-12-20T02:00:00,CPU,0.14802988
+tumme,ap-4hHFhaxdTCuH0Y7yowH7yT,sitegate-p07-15a,main,2026-12-20T02:00:00,Memory,0.09984002
+tumme,ap-4hHFhaxdTCuH0Y7yowH7yT,sitegate-p07-15a,main,2026-12-20T02:00:00,Network Egress,0.00005839
+tum2529it48,ap-Fcy6UH22Xzsxm5O6WNnqL2,sitegate-p07-15a,main,2026-12-20T02:00:00,A10G,0.63689999
+tum2529it48,ap-Fcy6UH22Xzsxm5O6WNnqL2,sitegate-p07-15a,main,2026-12-20T02:00:00,CPU,0.24388046
+tum2529it48,ap-Fcy6UH22Xzsxm5O6WNnqL2,sitegate-p07-15a,main,2026-12-20T02:00:00,Memory,0.16469333
+tum2529it48,ap-Fcy6UH22Xzsxm5O6WNnqL2,sitegate-p07-15a,main,2026-12-20T02:00:00,Network Egress,0.00000694
+tum2529it48,ap-Fcy6UH22Xzsxm5O6WNnqL2,sitegate-p07-15a,main,2026-12-20T03:00:00,A10G,1.04719985
+tum2529it48,ap-Fcy6UH22Xzsxm5O6WNnqL2,sitegate-p07-15a,main,2026-12-20T03:00:00,CPU,0.40068140
+tum2529it48,ap-Fcy6UH22Xzsxm5O6WNnqL2,sitegate-p07-15a,main,2026-12-20T03:00:00,Memory,0.27079107
+tum2529it48,ap-Fcy6UH22Xzsxm5O6WNnqL2,sitegate-p07-15a,main,2026-12-20T03:00:00,Network Egress,0.00010899
+tum2529it48,ap-OcZEqui8uAfPAl51IgSWm0,gpu-pin-test-15a,main,2026-12-20T04:00:00,A10G,0.00550003
+tum2529it48,ap-OcZEqui8uAfPAl51IgSWm0,gpu-pin-test-15a,main,2026-12-20T04:00:00,CPU,0.00234488
+tum2529it48,ap-OcZEqui8uAfPAl51IgSWm0,gpu-pin-test-15a,main,2026-12-20T04:00:00,Memory,0.00074765
+tum2529it48,ap-OcZEqui8uAfPAl51IgSWm0,gpu-pin-test-15a,main,2026-12-20T04:00:00,Network Egress,0.00003852
+tum2529it48,ap-ui4z4grtTBZ0wqYsqIXbq7,sitegate-p07-15a,main,2026-12-20T04:00:00,A10G,1.27710007
+tum2529it48,ap-ui4z4grtTBZ0wqYsqIXbq7,sitegate-p07-15a,main,2026-12-20T04:00:00,CPU,0.48856873
+tum2529it48,ap-ui4z4grtTBZ0wqYsqIXbq7,sitegate-p07-15a,main,2026-12-20T04:00:00,Memory,0.33024002
+tum2529it48,ap-ui4z4grtTBZ0wqYsqIXbq7,sitegate-p07-15a,main,2026-12-20T04:00:00,Network Egress,0.00005444
+tum2529it48,ap-HXgMp0zr5mcBTbU7hgAM3y,sitegate-p07-15a,main,2026-12-20T05:00:00,A10G,0.81289951
+tum2529it48,ap-HXgMp0zr5mcBTbU7hgAM3y,sitegate-p07-15a,main,2026-12-20T05:00:00,CPU,0.31122231
+tum2529it48,ap-HXgMp0zr5mcBTbU7hgAM3y,sitegate-p07-15a,main,2026-12-20T05:00:00,Memory,0.21020432
+tum2529it48,ap-HXgMp0zr5mcBTbU7hgAM3y,sitegate-p07-15a,main,2026-12-20T05:00:00,Network Egress,0.00001690
+tum2529it48,ap-ui4z4grtTBZ0wqYsqIXbq7,sitegate-p07-15a,main,2026-12-20T05:00:00,A10G,0.48179997
+tum2529it48,ap-ui4z4grtTBZ0wqYsqIXbq7,sitegate-p07-15a,main,2026-12-20T05:00:00,CPU,0.18455323
+tum2529it48,ap-ui4z4grtTBZ0wqYsqIXbq7,sitegate-p07-15a,main,2026-12-20T05:00:00,Memory,0.12458666
+tum2529it48,ap-ui4z4grtTBZ0wqYsqIXbq7,sitegate-p07-15a,main,2026-12-20T05:00:00,Network Egress,0.00007463
+tum2529it48,ap-HXgMp0zr5mcBTbU7hgAM3y,sitegate-p07-15a,main,2026-12-20T06:00:00,A10G,1.03675489
+tum2529it48,ap-HXgMp0zr5mcBTbU7hgAM3y,sitegate-p07-15a,main,2026-12-20T06:00:00,CPU,0.39678143
+tum2529it48,ap-HXgMp0zr5mcBTbU7hgAM3y,sitegate-p07-15a,main,2026-12-20T06:00:00,Memory,0.26809015
+tum2529it48,ap-HXgMp0zr5mcBTbU7hgAM3y,sitegate-p07-15a,main,2026-12-20T06:00:00,Network Egress,0.00011871
