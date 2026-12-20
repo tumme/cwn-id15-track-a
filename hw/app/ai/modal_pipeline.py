@@ -543,6 +543,8 @@ def _pipeline_body(run_id: str) -> None:
         _phase(phase_file, "train", control)
         _run([sys.executable, str(train), "train"], env=train_env)
         RESULTS_VOLUME.commit()
+        # K5: the recorder beats every 60 s in train; wait for one more train beat so the last train-log rows fall inside the train window.
+        time.sleep(65)
 
         _phase(phase_file, "eval", control)
         archive_path = Path("/root/sitegate/hidden_eval.zip")
