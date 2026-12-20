@@ -40,7 +40,7 @@ trap stop_all EXIT INT TERM
 
 start_worker() {
   local gpu="$1" port="$2"
-  env -u AI_API_KEY CUDA_VISIBLE_DEVICES="$gpu" MODEL_PATH="$MODEL_PATH" CONF_THRESHOLD="$CONF_THRESHOLD" PORT="$port" \
+  env -u AI_API_KEY GPU_INDEX="$gpu" MODEL_PATH="$MODEL_PATH" CONF_THRESHOLD="$CONF_THRESHOLD" PORT="$port" \
     SERVER_NAME="gpu${gpu}-${port}" uvicorn server:app --host 127.0.0.1 --port "$port" --workers 1 --timeout-keep-alive 75 \
     >>"$HW_RESULTS/serving/server_${port}.log" 2>&1 &
   server_pids+=("$!")

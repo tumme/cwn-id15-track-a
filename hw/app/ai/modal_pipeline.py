@@ -369,7 +369,7 @@ class GpuServices:
 
     def start_worker(self, gpu: int, port: int, max_batch: int) -> subprocess.Popen[Any]:
         env = dict(os.environ)
-        env.update({"CUDA_VISIBLE_DEVICES": str(gpu), "MODEL_PATH": str(self.train_config), "PORT": str(port), "SERVER_NAME": f"gpu{gpu}-{port}", "MAX_BATCH": str(max_batch), "MAX_WAIT_MS": "5", "HW_RESULTS": str(Path.home() / "hw" / "results")})
+        env.update({"GPU_INDEX": str(gpu), "MODEL_PATH": str(self.train_config), "PORT": str(port), "SERVER_NAME": f"gpu{gpu}-{port}", "MAX_BATCH": str(max_batch), "MAX_WAIT_MS": "5", "HW_RESULTS": str(Path.home() / "hw" / "results")})
         env.pop("AI_API_KEY", None)
         env.pop("GH_EVIDENCE_TOKEN", None)
         log = (self.output / f"server_{port}.log").open("a", encoding="utf-8")

@@ -16,6 +16,8 @@ if str(AI_ROOT) not in sys.path:
 
 from common import IMAGE_SIZE, MIN_RAW_CONFIDENCE, prediction_payload, result_to_boxes  # noqa: E402
 
+# Physical GPU index. Ultralytics rewrites CUDA_VISIBLE_DEVICES from `device`, so pinning must go through `device`.
+GPU_INDEX = int(os.environ.get("GPU_INDEX", "0"))
 MODEL_PATH = Path(os.environ.get("MODEL_PATH", str(Path.home() / "hw" / "results" / "train" / "weights" / "best.pt")))
 CONF_THRESHOLD = float(os.environ.get("CONF_THRESHOLD", "0.35"))
 PORT = int(os.environ.get("PORT", "8101"))
@@ -77,7 +79,7 @@ def create_app():
                 conf=MIN_RAW_CONFIDENCE,
                 iou=0.7,
                 max_det=300,
-                device=0,
+                device=GPU_INDEX,
                 verbose=False,
                 stream=False,
             )
